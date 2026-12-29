@@ -1,0 +1,11 @@
+{
+  "name": "casino-lab",
+  "version": "1.0.0",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@fontsource-variable/bodoni-moda": "^6.0.0",
+    "@fontsource-variable/inter": "^6.0.1",
+    "katex": "^0.16.9"
+  },
+  "private": true
+}

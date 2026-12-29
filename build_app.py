@@ -1,0 +1,43 @@
+"""Version installable et hors ligne : tout est embarqué dans docs/index.html (KaTeX, polices), plus manifeste, service worker, icônes."""
+import base64,hashlib,json,os,re,subprocess
+R=os.path.dirname(os.path.abspath(__file__))+'/';N=R+'node_modules/';O=R+'docs/'
+subprocess.check_call(['python3',R+'build.py']);os.makedirs(O,exist_ok=True)
+rd=lambda f:open(f,encoding='utf-8').read()
+b64=lambda f:'data:font/woff2;base64,'+base64.b64encode(open(f,'rb').read()).decode()
+p=rd(R+'index.html')
+def sub(a,b):
+    global p
+    assert p.count(a)==1,a[:80]
+    p=p.replace(a,b)
+K=N+'katex/dist/'
+css=re.sub(r'src:url\(fonts/([\w-]+)\.woff2\) format\("woff2"\)[^}]*',lambda m:f'src:url({b64(K+"fonts/"+m[1]+".woff2")}) format("woff2")',rd(K+'katex.min.css'))
+assert 'url(fonts/' not in css
+F=N+'@fontsource-variable/'
+uni='unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD'
+css=f'''@font-face{{font-family:Inter;font-weight:100 900;font-display:swap;src:url({b64(F+"inter/files/inter-latin-wght-normal.woff2")}) format("woff2");{uni}}}
+@font-face{{font-family:"Bodoni Moda";font-weight:400 900;font-display:swap;src:url({b64(F+"bodoni-moda/files/bodoni-moda-latin-opsz-normal.woff2")}) format("woff2");{uni}}}
+'''+css
+p,n=re.subn(r'<link rel="preconnect"[^\n]*\n<link href="https://fonts\.googleapis[^\n]*\n<link rel="stylesheet" href="https://cdnjs[^\n]*\n',lambda m:'''<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b231b">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Casino Lab">
+<script>if(location.protocol.startsWith('http')){for(const [r,h] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icone-180.png'],['icon','icone-192.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.append(l)}
+if('serviceWorker'in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{})})}</script>
+<style>'''+css+'</style>\n',p);assert n==1
+p=re.sub(r'<meta name="claude:search"[^\n]*\n','',p)
+J='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/'
+for u,f in ((J+'katex.min.js','katex.min.js'),(J+'contrib/auto-render.min.js','contrib/auto-render.min.js')):
+    js=rd(K+f);assert '</script' not in js;sub(f'<script src="{u}"></script>','<script>'+js+'</script>')
+open(O+'index.html','w',encoding='utf-8').write(p)
+json.dump({'name':'Casino Lab','short_name':'Casino Lab','description':'Entraînement roulette, blackjack et poker avec des jetons virtuels','lang':'fr','start_url':'./','scope':'./','id':'./','display':'standalone','background_color':'#0b231b','theme_color':'#0b231b',
+ 'icons':[{'src':f'icone-{s}.png','sizes':f'{s}x{s}','type':'image/png','purpose':u} for s in (192,512) for u in ('any','maskable')]},open(O+'manifest.webmanifest','w'),ensure_ascii=False,indent=1)
+v=hashlib.sha256(p.encode()).hexdigest()[:10]
+open(O+'sw.js','w').write('''/* version '''+v+''' : ouverture immédiate depuis le cache, mise à jour prise au lancement suivant */
+const C='casinolab-'''+v+'''',F=['./','manifest.webmanifest','icone-180.png','icone-192.png','icone-512.png'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('casinolab-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
+ e.respondWith(caches.open(C).then(c=>c.match(e.request.mode==='navigate'?'./':e.request,{ignoreSearch:true})).then(r=>r||fetch(e.request)))});
+''')
+open(O+'.nojekyll','w').close()
+print('app',v,len(p))

@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casino Lab</title>
+<meta name="claude:search" content="Application de casino d'entraînement en français : roulette anglaise et blackjack jouables avec jetons virtuels, sur un tapis vert, avec une aide à la décision qui affiche l'espérance et les probabilités de chaque action. Tutoriels avec exercices (martingale, Paroli, Fibonacci, comptages Hi-Lo, KO, Omega II, Zen, Kelly), calculateur de rentabilité Monte-Carlo, profil de risque, équations et laboratoire de stratégies personnalisées en règles si… alors….">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+.smp{margin:10px 0;border:1px solid var(--line);border-radius:10px;padding:8px 12px}.smp summary{cursor:pointer;font-weight:600;color:var(--gold)}.smin{display:flex;gap:6px}.smin input{flex:1 1 60px;min-width:0}.smin select{flex:1 1 90px;min-width:0}.smst{margin:6px 0}.bav{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff;font-weight:700;font-size:13px;vertical-align:middle;flex:none}
+.bttab td{vertical-align:top}.bttab .btth{font-size:13.5px;color:#d9eadf;min-width:200px}.bttab tr.btyou td{background:rgba(232,197,94,.08)}.btout{opacity:.55}
+.btrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}.btrow select{width:auto;flex:1 1 180px}.btrow .chk{margin:0}
+.bseats{display:flex;gap:10px;flex-wrap:wrap;padding:8px;border-radius:12px;background:#0002}
+.bseat{padding:6px 8px;border-radius:10px;background:#0003;min-width:120px}.bsh{display:flex;gap:6px;align-items:center;font-size:13.5px;color:#d9eadf}.bsh span:last-child{margin-left:auto;color:var(--gold)}
+.bseat .cards{min-height:0;gap:3px;margin:4px 0}.bseat .card{width:34px;height:48px;border-radius:5px}.bseat .card .tl{font-size:11px;left:3px;top:2px}.bseat .card .tl i{font-size:10px}.bseat .card .ct{font-size:17px}
+.bsi{font-size:12.5px;color:#d9eadf}.bseats[hidden]{display:none}
+#wheel3d{width:min(100%,440px);aspect-ratio:1;display:block;margin:0 auto}
+.t3go{white-space:nowrap}
+body.t3open{overflow:hidden}
+#t3d{position:fixed;inset:0;z-index:1000;background:#050202;color:#f2ead2;font-family:Inter,sans-serif}
+#t3d[hidden]{display:none}
+#t3cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#t3labs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.t3lab{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:4px;will-change:transform}
+.t3nm{display:flex;gap:6px;align-items:center;background:rgba(10,6,4,.72);border:1px solid rgba(232,197,94,.35);border-radius:20px;padding:3px 10px 3px 4px;font-size:13px;white-space:nowrap;backdrop-filter:blur(4px)}
+.t3st{color:#e8c55e;font-weight:600}
+.t3bub{max-width:230px;background:rgba(253,250,240,.95);color:#1a1410;border-radius:12px;padding:7px 10px;font-size:12.5px;line-height:1.35;box-shadow:0 6px 18px #0008;position:relative;animation:t3pop .25s ease-out}
+.t3bub:after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:rgba(253,250,240,.95)}
+@keyframes t3pop{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
+.t3top{position:absolute;left:0;right:0;top:0;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:linear-gradient(#000c,#0000)}
+.t3top b{font:700 20px Georgia,serif;color:#e8c55e}
+.t3sp{flex:1}.t3btns{display:flex;gap:8px;flex-wrap:wrap}.t3btns button{white-space:nowrap}
+.t3top button,.t3hud button{background:rgba(20,14,10,.75);color:#f2ead2;border:1px solid rgba(232,197,94,.4);backdrop-filter:blur(4px)}
+.t3top button.pri,.t3hud button.pri{background:#e8c55e;color:#1a1208;border-color:#e8c55e}
+.t3hud button:disabled{opacity:.4}
+.t3hud{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(760px,calc(100% - 20px));background:rgba(10,6,4,.66);border:1px solid rgba(232,197,94,.3);border-radius:16px;padding:10px 12px;backdrop-filter:blur(6px);display:flex;flex-direction:column;gap:8px}
+.t3row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+.t3row .chips{margin:0}.t3row .chip{width:40px;height:40px;font-size:13px}
+.t3tot{font-size:15px}.t3tot b{color:#e8c55e;font-size:18px}
+.t3msg{text-align:center;font-size:14.5px;min-height:20px}.t3msg .nb{vertical-align:middle}
+.t3sub{position:absolute;left:50%;top:70px;transform:translate(-50%,-8px);font:italic 600 clamp(18px,3vw,28px) Georgia,serif;color:#fff6dc;text-shadow:0 2px 12px #000,0 0 30px rgba(232,197,94,.5);opacity:0;transition:opacity .5s,transform .5s;pointer-events:none;text-align:center;width:90%}
+.t3sub.on{opacity:1;transform:translate(-50%,0)}
+.t3carte{left:12px;right:auto;top:62px;width:min(400px,calc(100% - 24px));max-height:calc(100% - 300px);overflow:auto;padding:4px;background:none;border:0}.t3carte .bsfelt{margin:0;background:radial-gradient(ellipse at 50% 30%,rgba(34,100,64,.93),rgba(15,51,32,.93))}.t3carte .bsc2 div:not(.h){padding:2px 0;font-size:10.5px}.t3carte .bsT{margin:4px 0 2px}
+.t3panel{position:absolute;right:12px;top:62px;width:min(360px,calc(100% - 24px));background:rgba(10,6,4,.85);border:1px solid rgba(232,197,94,.35);border-radius:12px;padding:10px 12px}
+@media (max-width:640px){.t3top{padding:6px 8px;gap:4px 10px}.t3top b{font-size:16px}#t3bank{font-size:12.5px}.t3sp{display:none}.t3btns{width:100%;flex-wrap:nowrap;overflow-x:auto;gap:6px;scrollbar-width:none;padding-bottom:2px}.t3btns::-webkit-scrollbar{display:none}.t3top button{padding:5px 9px;font-size:12px;flex-shrink:0}.t3msg{font-size:13px}.t3tot{font-size:13px}.t3hud{gap:6px}.t3hud{bottom:6px;padding:8px}.t3row .chip{width:32px;height:32px;font-size:11.5px}.t3row{gap:6px}.t3hud button{padding:7px 9px;font-size:13px}.t3bub{max-width:170px;font-size:11.5px}.t3sub{top:96px}}
+.smev{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line,#2a3a33)}.smev h4{margin:0 0 6px}.smf{margin-bottom:12px}.smh{display:flex;align-items:center;gap:8px;margin:0 0 6px;color:var(--mut);font-size:14px}.smh input{width:18px;height:18px;min-height:0;accent-color:var(--gold)}.smst div{margin-top:4px}
+
+.fx h2{margin-top:28px}.fxv{border-color:#c9a94a88}.fxv li{margin:6px 0}tr.fxbest td{color:var(--gold);font-weight:700}.fxsrc li{margin:6px 0;overflow-wrap:anywhere}.fxdot text{font-size:12px;fill:var(--ink)}
+
+[hidden]{display:none!important}
+.panel.ex{margin-bottom:16px}
+.mt{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));grid-template-rows:repeat(3,auto);gap:3px;max-width:520px;margin:10px 0}
+.mtc{display:grid;place-items:center;height:30px;border-radius:5px;font:700 13px Inter,sans-serif;color:#fff;transition:opacity .2s}
+.mtc.r{background:var(--red)}.mtc.n{background:var(--blk);border:1px solid #444}.mtc.v{background:var(--zero)}.mtc.off{opacity:.16}
+.ws{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0 14px}.ws .mtc{width:30px;height:26px;font-size:12px}
+@media(max-width:600px){.mtc{height:26px;font-size:11px}.ws .mtc{width:26px}}
+.lsn .cards{min-height:0;margin:6px 0}.lsn .card{width:52px;height:74px}.lsn .card .ct{font-size:24px}.lsn .card .tl{font-size:15px}
+.lsn h3{margin:16px 0 6px}.steps li{margin:6px 0}.verdict ul{margin:6px 0 0;padding-left:20px}
+.lnlv button small{opacity:.7;font-weight:500;margin-left:4px}.lnprog{padding:12px 14px;margin-bottom:10px}.lnprog .tr{height:8px;border-radius:5px;background:rgba(255,255,255,.1);margin-top:6px;overflow:hidden}.lnprog .fl{height:100%;background:var(--gold)}
+.lnck{grid-row:1/span 2;grid-column:2;align-self:center;color:var(--ok);font-weight:800}.sitem.on .lnck{color:#0b6b33}
+.gloss{margin-top:10px;padding:12px 14px}.gloss summary{cursor:pointer;font-weight:600}.gloss dt{font-weight:600;margin-top:8px}.gloss dd{margin:2px 0 0;color:var(--mut);font-size:14px}
+:root{color-scheme:dark;--bg:#0a2c21;--bg2:#0e3a2c;--felt:#11553d;--card:rgba(0,0,0,.24);--card2:rgba(255,255,255,.05);--line:rgba(255,255,255,.13);--ink:#f5f2e9;--mut:#b4c8bc;--gold:#e8c55e;--red:#dc3b3b;--blk:#18191c;--zero:#1c8f50;--ok:#7ddc9a;--bad:#ff8a80}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bodoni Moda",Georgia,serif;line-height:1.08;margin:0 0 .4em;font-weight:800}
+h1{font-size:clamp(30px,4vw,46px)}h2{font-size:clamp(24px,2.6vw,32px)}h3{font-size:20px;font-family:Inter,sans-serif;font-weight:700;line-height:1.25}
+p{margin:.3em 0 .8em}a{color:var(--gold)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.92em;background:rgba(0,0,0,.3);padding:1px 5px;border-radius:4px}
+html{scroll-padding-top:120px}
+.top{position:sticky;top:0;z-index:20;background:#082419;border-bottom:1px solid var(--line)}
+.topin{max-width:1240px;margin:0 auto;padding:8px max(16px,3vw) 0;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Bodoni Moda",serif;font-weight:800;font-size:22px;white-space:nowrap}
+.brand small{font-family:Inter;font-weight:500;font-size:13px;color:var(--mut)}
+.solde{margin-left:auto;font-size:14px;color:var(--mut)}.cagh{margin-left:0;text-decoration:none}.solde.cagh b{color:#7ee0a1}#v-portefeuille h3{margin:18px 0 8px}.solde b{color:var(--gold);font-size:18px;margin-left:6px}
+nav.tabs{display:flex;gap:2px;width:100%;overflow-x:auto;scrollbar-width:none}
+nav.tabs a{flex:none;color:var(--mut);text-decoration:none;padding:10px 14px;font-weight:600;font-size:15px;border-bottom:3px solid transparent}
+nav.tabs a.on{color:var(--ink);border-color:var(--gold)}
+nav.tabs a:hover{color:var(--ink)}
+.view{display:none}.view.on{display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,36px) max(16px,3vw)}
+.band{background:var(--bg2);border-block:1px solid var(--line)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2vw,22px)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.mut{color:var(--mut)}.note{font-size:13px;color:var(--mut)}.gold{color:var(--gold)}.pos{color:var(--ok)}.neg{color:var(--bad)}
+button,.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);cursor:pointer}
+button:hover{background:rgba(255,255,255,.13)}button:disabled{opacity:.4;cursor:not-allowed}
+button.pri{background:var(--gold);color:#1d1606;border-color:var(--gold)}button.pri:hover{background:#f3d77e}
+button.red{background:var(--red);border-color:var(--red)}
+button.sm{min-height:36px;padding:0 11px;font-size:14px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:9px;min-height:44px;padding:8px 10px;width:100%}
+textarea{font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;min-height:220px;resize:vertical}
+select option{background:#0d2a20}
+label{display:block;font-size:14px;color:var(--mut);margin-bottom:10px}
+label>input,label>select{margin-top:4px}
+.chk{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:15px;min-height:36px;margin:0}
+.chk input{width:22px;height:22px;min-height:0;accent-color:var(--gold)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:12px 0}
+.kpi{background:var(--card2);border-radius:10px;padding:10px 12px}.kpi span{display:block;font-size:13px;color:var(--mut)}.kpi b{font-size:22px;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;font-size:14px}
+th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-weight:600}
+.bars .br{display:grid;grid-template-columns:minmax(90px,30%) 1fr auto;gap:10px;align-items:center;margin:5px 0;font-size:14px}
+.bars .tr{height:14px;background:rgba(255,255,255,.07);border-radius:7px;overflow:hidden}.bars .fl{height:100%;border-radius:7px;background:var(--gold)}
+/* roulette */
+.rl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,40px);align-items:start}
+@media(max-width:860px){.rl{grid-template-columns:minmax(0,1fr)}}
+.wheelbox{text-align:center}
+#wheel{width:min(100%,420px);aspect-ratio:1;display:block;margin:0 auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.5))}
+#wRot,#bRot{transform-origin:160px 160px;transform-box:view-box}
+#ball{transition:transform .9s cubic-bezier(.3,1.4,.6,1)}
+.result{font:700 20px Inter,sans-serif;margin:12px 0 6px;min-height:30px}
+.hist{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.nb{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 4px;border-radius:6px;font:700 14px Inter;color:#fff}
+.nb.r{background:var(--red)}.nb.n{background:var(--blk);border:1px solid #444}.nb.v{background:var(--zero)}
+.seg{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 10px}
+.seg button{min-height:38px;font-size:14px;padding:0 12px}.seg button.on{background:var(--ink);color:#0b2a20}
+.rtable{display:grid;grid-template-columns:1.1fr repeat(12,minmax(0,1fr)) 1.1fr;grid-template-rows:repeat(3,46px) 40px 40px;gap:3px;background:#0b452f;padding:6px;border-radius:12px;border:2px solid #c9a94a55}
+.rc{grid-row:var(--r)/span var(--rs,1);grid-column:var(--c)/span var(--cs,1);position:relative;display:grid;place-items:center;border:0;border-radius:5px;padding:0;min-height:0;font:700 15px Inter;color:#fff;background:rgba(255,255,255,.06)}
+.rc.r{background:#c23131}.rc.n{background:#1b1c1f}.rc.v{background:var(--zero)}
+.rc:hover{filter:brightness(1.25)}.rc.sel{outline:3px solid var(--gold)}
+.rc .chipb{position:absolute;right:2px;top:2px;background:var(--gold);color:#201800;font-size:11px;border-radius:9px;padding:0 5px;line-height:17px;box-shadow:0 1px 3px #0008}
+.rc.hit{box-shadow:0 0 0 3px #fff inset}
+@media(max-width:640px){
+ .rtable{grid-template-columns:repeat(3,minmax(0,1fr)) .9fr .9fr;grid-template-rows:40px repeat(12,38px) 40px}
+ .rc{grid-row:var(--vr)/span var(--vrs,1);grid-column:var(--vc)/span var(--vcs,1);font-size:14px}
+ .rc.vt{writing-mode:vertical-rl;font-size:13px}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{width:50px;height:50px;border-radius:50%;padding:0;font:800 14px Inter;color:#fff;border:4px dashed rgba(255,255,255,.75);display:grid;place-items:center;min-height:0}
+.chip.on{outline:3px solid var(--gold);outline-offset:3px;transform:translateY(-3px)}
+.betlist{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;font-size:14px}
+.betlist span{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.assist{margin-top:14px}
+.sugg{background:rgba(232,197,94,.12);border:1px solid #e8c55e55;border-radius:10px;padding:10px 12px;margin:8px 0;font-size:15px}
+/* blackjack */
+.bjl{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:22px;align-items:start}
+@media(max-width:900px){.bjl{grid-template-columns:minmax(0,1fr)}}
+.felt{background:radial-gradient(ellipse at 50% 0%,#1a7a55,#0f4f38 60%,#0b3d2b);border-radius:28px 28px 18px 18px;border:10px solid #3b2414;box-shadow:inset 0 0 60px #0006,0 20px 40px #0007;padding:clamp(14px,3vw,30px);min-height:520px;display:flex;flex-direction:column;gap:12px}
+.felt .lbl{font-weight:600;color:#d9eadf;font-size:15px;margin-bottom:6px}
+.arc{text-align:center;font-family:"Bodoni Moda",serif;color:#e8c55ecc;font-size:clamp(14px,1.8vw,18px);border-top:2px solid #e8c55e55;border-radius:50%/20px;padding-top:8px}
+.cards{display:flex;gap:6px;min-height:104px;flex-wrap:wrap}
+.card{width:70px;height:100px;border-radius:8px;background:#fdfcf7;color:#1a1a1a;position:relative;box-shadow:0 3px 8px #0007;animation:dealin .25s ease-out;font-family:Georgia,serif}
+.card.rd{color:#c4161c}
+.card .tl{position:absolute;left:6px;top:4px;font:700 18px/1 Georgia,serif;text-align:center}
+.card .tl i{display:block;font-style:normal;font-size:16px}
+.card .ct{position:absolute;inset:0;display:grid;place-items:center;font-size:34px}
+.card.back{background:repeating-linear-gradient(45deg,#8c1d23 0 6px,#a8262d 6px 12px);border:4px solid #fdfcf7}
+@keyframes dealin{from{transform:translateY(-30px);opacity:0}}
+.hands{display:flex;gap:18px;flex-wrap:wrap}
+.hand{padding:8px;border-radius:12px;border:2px solid transparent}.hand.act{border-color:var(--gold);background:#0003}
+.hand .info{font-size:14px;margin-top:6px}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+.side{display:grid;gap:14px}
+.cnt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.cnt b{display:block;font-size:24px}.cnt span{font-size:13px;color:var(--mut)}
+.fb{font-size:15px;margin-top:6px;min-height:22px}
+/* stratégie */
+.stl{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:22px;align-items:start}
+@media(max-width:860px){.stl{grid-template-columns:minmax(0,1fr)}}
+.slist{display:grid;gap:6px;max-height:75vh;overflow:auto;padding-right:4px}
+@media(max-width:860px){.slist{max-height:340px}}
+.sitem{text-align:left;display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:9px 12px;height:auto}
+.sitem small{grid-column:1;color:var(--mut);font-weight:500;font-size:13px}
+.sitem.on{background:var(--ink);color:#0b2a20}.sitem.on .risk i:not(.f){background:rgba(0,0,0,.18)}.sitem.on small{color:#2b4a3e}
+.risk{display:inline-flex;gap:3px;vertical-align:middle}.risk i{width:9px;height:9px;border-radius:2px;background:rgba(255,255,255,.18)}.risk i.f{background:var(--red)}
+.sitem .risk{grid-row:1/span 2;grid-column:2;align-self:center}
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0}
+.steps li{counter-increment:s;position:relative;padding:6px 0 6px 42px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:4px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#201800;display:grid;place-items:center;font-weight:800;font-size:14px}
+.tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:20px;background:var(--card2);border:1px solid var(--line);margin-right:6px}
+.verdict{border-left:4px solid var(--gold);padding:8px 14px;background:rgba(232,197,94,.08);border-radius:0 10px 10px 0;margin:12px 0}
+.bsc{display:grid;grid-template-columns:40px repeat(10,minmax(0,1fr));gap:2px;font:600 12px Inter;text-align:center;margin-bottom:12px}
+.bsc div{padding:5px 0;border-radius:3px}.bsc .h{color:var(--mut)}
+.aH{background:#b8433f}.aS{background:#e9e3cf;color:#222}.aD{background:#e8c55e;color:#222}.aP{background:#4b7fd1}.aR{background:#8a8f99}
+.bsfelt{background:radial-gradient(ellipse at 50% 30%,#226440,#0f3320);border:1px solid #c9a54a;border-radius:14px;padding:12px 12px 8px;color:#f2ead2;margin:8px 0}
+.bsfelt h4{font:700 14px Georgia,serif;color:#e8c55e;letter-spacing:.07em;text-align:center;margin:0;text-transform:uppercase}.bsfelt h4 .neg{color:#ff6b6b}
+.bsrules{text-align:center;font-size:12px;color:#d9cfae;margin:4px 0 6px}.bspair{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media (max-width:760px){.bspair{grid-template-columns:1fr}}
+.bsT{margin:8px 0 3px;font-size:11px;color:#e8c55e;text-transform:uppercase;letter-spacing:.1em}
+.bsc2{margin-bottom:4px}.bsc2 .h{color:#e8d9a8;font-size:11.5px}.bsc2 div:not(.h){padding:4px 0;font-weight:700;position:relative}
+.bH{background:#2c9a50;color:#fff}.bS{background:#c7363a;color:#fff}.bD{background:#e2b955;color:#1d1608}.bDs{background:#e2b955;color:#1d1608;box-shadow:inset 0 0 0 2px #8a5a10}.bP{background:#3d6fd0;color:#fff}.bR{background:#8a8f99;color:#fff}.bRs{background:#8a8f99;color:#fff;box-shadow:inset 0 0 0 2px #c7363a}.bsnote{margin:6px 0 2px;padding:6px 9px;border-radius:8px;background:rgba(0,0,0,.35);border-left:3px solid #e8c55e;font-size:12.5px;color:#f2ead2}
+.bsdiff{outline:2px solid #fff3c4;outline-offset:-2px}.bshl{outline:3px solid #fff;outline-offset:1px;z-index:1;box-shadow:0 0 12px 3px rgba(255,255,255,.8);animation:bspulse 1.2s ease-in-out infinite alternate}
+@keyframes bspulse{from{box-shadow:0 0 4px 1px rgba(255,255,255,.5)}to{box-shadow:0 0 14px 4px rgba(255,255,255,.95)}}
+.bsleg{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:12px;margin:8px 0 2px}.bsleg i{font-style:normal;font-weight:700;padding:1px 7px;border-radius:4px;margin-right:5px}
+.bscd{margin-top:10px}.bscd summary{cursor:pointer;color:var(--gold,#e8c55e);font-weight:600}.bsmini .bsc2{font-size:11px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;margin:6px 0}.legend span{padding:2px 8px;border-radius:4px}
+/* charts */
+svg.chart{width:100%;height:260px;display:block}
+svg.chart text{fill:var(--mut);font:12px Inter,sans-serif}
+.prog{height:8px;background:rgba(255,255,255,.1);border-radius:4px;overflow:hidden;margin:8px 0}.prog div{height:100%;background:var(--gold);width:0}
+.slist2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2px 14px;max-height:340px;overflow:auto}
+.formula{background:rgba(0,0,0,.22);border-radius:10px;padding:6px 14px;margin:10px 0;overflow-x:auto}
+.eq h3{margin-top:6px}.eq{scroll-margin-top:120px}
+.toc{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}.toc a{flex:none;font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:20px;text-decoration:none;color:var(--ink)}
+.gauge{height:18px;border-radius:9px;background:linear-gradient(90deg,#4caf7a,#e8c55e,#e0703a,#d23b3b);position:relative;margin:14px 0 26px}
+.gauge i{position:absolute;top:-6px;width:4px;height:30px;background:#fff;border-radius:2px;box-shadow:0 0 0 2px #000a}
+.qs fieldset{border:0;padding:0;margin:0 0 14px}.qs legend{font-weight:600;margin-bottom:4px}
+.qs .chk{font-size:15px}
+.cust{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:22px;align-items:start}
+@media(max-width:900px){.cust{grid-template-columns:minmax(0,1fr)}}
+.citem{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}.citem b{flex:1 1 160px}
+
+.evb,.evs,.evw,.evz{display:inline-block;font-weight:700;font-size:14px;padding:4px 11px;border-radius:20px}
+.evs{background:#e8c55e;color:#231a03}.evb{background:#7ee0a1;color:#06260f}.evw{background:#ff7b72;color:#2a0505}.evz{background:#79c0ff;color:#04182b}
+.ex{margin-top:16px;border-color:#e8c55e66}.ex .cards{margin:4px 0}.ex .card{width:52px;height:74px}.ex .card .ct{font-size:24px}.ex .card .tl{font-size:15px}
+.aid td,.aid th{font-size:14px}.aid tr.best td{color:var(--gold);font-weight:700}
+details.fx{margin-top:10px;font-size:14px}details.fx summary{cursor:pointer;color:var(--gold);min-height:32px}details.fx p{margin:.4em 0}
+.rule{display:flex;flex-direction:column;gap:6px;margin:8px 0;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:14px}
+.rule .rl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.rule b{color:var(--gold);width:52px;flex:none;font-size:13px}
+.rule select{flex:1 1 180px;min-width:0}.rule input{width:84px;flex:none}.rule input,.rule select{min-height:40px;padding:6px 8px}
+.rule .rx{align-self:flex-end}.rule [hidden]{display:none!important}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+
+/* ---------- POKER ---------- */
+.pkmini{gap:3px;flex-wrap:nowrap;min-height:0}.pkmini .card{zoom:.5;margin:0}
+.pkl{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start}
+@media(max-width:980px){.pkl{grid-template-columns:1fr}}
+.pkfelt{background:#0b1a12;border-radius:22px;padding:14px;border:1px solid #2a3a30}
+.pkoval{position:relative;height:420px;border-radius:50%/42%;background:radial-gradient(ellipse at 50% 45%,#1f7a49 0%,#136038 55%,#0c4528 100%);border:12px solid #4a2c17;box-shadow:inset 0 0 40px rgba(0,0,0,.55),0 8px 30px rgba(0,0,0,.5);margin:40px 30px 46px}
+.pkcenter{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#e9f3ec;width:70%}
+.pkboard{display:flex;gap:6px;justify-content:center;min-height:74px}
+.pkboard .card,.pkcards .card{margin:0}
+.card.ghost{background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.25);box-shadow:none}
+.pkpot{margin-top:8px;font-weight:700;color:#f3d77c;font-size:16px}
+.pkseat{position:absolute;transform:translate(-50%,-50%);width:132px;text-align:center;background:rgba(10,18,14,.88);border:1px solid #33463a;border-radius:12px;padding:6px 6px 7px;font-size:12.5px;transition:opacity .3s,box-shadow .3s}
+.pkseat.s0{left:50%;top:100%}.pkseat.s1{left:5%;top:72%}.pkseat.s2{left:5%;top:24%}.pkseat.s3{left:50%;top:0}.pkseat.s4{left:95%;top:24%}.pkseat.s5{left:95%;top:72%}
+.pkseat.fold{opacity:.45}.pkseat.turn{box-shadow:0 0 0 2px #e8c55e,0 0 18px rgba(232,197,94,.6)}.pkseat.win{box-shadow:0 0 0 2px #3ecf75,0 0 18px rgba(62,207,117,.6)}
+.pkseat.hero{background:rgba(30,26,8,.92);border-color:#8a7330}
+.pkcards{display:flex;gap:3px;justify-content:center;min-height:40px;margin-bottom:4px}
+.pkcards .card{zoom:.5}.pkseat.hero .pkcards .card{zoom:.68}.pkboard .card{zoom:.8}
+.pknm{display:flex;align-items:center;gap:5px;justify-content:center}.pknm .bav{width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;font-size:10px;color:#fff;font-weight:700}
+.pkpos{font-size:10px;background:#26352c;border-radius:6px;padding:0 4px;color:#b9cbbf}
+.pkdb{background:#fff;color:#111;border-radius:50%;width:17px;height:17px;display:inline-grid;place-items:center;font-size:10px;font-weight:800}
+.pkst{color:#f3d77c;font-weight:700}.pkty{font-size:10.5px;color:#9fb3a6}
+.pkla{position:absolute;left:50%;top:-12px;transform:translateX(-50%);background:#e8c55e;color:#1a1405;font-weight:700;border-radius:8px;padding:1px 7px;font-size:11px;white-space:nowrap}.pkla.win{background:#3ecf75}
+.pkbet{position:absolute;left:50%;transform:translateX(-50%);bottom:-22px;background:#162119;border:1px solid #e8c55e;border-radius:10px;padding:0 7px;color:#f3d77c;font-size:11.5px;white-space:nowrap}
+.pkseat.s0 .pkbet{bottom:auto;top:-22px}.pkseat.s0 .pkla{top:auto;bottom:-14px}
+.pkmsg{text-align:center;margin:8px 0;min-height:24px}
+.pkacts .row{margin:6px 0;flex-wrap:wrap}.pkacts button{flex:1 1 110px}.pkpre button{flex:0 1 auto}
+.pklog{max-height:220px;overflow:auto;font-size:12.5px;color:#b9cbbf;line-height:1.5}
+.pkgrid{display:grid;grid-template-columns:repeat(13,1fr);gap:2px;max-width:560px;margin:8px 0;user-select:none}
+.pkg{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10.5px;background:#1b2a21;color:#8fa597;border-radius:3px;cursor:pointer;line-height:1.05;overflow:hidden}
+.pkg small{font-size:8.5px;opacity:.9}.pkg.hl{outline:2px solid #fff;outline-offset:-1px;animation:bspulse 1.2s infinite}
+.pkgrid.sm{max-width:300px;gap:1px}.pkgrid.sm .pkg{font-size:0;border-radius:2px}
+@media(max-width:640px){
+ .pkoval{height:340px;margin:34px 8px 40px;border-width:8px}
+ .pkseat{width:92px;font-size:11px;padding:4px}.pkseat.s1,.pkseat.s2{left:9%}.pkseat.s4,.pkseat.s5{left:91%}
+ .pkcards .card{zoom:.38}.pkseat.hero .pkcards .card{zoom:.55}
+ .pkboard{gap:3px;min-height:56px}.pkboard .card{zoom:.55}.pkcenter{width:64%}
+ .pkty{display:none}.pkg{font-size:8px}
+}
+
+/* ---------- MATHS ---------- */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.mcard h3{margin:0 0 4px}.mcard .row{flex-wrap:wrap;gap:6px}
+.mdrill .kpis{margin:10px 0}.mq{font-size:17px;min-height:120px}.mq .cards{min-height:0}.mq .mC{flex:1 1 200px;text-align:left}
+.mexm{margin:10px 0}.mexm div{margin-top:4px}.mtip{margin:10px 0}
+.msq{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0}.msq span{width:26px;height:22px;display:grid;place-items:center;font-size:11px;border-radius:4px;color:#fff;font-weight:700}
+.msq .r{background:#c7363a}.msq .n{background:#1b1b1b;border:1px solid #444}.msq .v{background:#2c9a50}
+.mhist{display:flex;align-items:flex-end;gap:2px;height:160px;margin:10px 0 4px;padding-bottom:16px;position:relative}
+.mhist div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;min-width:3px}
+.mhist i{display:block;width:100%;background:var(--gold);border-radius:2px 2px 0 0}.mhist small{position:absolute;bottom:-16px;font-size:9.5px;opacity:.75;white-space:nowrap}
+
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.9em;margin:0 3px;line-height:1.15}.fr>span{padding:0 3px}.fr>span:first-child{border-bottom:1px solid currentColor}.fr.nb>span:first-child{border:0}
+.bi{white-space:nowrap;display:inline-flex;align-items:center;vertical-align:middle}.bi>.fr{margin:0}.bi .bp{font-size:1.75em;line-height:1;font-weight:300;transform:scaleX(.8)}
+.pf{text-align:center;margin:12px 0;padding:10px 12px;font-family:Georgia,'Times New Roman',serif;font-size:1.08em;background:var(--card2);border-radius:10px;overflow-x:auto}
+.pfi{font-family:Georgia,'Times New Roman',serif;white-space:nowrap}
+.pbox{margin:12px 0;padding:10px 14px;border-radius:10px;border-left:4px solid;background:var(--card2)}.pbox .pbt{display:block;margin-bottom:4px;font-size:.92em;letter-spacing:.02em}
+.pbox ul,.pbox ol{margin:4px 0;padding-left:20px}
+.pdef{border-color:#6fb3ff}.pdef .pbt{color:#9fcbff}.pthm{border-color:var(--gold)}.pthm .pbt{color:var(--gold)}.pmeth{border-color:var(--ok)}
+.tblw{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+@media (max-width:520px){.ptab,.pwhy .tbl{font-size:.86em}}
+.qlv{font-size:.62em;vertical-align:middle;margin-left:6px}.qdef{background:rgba(255,138,128,.18);color:var(--bad)}
+.ksit{margin:14px 0;padding:12px 14px;border:1px solid rgba(232,197,94,.35);border-radius:12px;background:rgba(232,197,94,.05)}
+.ksh{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;margin-bottom:6px}.ksn{font-size:.78em;text-transform:uppercase;letter-spacing:.06em;color:var(--gold);font-weight:700}.kst{font-weight:700}
+.kscards{gap:14px;margin:6px 0;align-items:flex-end}.ksctx{margin:6px 0}.ksq{margin:8px 0;font-weight:600}.ksit details summary{cursor:pointer;color:var(--mut);font-size:.92em}.ksit details>div{margin-top:6px}
+.kscl{margin:8px 0 0;padding:8px 10px;border-radius:8px;background:rgba(121,192,255,.08)}
+.kpot{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.kpot span{display:flex;flex-direction:column;padding:4px 10px;border-radius:8px;background:var(--card2);min-width:84px}.kpot small{color:var(--mut);font-size:.78em}.kpot b{font-size:1.05em}
+.kcard{white-space:nowrap;font-weight:600}.kred{color:#ff7b72}
+.kcalc label{display:inline-flex;flex-direction:column;gap:4px;font-size:.9em;margin-right:8px}.kcalc input,.kcalc select{max-width:150px}
+.kbar{display:grid;grid-template-columns:minmax(120px,1.3fr) 2fr auto;gap:10px;align-items:center;margin:6px 0}.kbar .tr{margin:0}
+@media(max-width:600px){.kbar{grid-template-columns:1fr auto}.kbar .tr{grid-column:1/-1;grid-row:2}.kpot span{min-width:70px}}
+.pwhy{margin:4px 0 16px;border:1px solid rgba(121,192,255,.35);border-radius:10px;background:rgba(121,192,255,.07)}
+.pwhy>summary{cursor:pointer;padding:8px 14px;color:#79c0ff;font-weight:600;font-size:.95em}
+.pwhy>summary::before{content:'💡 '}
+.pwhy>div{padding:0 14px 10px}
+.pwhy .pwi{margin:2px 0 8px}
+.pws{margin:10px 0}.pws>b{display:block;color:#79c0ff;font-size:.88em;letter-spacing:.02em;margin-bottom:4px;text-transform:uppercase}
+.pws p{margin:4px 0}
+.pwst{margin:4px 0;padding-left:22px}.pwst li{margin:3px 0}
+.pwp{padding:8px 10px;border-radius:8px;background:rgba(255,138,128,.10);border-left:3px solid var(--bad)}.pwp>b{color:var(--bad);display:inline;text-transform:none;font-size:1em;letter-spacing:0}
+.pwr{margin:10px 0 0;padding-top:8px;border-top:1px dashed var(--line)}
+.pwtab td{text-align:left;vertical-align:top}
+.pwtab td:first-child{white-space:nowrap;font-weight:600;color:var(--gold);width:1%}
+.pvenn{display:block;max-width:300px;width:100%;margin:6px auto;color:var(--ink)}
+.ptri{font-family:ui-monospace,monospace;font-size:.92em;background:rgba(0,0,0,.2);padding:8px 10px;border-radius:8px;overflow-x:auto;line-height:1.5}
+.pmeth .pbt{color:var(--ok)}.pwarn{border-color:var(--bad)}.pwarn .pbt{color:var(--bad)}.pexm{border-color:rgba(255,255,255,.35)}
+.pproof{margin:-6px 0 12px;padding:6px 14px;border-radius:0 0 10px 10px;background:rgba(0,0,0,.18)}.pproof summary,.pex summary{cursor:pointer;color:var(--mut);font-size:.92em}.pproof>div,.pex details>div{margin-top:6px}
+.pex{margin:10px 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px}.pex>div:nth-child(2){margin:6px 0}.pst{color:var(--gold);letter-spacing:2px}
+.pobj{margin:4px 0 12px;padding:8px 14px;border-radius:10px;background:rgba(232,197,94,.08)}.pobj ul{margin:4px 0 0;padding-left:20px}
+.ptree{font-size:.95em;margin:10px 0;padding:8px 12px;border-radius:10px;background:var(--card2)}.ptree>div{margin:4px 0}.ptree>div>div{margin-left:22px;color:var(--mut)}.ptree small{opacity:.8}
+.ptab td,.ptab th{text-align:left}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="topin">
+ <div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#dc3b3b"/><circle cx="15" cy="15" r="14" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="5 5.99"/><circle cx="15" cy="15" r="8" fill="#f5f2e9"/><circle cx="15" cy="15" r="4" fill="#dc3b3b"/></svg>Casino Lab <small>roulette, blackjack &amp; poker</small></div>
+ <div class="solde">Capital<b id="hBank">1 000</b></div><a class="solde cagh" href="#portefeuille">Cagnotte<b id="hCag">0</b></a>
+ <nav class="tabs" id="nav">
+  <a href="#apprendre">Apprendre</a><a href="#maths">Maths &amp; calcul</a><a href="#roulette">Roulette</a><a href="#blackjack">Blackjack</a><a href="#poker">Poker</a><a href="#portefeuille">Portefeuille</a><a href="#strategies">Stratégies &amp; tutos</a><a href="#rentabilite">Rentabilité</a><a href="#profil">Profil de risque</a><a href="#equations">Équations</a><a href="#labo">Labo de tests</a><a href="#mes-strategies">Mes stratégies</a><a href="#fibonacci">Fibonacci+</a>
+ </nav>
+</div></header>
+
+<main>
+<!-- ============ APPRENDRE ============ -->
+<section class="view" id="v-apprendre">
+ <div class="wrap">
+  <h1>Apprendre à jouer</h1>
+  <p class="mut" style="max-width:780px">Un parcours complet pour partir de zéro : les règles, vos premières parties, puis les mises, la stratégie de base et les mathématiques du jeu. Chaque leçon se termine par un quiz aux questions renouvelées ; un bilan valide chaque niveau. Pour les probabilités et le calcul mental, voir l’onglet <a href="#maths" class="gold">Maths &amp; calcul</a>.</p>
+  <div class="row" style="margin-bottom:10px"><div class="seg" id="lnGame" style="margin:0"><button data-g="r" class="on">Roulette</button><button data-g="b">Blackjack</button><button data-g="p">Poker</button></div>
+   <div class="seg lnlv" id="lnLv" style="margin:0"></div></div>
+  <div class="stl"><div><div class="panel lnprog" id="lnProg"></div><div class="slist" id="lnList"></div><details class="panel gloss" id="lnGloss"></details></div><article class="panel" id="lnBody"></article></div>
+ </div>
+</section>
+
+<!-- ============ PORTEFEUILLE ============ -->
+<section class="view" id="v-maths">
+ <div class="wrap">
+  <div class="row between"><h1>Maths &amp; calcul mental</h1><div class="seg" id="mTabs"><button data-t="proba" class="on">Cours de probabilités</button><button data-t="poker">Maths du poker</button><button data-t="cours">Maths du joueur</button><button data-t="drill">Entraînement</button><button data-t="fiche">Fiche mémo</button></div></div>
+  <p class="mut" style="max-width:860px"><b>Cours de probabilités</b> : un vrai cours structuré, de la Seconde à la prépa puis au niveau expert, avec définitions, théorèmes, démonstrations, exercices corrigés et quiz. <b>Maths du joueur</b> : les calculs pratiques de la roulette, du blackjack et du poker. <b>Entraînement</b> : séries, défis chronométrés et mode survie pour transformer les calculs en réflexes.</p>
+  <div id="mCo"><div class="seg lnlv" id="mLv" style="margin:0 0 10px"></div>
+   <div class="stl"><div><div class="panel lnprog" id="mProg"></div><div class="slist" id="mList"></div></div><article class="panel" id="mBody"></article></div></div>
+  <div id="mDr" hidden></div>
+  <div id="mFi" hidden></div>
+ </div>
+</section>
+
+<section class="view" id="v-portefeuille">
+ <div class="wrap">
+  <h1>Mon portefeuille</h1>
+  <p class="mut" style="max-width:820px">Gérez votre argent comme un vrai joueur discipliné : un <b>capital de jeu</b>, avec lequel vous misez, et une <b>cagnotte</b> où vous mettez vos gains à l’abri. Ce qui est dans la cagnotte ne peut pas être perdu ; vous pouvez le remettre en jeu quand vous le décidez.</p>
+  <div class="kpis" id="wK"></div>
+  <div class="grid2">
+   <div class="panel">
+    <h3 style="margin-top:0">Mettre de côté</h3><p class="note" id="wBen"></p>
+    <div class="row"><input id="wOutV" type="number" min="0" step="10" placeholder="Montant" aria-label="Montant à mettre de côté" style="max-width:160px"><button id="wOutBtn" class="pri">Mettre dans la cagnotte</button></div>
+    <div class="row" style="margin-top:8px"><button id="wOutHalf" class="sm">La moitié du bénéfice</button><button id="wOutAll" class="sm">Tout le bénéfice</button></div>
+    <h3>Remettre en jeu</h3>
+    <div class="row"><input id="wInV" type="number" min="0" step="10" placeholder="Montant" aria-label="Montant à remettre en jeu" style="max-width:160px"><button id="wInBtn">Remettre sur le capital</button><button id="wInAll" class="sm">Toute la cagnotte</button></div>
+    <h3>Apporter de l’argent</h3>
+    <div class="row"><input id="wDepV" type="number" min="0" step="10" placeholder="Montant" aria-label="Montant de l’apport" style="max-width:160px"><button id="wDepBtn">Ajouter au capital</button></div>
+    <p class="note">Un apport est de l’argent « sorti de votre poche » : il augmente l’argent apporté, contrairement à une remise depuis la cagnotte.</p>
+    <p id="wMsg" aria-live="polite"></p>
+   </div>
+   <div class="panel">
+    <h3 style="margin-top:0">Mise de côté automatique</h3>
+    <label class="chk"><input type="checkbox" id="wAuto"> Mettre automatiquement une partie des gains de côté</label>
+    <div class="fields">
+     <label>Capital de référence<input id="wRef" type="number" min="0" step="50" value="1000"></label>
+     <label>Dès que le gain atteint<input id="wPal" type="number" min="1" step="10" value="200"></label>
+     <label>Part du bénéfice mise de côté (%)<input id="wPct" type="number" min="1" max="100" value="50"></label>
+    </div>
+    <p class="note" id="wAutoTxt"></p>
+    <p class="note">Exemple avec les valeurs par défaut : à 1 200 de capital, 100 partent dans la cagnotte et vous rejouez avec 1 100. Le mouvement se fait juste après la partie qui franchit le palier.</p>
+    <h3>Nouveau départ</h3>
+    <div class="row"><input id="wStart" type="number" min="1" step="100" value="1000" aria-label="Capital de départ" style="max-width:160px"><button id="wReset">Recommencer</button></div>
+    <p class="note">Remet le capital au montant choisi et vide la cagnotte. L’historique de vos parties est conservé.</p>
+   </div>
+  </div>
+  <div class="panel" style="margin-top:18px"><h3 style="margin-top:0">Évolution</h3><svg id="wChart" class="chart"></svg>
+   <p class="note"><span style="color:#e8c55e">━</span> patrimoine total · <span style="color:#79c0ff">━</span> capital de jeu · <span style="color:#7ee0a1">━</span> cagnotte · pointillés : argent apporté</p></div>
+  <div class="grid2" style="margin-top:18px"><div class="panel"><h3 style="margin-top:0">Vos réflexes de gestion</h3><div id="wSkill"></div></div>
+   <div class="panel"><h3 style="margin-top:0">Journal des mouvements</h3><div id="wJournal" class="scroll" style="max-height:420px"></div></div></div>
+  <div class="panel" style="margin-top:18px"><h3 style="margin-top:0">Séances gérées automatiquement</h3><p class="note">Les séances jouées avec la gestion de séance de l’assistant (roulette ou blackjack) : objectif, stop-loss et part du gain mise en cagnotte.</p><div id="wSeances"></div></div>
+ </div>
+</section>
+
+<!-- ============ ROULETTE ============ -->
+<section class="view" id="v-roulette">
+ <div class="wrap rl">
+  <div class="wheelbox">
+   <svg id="wheel" viewBox="0 0 320 320" role="img" aria-label="Cylindre de roulette à un zéro"></svg>
+   <div id="rResult" class="result">Faites vos jeux</div>
+   <div id="rHist" class="hist" aria-label="Derniers numéros"></div>
+  </div>
+  <div>
+   <div class="row between"><h1>Roulette anglaise</h1><button id="rT3" class="pri t3go" type="button">Mode table 3D</button></div>
+   <p class="mut" style="margin-top:-4px">37 cases, un seul zéro : l'avantage de la maison est de 2,70 % sur chaque mise (1,35 % sur les chances simples avec la partage).</p>
+   <div class="seg" id="rMode" role="group" aria-label="Type de mise">
+    <button data-m="plein" class="on">Plein</button><button data-m="cheval">Cheval</button><button data-m="trans">Transversale</button><button data-m="carre">Carré</button><button data-m="sixain">Sixain</button>
+   </div>
+   <div id="rTable" class="rtable"></div>
+   <div class="row" style="justify-content:space-between">
+    <div class="chips" id="rChips"></div>
+    <div class="note" id="rHint">Cliquez une case pour miser le jeton choisi.</div>
+   </div>
+   <div class="row"><span class="mut" style="font-size:14px">Annonces</span>
+    <button class="sm" data-ann="voisins">Voisins du zéro (9)</button><button class="sm" data-ann="tiers">Tiers (6)</button><button class="sm" data-ann="orphelins">Orphelins (5)</button><button class="sm" data-ann="zero">Jeu zéro (4)</button>
+   </div>
+   <div id="rBets" class="betlist"></div>
+   <div class="row" style="margin-top:6px">
+    <button id="rUndo">Annuler</button><button id="rClear">Effacer</button><button id="rRebet">Rejouer</button><button id="rDouble">Doubler</button>
+    <button id="rSpin" class="pri" style="flex:1 1 160px">Lancer la bille</button>
+   </div>
+   <div class="panel btp" id="rBotsP" style="margin-top:14px"></div>
+   <div class="panel" style="margin-top:14px"><h3>Aide à la décision</h3><div id="rAid"></div>
+    <details class="fx"><summary>Formules utilisées</summary>
+     <p><b>Espérance</b> E = Σ pᵢ·xᵢ sur les 37 numéros (xᵢ = résultat net si le numéro i sort). <b>Avantage de la maison</b> = −E / mise totale.</p>
+     <p><b>Variance</b> Var = Σ pᵢ·xᵢ² − E² ; <b>écart-type</b> σ = √Var. Sur N tours : moyenne N·E, écart-type σ·√N.</p>
+     <p><b>Doubler avant la ruine</b> en répétant la mise : P = (1 − e^(−aB)) / (1 − e^(−a·2B)) · e^(−aB) avec a = −2E/σ² et B le solde (approximation de diffusion de la ruine du joueur).</p></details></div>
+   <div class="panel assist">
+    <h3>Assistant de stratégie</h3>
+    <div class="fields">
+     <label>Stratégie<select id="aStrat"></select></label>
+     <label>Chance jouée<select id="aChance"><option value="rouge">Rouge</option><option value="noir">Noir</option><option value="pair">Pair</option><option value="impair">Impair</option><option value="manque">Manque</option><option value="passe">Passe</option></select></label>
+     <label>Unité de base<input id="aUnit" type="number" min="1" value="10"></label>
+    </div>
+    <div id="aSM"></div>
+    <div class="sugg" id="aSugg">Choisissez une stratégie pour recevoir la mise conseillée à chaque tour.</div>
+    <div class="row"><button id="aPlace">Placer la mise conseillée</button><button id="aAuto10">Jouer 10 tours auto</button><button id="aAuto100">100 tours auto</button></div>
+   </div>
+   <div class="row" style="margin-top:12px">
+    <label class="chk"><input type="checkbox" id="rPartage"> La partage (le zéro rend la moitié des chances simples)</label>
+    <label style="margin:0;flex:0 1 180px">Mise max par case<input id="rLimit" type="number" min="1" value="1000"></label>
+    <button id="rReset" class="sm">Gérer mon portefeuille</button>
+   </div>
+  </div>
+ </div>
+ <div class="band"><div class="wrap">
+  <div class="row between"><h2>Statistiques de votre session</h2><span class="note">Chaque tour est indépendant : ces chiffres décrivent le passé, ils ne prédisent rien.</span></div>
+  <div class="grid3">
+   <div class="panel"><h3>Répartition</h3><div id="rDist" class="bars"></div></div>
+   <div class="panel"><h3>Numéros chauds et froids</h3><div id="rHot"></div></div>
+   <div class="panel"><h3>Test d'équité du cylindre (χ²)</h3><div id="rChi"></div></div>
+  </div>
+  <div class="panel" style="margin-top:18px"><h3>Courbe du solde</h3><svg id="rCurve" class="chart" aria-label="Évolution du solde"></svg></div>
+ </div></div>
+</section>
+
+<!-- ============ BLACKJACK ============ -->
+<section class="view" id="v-blackjack">
+ <div class="wrap bjl">
+  <div>
+   <div class="row between"><h1>Blackjack</h1><button id="bT3" class="pri t3go" type="button">Mode table 3D</button></div>
+   <div class="felt">
+    <div><div class="lbl">Croupier <span id="dTot"></span></div><div class="cards" id="dCards"></div></div>
+    <div class="arc" id="bjArc">Le blackjack paie 3 pour 2 · Le croupier reste sur tous les 17</div>
+    <div class="bseats" id="bjBots" hidden></div>
+    <div class="hands" id="pHands"></div>
+    <div id="bjMsg" class="result" style="text-align:center">Placez votre mise puis distribuez.</div>
+    <div class="controls" id="bjCtl">
+     <button id="bHit">Tirer</button><button id="bStand">Rester</button><button id="bDbl">Doubler</button><button id="bSplit">Séparer</button><button id="bSurr">Abandonner</button>
+     <span class="note" style="align-self:center">Raccourcis : T, R, D, S, A, espace</span>
+     <button id="bIns" class="sm">Assurance</button><button id="bNoIns" class="sm">Pas d'assurance</button>
+    </div>
+    <div class="row"><div class="chips" id="bjChips" style="margin:0"></div>
+     <div>Mise <b id="bjStake" class="gold" style="font-size:20px">0</b></div>
+     <button id="bClr" class="sm">Effacer</button>
+     <button id="bDeal" class="pri" style="flex:1 1 140px">Distribuer</button>
+    </div>
+   </div>
+  </div>
+  <aside class="side">
+   <div class="panel"><div class="row between"><h3 style="margin:0">Comptage Hi-Lo</h3><label class="chk"><input type="checkbox" id="bShowCnt" checked> Afficher</label></div>
+    <div class="cnt" id="bCnt"></div><p class="note" id="bEdge"></p></div>
+   <div class="panel"><div class="row between"><h3 style="margin:0">Aide à la décision</h3>
+    <select id="bAdvMode" style="width:auto"><option value="basic">Stratégie de base</option><option value="dev">Base + Illustrious 18</option><option value="off">Masquer (s'entraîner)</option></select></div>
+    <div class="sugg" id="bAdv">—</div><div id="bAid"></div><div class="fb" id="bFb"></div><p class="note" id="bAcc"></p>
+    <details id="bCarteD" class="bscd"><summary>Carte de stratégie (la case de votre main est surlignée)</summary><div id="bCarte"></div></details>
+    <details class="fx"><summary>Formules utilisées</summary>
+     <p><b>Rester</b> : E = P(croupier saute) + P(votre total &gt; croupier) − P(votre total &lt; croupier).</p>
+     <p><b>Tirer</b> : E = Σ p(carte) × max(E rester, E tirer) du nouveau total, −1 si vous sautez. <b>Doubler</b> : E = 2 × Σ p(carte) × E rester. <b>Séparer</b> : 2 × espérance d’une main partant d’une carte (sans re-séparation). <b>Abandonner</b> : −0,5.</p>
+     <p>Les p(carte) viennent de la composition exacte des cartes non vues ; les tirages suivants sont supposés indépendants (approximation très fine en sabot). Si le croupier a vérifié son blackjack, les probabilités en tiennent compte.</p>
+     <p><b>Écart-type</b> d’une main ≈ 1,15 mise. <b>Avantage maison</b> = −E. <b>Risque de ruine</b> (avantage μ &gt; 0) : RoR ≈ exp(−2μB/σ²).</p></details></div>
+   <div class="panel btp" id="bBotsP"></div>
+   <div class="panel"><h3>Mise conseillée</h3>
+    <label>Stratégie de mise<select id="bStrat"></select></label>
+    <label>Unité<input id="bUnit" type="number" min="1" value="10"></label>
+    <div class="sugg" id="bBetSugg"></div><button id="bUseSugg" class="sm">Utiliser cette mise</button><div id="bSM" style="margin-top:10px"></div></div>
+   <div class="panel"><h3>Règles de la table</h3>
+    <div class="fields">
+     <label>Jeux de cartes<select id="rDecks"><option>1</option><option>2</option><option>4</option><option selected>6</option><option>8</option></select></label>
+     <label>Paiement du blackjack<select id="rPay"><option value="1.5">3 pour 2</option><option value="1.2">6 pour 5</option><option value="1">1 pour 1</option></select></label>
+     <label>Pénétration du sabot<select id="rPen"><option value="0.65">65 %</option><option value="0.75" selected>75 %</option><option value="0.83">83 %</option></select></label>
+    </div>
+    <label class="chk"><input type="checkbox" id="rH17"> Le croupier tire sur 17 souple (H17)</label>
+    <label class="chk"><input type="checkbox" id="rDas" checked> Doubler après séparation</label>
+    <label class="chk"><input type="checkbox" id="rSurr"> Abandon tardif autorisé</label>
+    <label class="chk"><input type="checkbox" id="rEnhc"> Sans carte cachée (règle européenne)</label>
+    <p class="note" id="rHE"></p>
+   </div>
+  </aside>
+ </div>
+</section>
+
+<!-- ============ STRATÉGIES ============ -->
+<section class="view" id="v-strategies">
+ <div class="wrap">
+  <h1>Stratégies et tutoriels</h1>
+  <p class="mut" style="max-width:780px">Débutant ? Commencez par l’onglet <a href="#apprendre" class="gold">Apprendre</a>, qui explique les règles pas à pas. Ici : toutes les tactiques connues, avec leur mode d'emploi pas à pas, un exemple calculé par le moteur du jeu et leur verdict mathématique. À la roulette, aucune ne change l'espérance (−2,70 %) : elles déplacent seulement le risque. Au blackjack, seuls la stratégie de base et le comptage modifient réellement l'avantage. Au poker, on joue contre les autres joueurs : une bonne stratégie y est réellement gagnante, et les tutoriels vont du débutant au niveau avancé.</p>
+  <div class="row" style="margin-bottom:14px"><div class="seg" id="sFilt" style="margin:0"><button data-f="all" class="on">Toutes</button><button data-f="r">Roulette</button><button data-f="b">Blackjack</button><button data-f="p">Poker</button><button data-f="m">Gestion</button></div>
+   <input id="sSearch" placeholder="Rechercher une stratégie" style="max-width:280px"></div>
+  <div class="stl"><div class="slist" id="sList"></div><article class="panel" id="sDetail"></article></div>
+ </div>
+</section>
+
+<!-- ============ RENTABILITÉ ============ -->
+<section class="view" id="v-rentabilite">
+ <div class="wrap">
+  <h1>Calculateur de rentabilité</h1>
+  <p class="mut" style="max-width:780px">Espérance, volatilité et probabilité d'être gagnant, calculées exactement (loi binomiale) ou par le théorème central limite. Le premier panneau analyse les parties que vous avez réellement jouées ici.</p>
+  <div class="panel" style="margin-bottom:18px"><div class="row between"><h2 style="margin:0">Vos parties jouées</h2><button id="hClear" class="sm">Effacer l'historique</button></div><div id="myStats"></div></div>
+  <div class="panel" style="margin-bottom:18px"><h2>Projection Monte-Carlo de votre jeu</h2>
+   <p class="note" id="mcHint"></p>
+   <div class="fields">
+    <label>Jeu<select id="mcGame"><option value="r">Roulette</option><option value="b">Blackjack (stratégie de base)</option></select></label>
+    <label id="mcBetL">Type de mise<select id="mcBet"></select></label>
+    <label>Mise par partie<input id="mcStake" type="number" min="1" value="10"></label>
+    <label>Bankroll<input id="mcBank" type="number" min="1" value="1000"></label>
+    <label>Parties par session<input id="mcRounds" type="number" min="10" max="5000" value="200"></label>
+    <label>Sessions simulées<input id="mcSess" type="number" min="1000" max="50000" value="10000"></label>
+    <label>Stop-loss (0 = aucun)<input id="mcSL" type="number" min="0" value="0"></label>
+    <label>Objectif de gain (0 = aucun)<input id="mcTP" type="number" min="0" value="0"></label>
+   </div>
+   <div class="row"><button id="mcRun" class="pri">Simuler</button><div class="prog" style="flex:1"><div id="mcProg"></div></div></div>
+   <div id="mcOut"></div>
+   <div class="grid2" id="mcCharts" hidden><div><p class="mut">Éventail des bankrolls (10e–90e centile, médiane, moyenne)</p><svg id="mcFan" class="chart"></svg></div><div><p class="mut">Bankrolls en fin de session</p><svg id="mcHist" class="chart"></svg></div></div>
+  </div>
+  <div class="grid2">
+   <div class="panel"><h2>Roulette</h2>
+    <div class="fields">
+     <label>Type de mise<select id="cBet"></select></label>
+     <label>Mise totale par tour<input id="cStake" type="number" min="1" value="10"></label>
+     <label>Nombre de tours<input id="cN" type="number" min="1" value="200"></label>
+     <label>Tours par heure<input id="cSph" type="number" min="1" value="40"></label>
+    </div>
+    <label class="chk"><input type="checkbox" id="cPartage"> Appliquer la partage</label>
+    <div id="cOut"></div>
+    <h3 style="margin-top:14px">Probabilité d'être gagnant selon la durée</h3>
+    <svg id="cCurve" class="chart" aria-label="Probabilité d'être en gain selon le nombre de tours"></svg>
+   </div>
+   <div class="panel"><h2>Blackjack</h2>
+    <p class="note" id="cbRules"></p>
+    <div class="fields">
+     <label>Mise par main<input id="cbStake" type="number" min="1" value="10"></label>
+     <label>Mains par heure<input id="cbHph" type="number" min="1" value="70"></label>
+     <label>Heures de jeu<input id="cbH" type="number" min="0.5" step="0.5" value="3"></label>
+     <label>True count (comptage)<input id="cbTC" type="number" step="1" value="0"></label>
+    </div>
+    <div id="cbOut"></div>
+    <h3>Avantage selon le true count</h3><div id="cbTCbars" class="bars"></div>
+   </div>
+   <div class="panel"><h2>Martingale : le vrai prix</h2>
+    <div class="fields">
+     <label>Mise de départ<input id="mBase" type="number" min="1" value="10"></label>
+     <label>Plafond de table<input id="mLimit" type="number" min="1" value="2000"></label>
+     <label>Bankroll<input id="mBank" type="number" min="1" value="5000"></label>
+     <label>Tours joués<input id="mN" type="number" min="1" value="500"></label>
+    </div>
+    <div id="mOut"></div>
+   </div>
+   <div class="panel"><h2>Ruine du joueur</h2>
+    <p class="note">Chances simples, probabilité d'atteindre l'objectif avant de tout perdre.</p>
+    <div class="fields">
+     <label>Bankroll<input id="gBank" type="number" min="1" value="1000"></label>
+     <label>Gain visé<input id="gGoal" type="number" min="1" value="500"></label>
+     <label>Mise par coup<input id="gUnit" type="number" min="1" value="10"></label>
+    </div>
+    <div id="gOut"></div>
+   </div>
+   <div class="panel"><h2>Risque de ruine du compteur</h2>
+    <p class="note">Formule de diffusion : RoR = exp(−2μB/σ²).</p>
+    <div class="fields">
+     <label>Bankroll (unités)<input id="kB" type="number" min="1" value="400"></label>
+     <label>Gain moyen / 100 mains (unités)<input id="kW" type="number" step="0.1" value="1.5"></label>
+     <label>Écart-type / 100 mains (unités)<input id="kS" type="number" step="0.5" value="30"></label>
+    </div>
+    <div id="kOut"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ PROFIL ============ -->
+<section class="view" id="v-profil">
+ <div class="wrap">
+  <h1>Votre profil de risque</h1>
+  <div class="grid2">
+   <form class="panel qs" id="pForm">
+    <fieldset><legend>Que représente votre budget de jeu ?</legend>
+     <label class="chk"><input type="radio" name="q1" value="0" checked> De l'argent de loisir que je peux perdre entièrement</label>
+     <label class="chk"><input type="radio" name="q1" value="2"> Une partie de mon épargne</label>
+     <label class="chk"><input type="radio" name="q1" value="9"> De l'argent dont j'ai besoin</label></fieldset>
+    <fieldset><legend>Votre objectif principal</legend>
+     <label class="chk"><input type="radio" name="q2" value="0" checked> Jouer longtemps et me divertir</label>
+     <label class="chk"><input type="radio" name="q2" value="2"> Un petit gain régulier</label>
+     <label class="chk"><input type="radio" name="q2" value="4"> Doubler vite ma mise</label></fieldset>
+    <fieldset><legend>Après avoir perdu la moitié de votre budget…</legend>
+     <label class="chk"><input type="radio" name="q3" value="0" checked> J'arrête la session</label>
+     <label class="chk"><input type="radio" name="q3" value="2"> Je continue avec la même mise</label>
+     <label class="chk"><input type="radio" name="q3" value="6"> J'augmente les mises pour me refaire</label></fieldset>
+    <fieldset><legend>Volatilité acceptée</legend>
+     <label class="chk"><input type="radio" name="q4" value="0"> Faible : des petites variations</label>
+     <label class="chk"><input type="radio" name="q4" value="2" checked> Moyenne</label>
+     <label class="chk"><input type="radio" name="q4" value="4"> Forte : tout ou rien</label></fieldset>
+    <fieldset><legend>Fréquence de jeu</legend>
+     <label class="chk"><input type="radio" name="q5" value="0" checked> Occasionnelle</label>
+     <label class="chk"><input type="radio" name="q5" value="2"> Chaque semaine</label>
+     <label class="chk"><input type="radio" name="q5" value="5"> Presque tous les jours</label></fieldset>
+    <div class="fields">
+     <label>Budget de la session<input id="pBank" type="number" min="1" value="500"></label>
+     <label>Mise habituelle<input id="pBet" type="number" min="1" value="10"></label>
+     <label>Gain visé<input id="pGoal" type="number" min="1" value="250"></label>
+     <label>Durée (heures)<input id="pHours" type="number" min="0.5" step="0.5" value="2"></label>
+     <label>Jeu<select id="pGame"><option value="r">Roulette</option><option value="b">Blackjack</option></select></label>
+    </div>
+   </form>
+   <div class="panel" id="pOut"></div>
+  </div>
+  <div class="panel" style="margin-top:18px"><h2>Analyse de votre comportement réel</h2><div id="pBehav"></div></div>
+ </div>
+</section>
+
+<!-- ============ ÉQUATIONS ============ -->
+<section class="view" id="v-equations">
+ <div class="wrap" style="max-width:980px">
+  <h1>Les équations qui décident</h1>
+  <p class="mut">Les outils probabilistes avancés pour évaluer chaque décision. Notations : p = probabilité de gain, q = 1 − p, b = gain net pour 1 misé.</p>
+  <nav class="toc scroll">
+   <a href="#eq1">Espérance</a><a href="#eq2">Variance</a><a href="#eq3">Binomiale</a><a href="#eq4">TCL</a><a href="#eq5">Ruine du joueur</a><a href="#eq6">Martingale</a><a href="#eq7">Arrêt optimal</a><a href="#eq8">Séries</a><a href="#eq9">Kelly</a><a href="#eq10">Risque de ruine</a><a href="#eq11">True count</a><a href="#eq12">Assurance</a><a href="#eq13">N0 et SCORE</a><a href="#eq14">Chi²</a><a href="#eq15">Markov</a><a href="#eq16">Bold play</a>
+  </nav>
+  <div class="panel eq" id="eq1"><h3>1. Espérance mathématique</h3>
+   <div class="formula">$$E[X]=\sum_i p_i\,x_i \qquad E_{\text{plein}}=\tfrac{1}{37}\cdot 35-\tfrac{36}{37}\cdot 1=-\tfrac{1}{37}\approx-2{,}70\,\%$$</div>
+   <p>Pour une mise couvrant n numéros payée \(\tfrac{36}{n}-1\) : \(E=\tfrac{n}{37}\left(\tfrac{36}{n}-1\right)-\tfrac{37-n}{37}=-\tfrac{1}{37}\). Toutes les mises de la roulette anglaise ont donc la même espérance. Avec la partage, les chances simples passent à \(-\tfrac{1}{74}\approx-1{,}35\,\%\).</p></div>
+  <div class="panel eq" id="eq2"><h3>2. Variance et écart-type</h3>
+   <div class="formula">$$\operatorname{Var}(X)=E[X^2]-E[X]^2,\qquad \sigma=\sqrt{\operatorname{Var}(X)}$$</div>
+   <p>Chance simple : \(\sigma\approx0{,}9996\). Douzaine : \(\sigma\approx1{,}40\). Plein : \(\sigma\approx5{,}84\). Blackjack (stratégie de base) : \(\sigma\approx1{,}15\) par main. À espérance égale, choisir le plein multiplie la volatilité par près de 6 : plus de chances de gros gains et de pertes rapides.</p></div>
+  <div class="panel eq" id="eq3"><h3>3. Loi binomiale : probabilité exacte d'être gagnant</h3>
+   <div class="formula">$$P(W=k)=\binom{N}{k}p^k q^{N-k},\qquad P(\text{gain})=P\!\left(W>\frac{N}{b+1}\right)$$</div>
+   <p>Après N tours avec W coups gagnants, le résultat vaut \(W(b+1)-N\) unités. Exemple : 100 tours sur rouge, il faut au moins 51 gains ; \(P\approx35{,}5\,\%\). C'est le calcul exact utilisé par le calculateur.</p></div>
+  <div class="panel eq" id="eq4"><h3>4. Loi des grands nombres et théorème central limite</h3>
+   <div class="formula">$$S_N\approx\mathcal N\!\left(N\mu,\;N\sigma^2\right),\qquad P(S_N>0)\approx\Phi\!\left(\frac{\mu\sqrt N}{\sigma}\right)\xrightarrow[N\to\infty]{}0$$</div>
+   <p>L'espérance de perte croît comme N, l'écart-type seulement comme \(\sqrt N\). Plus on joue longtemps, plus le résultat colle à −2,70 % du total misé. Sur chances simples, P(gain) tombe sous 10 % vers 2 200 tours et sous 1 % vers 7 400 tours.</p></div>
+  <div class="panel eq" id="eq5"><h3>5. Ruine du joueur</h3>
+   <div class="formula">$$P(\text{atteindre }N\text{ avant }0\mid i)=\frac{(q/p)^i-1}{(q/p)^N-1},\qquad \frac qp=\frac{19}{18}$$</div>
+   <p>i = bankroll en unités, N = objectif en unités. Avec 100 unités pour viser 150 à 1 unité par coup : 6,7 % seulement. Avec un jeu juste (p = q) ce serait 66,7 %. Les petites mises sur longue durée sont la pire façon d'atteindre un objectif.</p></div>
+  <div class="panel eq" id="eq6"><h3>6. Espérance d'une série de martingale</h3>
+   <div class="formula">$$E[\text{série}]=\underbrace{(1-q^n)\cdot1}_{\text{gain}}-\underbrace{q^n(2^n-1)}_{\text{perte}}=1-(2q)^n$$</div>
+   <p>n = nombre maximal de doublements permis par la bankroll ou le plafond. Comme \(2q=\tfrac{38}{37}>1\), l'espérance est négative pour tout n : on gagne presque toujours 1 unité, mais la rare série perdante efface tout. Avec n = 8 : \(q^8\approx0{,}48\,\%\) de risque par série, perte de 255 unités.</p></div>
+  <div class="panel eq" id="eq7"><h3>7. Théorème d'arrêt optimal (Doob)</h3>
+   <div class="formula">$$X_n \text{ surmartingale},\ \tau \text{ temps d'arrêt borné} \;\Rightarrow\; E[X_\tau]\le X_0$$</div>
+   <p>La fortune d'un joueur face à un jeu défavorable est une surmartingale. Aucune règle de mise ni règle d'arrêt (stop-win, stop-loss, attendre une série) ne peut rendre l'espérance positive. C'est la preuve qu'aucun système de progression ne bat la roulette.</p></div>
+  <div class="panel eq" id="eq8"><h3>8. Séries et sophisme du joueur</h3>
+   <div class="formula">$$P(\text{rouge}\mid 10\ \text{noirs avant})=\tfrac{18}{37},\qquad E[T_r]=\frac{p^{-r}-1}{1-p}$$</div>
+   <p>Les tours sont indépendants : un « retard » n'augmente pas la probabilité. \(E[T_r]\) est le nombre moyen de tours pour voir r résultats identiques d'affilée (probabilité p chacun). Une série de 10 noirs (p = 18/37) arrive en moyenne tous les ≈ 2 600 tours, soit quelques fois par mois sur une table active.</p></div>
+  <div class="panel eq" id="eq9"><h3>9. Critère de Kelly</h3>
+   <div class="formula">$$f^*=\frac{bp-q}{b}\qquad\text{(roulette : }f^*=-\tfrac{1}{37}\cdot\tfrac{1}{b}<0\Rightarrow\text{ne pas miser)},\qquad f^*_{\text{BJ}}\approx\frac{\text{avantage}}{\sigma^2}\approx\frac{\text{avantage}}{1{,}33}$$</div>
+   <p>Kelly maximise la croissance logarithmique du capital. Il ne recommande de miser que si l'avantage est positif, ce qui n'arrive qu'au blackjack avec un true count élevé. Les pros jouent souvent ½ Kelly pour diviser la volatilité.</p></div>
+  <div class="panel eq" id="eq10"><h3>10. Risque de ruine (approximation de diffusion)</h3>
+   <div class="formula">$$\text{RoR}=\exp\!\left(-\frac{2\mu B}{\sigma^2}\right),\qquad B_{\text{requis}}=-\frac{\sigma^2\ln(\text{RoR})}{2\mu}$$</div>
+   <p>μ et σ² par main, B en unités. Un compteur gagnant 1,5 unité/100 mains avec σ = 30 unités/100 mains : μ = 0,015, σ² = 9. Pour 5 % de risque de ruine il faut ≈ 900 unités.</p></div>
+  <div class="panel eq" id="eq11"><h3>11. Comptage : true count et avantage</h3>
+   <div class="formula">$$TC=\frac{RC}{\text{jeux restants}},\qquad \text{avantage}\approx-HE+0{,}5\,\%\times TC$$</div>
+   <p>Le running count Hi-Lo (+1 pour 2-6, −1 pour 10-As) est normalisé par le nombre de jeux restants. Chaque point de true count vaut environ +0,5 % pour le joueur. Avec un avantage maison de 0,5 %, on passe en positif dès TC ≈ +1.</p></div>
+  <div class="panel eq" id="eq12"><h3>12. Assurance</h3>
+   <div class="formula">$$E[\text{assurance}]=2\,P(10)-\big(1-P(10)\big)=3P(10)-1 \;>0 \iff P(10)>\tfrac13$$</div>
+   <p>Dans un sabot neuf \(P(10)=\tfrac{16}{52}\approx30{,}8\,\%\) : espérance −7,7 %. L'assurance ne devient rentable qu'avec un excès de dix, soit TC ≥ +3 en Hi-Lo.</p></div>
+  <div class="panel eq" id="eq13"><h3>13. N0 et SCORE</h3>
+   <div class="formula">$$N_0=\frac{\sigma^2}{\mu^2},\qquad \text{SCORE}=\frac{\mu^2}{\sigma^2}\times 10^6\ \text{(par 100 mains, bankroll de 10 000 unités, Kelly)}$$</div>
+   <p>N0 est le nombre de mains après lequel le gain espéré égale un écart-type : en dessous, la chance domine. Pour un compteur typique, N0 se compte en dizaines de milliers de mains. Une roulette n'a pas de N0 : μ y est négatif.</p></div>
+  <div class="panel eq" id="eq14"><h3>14. Test du χ² pour détecter un cylindre biaisé</h3>
+   <div class="formula">$$\chi^2=\sum_{n=0}^{36}\frac{(O_n-E_n)^2}{E_n},\quad E_n=\frac{N}{37},\quad 36\ \text{degrés de liberté, seuil 5 \% : }51{,}0$$</div>
+   <p>Pour détecter un biais réel il faut des milliers de tours : un numéro qui sort 20 % plus souvent que prévu demande environ 3 600 relevés pour dépasser 2 écarts-types, et bien plus pour le prouver avec le test global. L'onglet Roulette calcule ce test en direct sur vos tours.</p></div>
+  <div class="panel eq" id="eq15"><h3>15. Chaîne de Markov d'une progression</h3>
+   <div class="formula">$$\pi_{k+1}=\pi_k\,M,\qquad M_{i,i+1}=q,\quad M_{i,0}=p,\quad M_{n,0}=1$$</div>
+   <p>L'état est le palier de la progression (martingale : palier i = mise \(2^i\)). La loi stationnaire donne la fréquence de chaque palier et la mise moyenne. On retrouve que la mise moyenne augmente sans changer l'espérance par unité misée : la perte attendue est toujours 2,70 % du total misé.</p></div>
+  <div class="panel eq" id="eq16"><h3>16. Bold play (Dubins et Savage)</h3>
+   <div class="formula">$$f(x)=\begin{cases}p\,f(2x) & x\le\tfrac12\\ p+q\,f(2x-1) & x>\tfrac12\end{cases}$$</div>
+   <p>x = bankroll / objectif. Dans un jeu défavorable, pour atteindre un objectif fixé, la stratégie la plus probable est de miser le maximum nécessaire en un minimum de coups. Doubler 1 000 € en une seule mise sur rouge : 48,6 % ; en jouant 10 € par coup : environ 0,45 %.</p></div>
+ </div>
+</section>
+
+<!-- ============ LABO ============ -->
+<section class="view" id="v-poker">
+ <div class="wrap">
+  <div class="row between"><h1>Poker : Texas Hold’em No-Limit</h1><div class="seg" id="pkTabs"><button data-t="table" class="on">Table</button><button data-t="tools">Outils et calculateurs</button></div></div>
+  <div id="pkTableV" class="pkl">
+   <div>
+    <div class="pkfelt" id="pkTableW"><div class="pkoval" id="pkFelt"></div></div>
+    <div id="pkMsg" class="result pkmsg">Asseyez-vous pour jouer contre des bots aux styles différents.</div>
+    <div class="pkacts" id="pkActs" hidden>
+     <div class="row"><button id="pkFold">Se coucher</button><button id="pkCall">Checker / suivre</button><button id="pkRaise" class="pri">Relancer</button></div>
+     <div class="row" id="pkAmtW"><input id="pkAmt" type="range" min="0" max="100" step="1" style="flex:1 1 160px"><input id="pkAmtN" type="number" style="width:96px"></div>
+     <div class="row pkpre" id="pkPre"></div>
+     <div class="row"><button id="pkNextB" class="pri" style="flex:1 1 150px">Main suivante</button><button id="pkRebuyB" class="sm">Recaver</button><button id="pkLeaveB" class="sm">Quitter la table</button><span class="note">Raccourcis : F se coucher, C checker/suivre, R relancer, espace main suivante</span></div>
+    </div>
+    <div class="panel" id="pkSetup"><h3>S’asseoir à une table</h3><div class="fields" id="pkSetupF"></div><button id="pkSitB" class="pri">S’asseoir</button>
+     <p class="note">Les bots jouent des stratégies réelles (TAG, LAG, roc, calling station, maniaque…) et décident avec le même moteur que l’aide. Votre cave est prélevée sur le capital et y revient quand vous quittez la table. Monnaie fictive uniquement.</p></div>
+    <div class="panel" id="pkPlay" hidden><h3>Historique de la main</h3><div class="pklog" id="pkLog"></div></div>
+    <div class="panel"><h3>Vos statistiques</h3><div id="pkStats"></div></div>
+   </div>
+   <aside class="side">
+    <div class="panel"><div class="row between"><h3 style="margin:0">Aide à la décision</h3><span class="note" id="pkBankI"></span></div>
+     <div class="fields"><label>Stratégie de référence<select id="pkAidS"></select></label>
+      <label>Conseil<select id="pkAidM"><option value="show">Afficher</option><option value="hide">Masquer (s’entraîner puis comparer)</option><option value="off">Désactiver l’aide</option></select></label></div>
+     <div id="pkAid"></div>
+     <details class="fx"><summary>Comment l’aide calcule</summary><p><b>Équité</b> : part du pot que votre main gagne en moyenne, simulée par Monte-Carlo contre les ranges <b>estimées</b> des adversaires (à partir de leurs actions et de leurs statistiques observées, jamais de leurs cartes ni de leur stratégie).</p><p><b>Cote du pot</b> : équité nécessaire = à payer / (pot + à payer). Si votre équité dépasse ce seuil, suivre est rentable à long terme, hors cotes implicites.</p><p><b>Outs</b> : cartes qui améliorent votre main ; règle du 2 et du 4 pour estimer vite la probabilité de toucher.</p></details>
+    </div>
+    <div class="panel"><h3>Réglages de la table</h3>
+     <label class="chk"><input type="checkbox" id="pkShowS"> Afficher la stratégie des bots (sinon : profil déduit de leurs statistiques)</label>
+     <label class="chk"><input type="checkbox" id="pkAutoN"> Enchaîner automatiquement les mains</label>
+     <label>Vitesse des bots<select id="pkSpeed"><option value="0">Lente</option><option value="1">Normale</option><option value="2">Rapide</option></select></label>
+     <p class="note">Positions : BTN = bouton (parle en dernier après le flop), SB / BB = blindes, UTG = premier de parole, HJ = hijack, CO = cutoff.</p></div>
+   </aside>
+  </div>
+  <div id="pkToolsV" hidden>
+   <div class="seg scroll" id="pkToolT"><button data-t="eq" class="on">Équité</button><button data-t="odds">Cotes et outs</button><button data-t="charts">Tableaux préflop</button><button data-t="push">Push or fold</button><button data-t="icm">ICM</button><button data-t="var">Variance et bankroll</button></div>
+   <div class="panel" id="pkToolB" style="margin-top:12px"></div>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="v-labo">
+ <div class="wrap">
+  <h1>Labo de tests Monte-Carlo</h1>
+  <p class="mut" style="max-width:800px">Simulez des milliers de sessions avec les mêmes tirages pour chaque stratégie (nombres aléatoires communs) et comparez gains, ruines et volatilité.</p>
+  <div class="seg" id="lGame" style="margin-bottom:12px"><button data-g="r" class="on">Roulette</button><button data-g="b">Blackjack</button><button data-g="p">Poker</button></div>
+  <div id="lPk" hidden><div class="grid2">
+   <div class="panel"><h3>Backtest de stratégies de poker</h3>
+    <p class="note">Chaque stratégie cochée joue des milliers de mains de cash game (6 joueurs, 100 BB) contre le même champ d’adversaires, avec les mêmes cartes pour toutes. Les décisions passent par le moteur complet : ranges préflop, équité simulée, cotes du pot, lecture des adversaires.</p>
+    <div class="fields"><label>Adversaires<select id="lpField"></select></label>
+     <label>Mains par stratégie<input id="lpHands" type="number" min="500" max="100000" step="500"></label>
+     <label>Précision des calculs d’équité<select id="lpTrials"><option value="30">Rapide (30 tirages)</option><option value="60">Normale (60)</option><option value="150">Fine (150, lent)</option></select></label>
+     <label>Graine aléatoire<input id="lpSeed" type="number"></label></div>
+   </div>
+   <div class="panel"><h3>Stratégies à comparer</h3><div class="slist2" id="lpList"></div>
+    <div class="row" style="margin-top:12px"><button id="lpRun" class="pri" style="flex:1">Lancer la simulation</button><button id="lpStop">Arrêter</button></div>
+    <div class="prog"><div id="lpProg"></div></div><p class="note" id="lpStatus"></p></div>
+  </div><div id="lpRes" style="margin-top:18px"></div></div>
+  <div id="lRB"><div class="grid2">
+   <div class="panel">
+    <div class="fields">
+     <label>Bankroll<input id="lBank" type="number" min="1" value="1000"></label>
+     <label>Unité de base<input id="lUnit" type="number" min="1" value="10"></label>
+     <label>Sessions<input id="lSess" type="number" min="10" max="50000" value="10000"></label>
+     <label>Tours / mains max<input id="lRounds" type="number" min="10" max="5000" value="200"></label>
+     <label>Stop-loss (perte max, 0 = aucun)<input id="lSL" type="number" min="0" value="0"></label>
+     <label>Objectif de gain (0 = aucun)<input id="lTP" type="number" min="0" value="500"></label>
+     <label>Plafond de table<input id="lLimit" type="number" min="1" value="5000"></label>
+     <label>Graine aléatoire<input id="lSeed" type="number" value="2026"></label>
+    </div>
+    <div id="lRopts"><label class="chk"><input type="checkbox" id="lPartage"> La partage</label>
+     <label>Chance jouée par les progressions<select id="lChance"><option value="rouge">Rouge</option><option value="noir">Noir</option><option value="pair">Pair</option><option value="impair">Impair</option><option value="manque">Manque</option><option value="passe">Passe</option></select></label></div>
+    <div id="lBopts" hidden><label>Écart de mise max (comptage)<input id="lSpread" type="number" min="1" value="8"></label><p class="note">Règles : celles de l'onglet Blackjack.</p></div>
+   </div>
+   <div class="panel"><div class="row between"><h3 style="margin:0">Stratégies à comparer</h3><span class="note" id="lCount"></span></div>
+    <button id="lFibP" class="sm" style="margin-top:8px">Sélectionner Fibonacci et ses variantes avec pause</button> <button id="lFibS" class="sm" style="margin-top:8px">Sélectionner les solutions Fibonacci+</button>
+    <div class="slist2" id="lList" style="margin-top:8px"></div>
+    <div class="row" style="margin-top:12px"><button id="lRun" class="pri" style="flex:1">Lancer la simulation</button><button id="lStop">Arrêter</button></div>
+    <div class="prog"><div id="lProg"></div></div><p class="note" id="lStatus"></p>
+   </div>
+  </div>
+  <div id="lRes" style="margin-top:18px"></div></div>
+ </div>
+</section>
+
+<!-- ============ MES STRATÉGIES ============ -->
+<!-- ============ FIBONACCI+ ============ -->
+<section class="view" id="v-fibonacci">
+ <div class="wrap fx">
+  <h1>Fibonacci+ : que faire face aux séries de pertes ?</h1>
+  <p class="mut" style="max-width:820px">Une recherche complète sur le Fibonacci : calculs exacts (chaînes de Markov), plus de 30 variantes et combinaisons testées sur les mêmes tirages, et ce que dit la littérature scientifique. Vous pouvez tout refaire vous-même plus bas, y compris sur vos propres lancers.</p>
+
+  <div class="panel fxv">
+   <h2 style="margin-top:0">Le verdict en quatre phrases</h2>
+   <ol>
+    <li><b>Aucune variante ni combinaison ne change l’avantage du casino</b> : −2,70 % de chaque euro misé (−1,35 % sur les chances simples avec la partage). Vérifié au millième près par calcul exact, pour chaque variante.</li>
+    <li><b>On ne peut pas supprimer le risque, seulement choisir sa forme</b> : soit beaucoup de petites séances gagnantes et de rares grosses pertes (Fibonacci classique), soit des pertes plafonnées mais moins de séances gagnantes.</li>
+    <li><b>La meilleure solution pour vous : le « Fibonacci Objectif »</b>. C’est un Fibonacci classique avec un objectif de séance de +5 unités et un stop-loss dur à −20 unités, joué avec la partage. Il gagne 77,8 % des séances et ne peut jamais perdre plus de 20 unités. Le maximum théoriquement possible est de 78,5 %.</li>
+    <li><b>Ce qui réduit vraiment vos pertes</b> : jouer avec la partage, et miser moins au total. Ce que vous perdez en moyenne est toujours proportionnel à ce que vous misez.</li>
+   </ol>
+  </div>
+
+  <h2>1. Pourquoi les séries de pertes coûtent si cher</h2>
+  <div class="panel">
+   <p><b>Découverte clé : votre dette ne dépend que du cran où vous êtes.</b> Sur une chance simple, quel que soit le chemin parcouru, arriver au cran <i>k</i> de la suite veut dire que vous avez perdu exactement <b>F(k+1) − 1 unités</b> depuis le début de la séquence. Par exemple : 7 unités au cran 4, 20 unités au cran 6, 54 unités au cran 8, 143 unités au cran 10. Une séquence qui revient au cran 0 rapporte toujours 0 ou +1 unité.</p>
+   <p>Le Fibonacci se résume donc à un cran qui monte d’une marche à chaque perte (probabilité 19/37) et descend de deux à chaque gain (18/37). À chaque marche de plus, la probabilité d’y arriver est multipliée par 0,643, mais la dette par 1,618 (le nombre d’or). Or 0,643 × 1,618 = <b>1,04 &gt; 1</b> : <b>plus une série est longue, plus elle pèse lourd dans le résultat moyen</b>, même si elle est rare.</p>
+   <p>Sans plafond de table, la mise moyenne nécessaire devient même infinie dès que la probabilité de gain est ≤ 1/2. C’est un résultat de S. N. Ethier, et on le retrouve ici : 1,04 vaut exactement 1 pour un jeu équitable.</p>
+   <div class="fields" style="max-width:520px"><label>Valeur de l’unité (€)<input id="fxU" type="number" min="0.1" step="0.1" value="10"></label><label>Capital (€)<input id="fxB" type="number" min="1" value="1000"></label></div>
+   <div class="scroll"><table id="fxCran"></table></div>
+   <p class="note">« Une séquence sur … » : fréquence d’atteinte du cran. Une séquence commence à 1 unité et se termine quand un gain ramène au cran 0. Elle dure 2,8 lancers en moyenne.</p>
+  </div>
+
+  <h2>2. Calculateur de séries de pertes</h2>
+  <div class="panel">
+   <p>Probabilité exacte de subir <b>au moins une</b> série de pertes consécutives d’une certaine longueur sur une chance simple. Un zéro compte comme une perte.</p>
+   <div class="fields" style="max-width:520px"><label>Nombre de lancers<input id="fxN" type="number" min="1" max="100000" value="2200"></label></div>
+   <div class="scroll"><table id="fxRuns"></table></div>
+   <p class="note">La partage ne change pas la probabilité d’une série : le cran monte quand même sur un zéro. Elle divise par deux la perte sur ce coup-là.</p>
+  </div>
+
+  <h2>3. Peut-on voir venir une série de pertes ?</h2>
+  <div class="panel">
+   <p><b>Non : c'est démontré, mesuré et backtesté.</b> Une série de pertes n'arrive pas plus souvent à un moment précis de la séance. La bille n'a aucune mémoire : après 7 pertes, la probabilité de perdre le coup suivant est toujours de 19/37 = 51,35 %. Faire une pause ou réduire la mise « parce qu'une série va arriver » ne protège donc de rien. En revanche, <b>limiter la taille des mises selon votre propre situation</b> (le stop-loss) protège vraiment. Les détails sont ci-dessous.</p>
+   <h3>À quel lancer arrive la première série ?</h3>
+   <div class="fields" style="max-width:320px"><label>Longueur de la série<select id="fxSr"><option>5</option><option>6</option><option selected>7</option><option>8</option><option>9</option><option>10</option></select></label></div>
+   <div class="kpis" id="fxSk"></div>
+   <svg id="fxSc2" class="chart" aria-label="Distribution du lancer où se termine la première série"></svg>
+   <p class="note"><span style="color:#e8c55e">━</span> probabilité que la première série se termine à ce lancer · <span style="color:#79c0ff">╍</span> risque à chaque lancer, sachant qu'elle n'est pas encore arrivée. Calcul exact (chaîne de Markov), chance simple, le zéro compte comme une perte.</p>
+   <p>Le lancer le plus probable est le tout premier possible (le 7ᵉ pour une série de 7), simplement parce qu'il faut au moins 7 lancers pour en voir une. Ensuite, <b>le risque devient constant</b> en une dizaine de lancers : 0,474 % par lancer pour une série de 7, quel que soit le nombre de lancers déjà joués. Il n'y a ni moment dangereux, ni moment sûr. C'est la propriété « sans mémoire » de la loi géométrique.</p>
+
+   <h3>La bille a-t-elle une mémoire ?</h3>
+   <p>J'ai mesuré la probabilité de perdre le coup suivant (en jouant rouge) selon le nombre de pertes qui viennent de s'enchaîner, sur <b>200 millions de lancers</b> tirés avec le générateur cryptographique qu'utilise le jeu :</p>
+   <div class="scroll"><table><thead><tr><th>Pertes qui précèdent</th><th>Lancers observés</th><th>Perte au coup suivant</th><th>Marge (95 %)</th></tr></thead><tbody>
+    <tr><td>0</td><td>97,3 millions</td><td>51,347 %</td><td>± 0,010</td></tr>
+    <tr><td>3</td><td>13,2 millions</td><td>51,381 %</td><td>± 0,027</td></tr>
+    <tr><td>5</td><td>3,5 millions</td><td>51,332 %</td><td>± 0,053</td></tr>
+    <tr><td>6</td><td>1,8 million</td><td>51,349 %</td><td>± 0,073</td></tr>
+    <tr><td>7</td><td>916 099</td><td>51,299 %</td><td>± 0,102</td></tr>
+    <tr><td>8</td><td>469 950</td><td>51,297 %</td><td>± 0,143</td></tr>
+    <tr><td>10</td><td>124 110</td><td>51,403 %</td><td>± 0,278</td></tr></tbody></table></div>
+   <p class="note">Théorie : 51,351 % à chaque ligne. Tous les écarts sont dans la marge d'erreur, sauf un, de très peu, sur 15 lignes testées : c'est ce que donne le hasard seul.</p>
+   <div class="row"><button id="fxMemSim" class="sm">Refaire le test sur 10 millions de lancers</button><button id="fxMemMine" class="sm">Faire le test sur mes lancers</button></div>
+   <div id="fxMemOut" style="margin-top:10px"></div>
+
+   <h3>Backtest : pause ou réduction pendant une série</h3>
+   <p>Stratégie « 1 % par centaine », départ 100 €, 20 000 séances sur les mêmes tirages. Pour comparer à volume égal, on mesure la probabilité d'être ruiné <b>avant la k-ième mise jouée</b> : une règle qui fait seulement jouer moins souvent paraît sinon meilleure à tort.</p>
+   <div class="scroll"><table class="stack"><thead><tr><th>Règle</th><th>Ruiné avant 50 mises</th><th>avant 100</th><th>avant 200</th><th>avant 400</th></tr></thead><tbody>
+    <tr><td data-l="Règle">Stratégie pure</td><td data-l="50 mises">21,9 %</td><td data-l="100">36,9 %</td><td data-l="200">56,1 %</td><td data-l="400">84,0 %</td></tr>
+    <tr><td data-l="Règle">Pause après 4 pertes, reprise après un gain observé</td><td data-l="50 mises">22,1 %</td><td data-l="100">37,4 %</td><td data-l="200">57,1 %</td><td data-l="400">84,5 %</td></tr>
+    <tr><td data-l="Règle">Pause après 5 pertes</td><td data-l="50 mises">22,5 %</td><td data-l="100">38,0 %</td><td data-l="200">57,0 %</td><td data-l="400">84,3 %</td></tr>
+    <tr><td data-l="Règle">Sauter 3 lancers après chaque perte dès la 4ᵉ</td><td data-l="50 mises">21,8 %</td><td data-l="100">36,9 %</td><td data-l="200">56,3 %</td><td data-l="400">83,7 %</td></tr>
+    <tr><td data-l="Règle">N'entrer qu'après 3 pertes observées</td><td data-l="50 mises">20,9 %</td><td data-l="100">36,8 %</td><td data-l="200">56,8 %</td><td data-l="400">84,4 %</td></tr>
+    <tr><td data-l="Règle">N'entrer qu'après 5 pertes observées</td><td data-l="50 mises">22,0 %</td><td data-l="100">37,8 %</td><td data-l="200">57,0 %</td><td data-l="400">84,5 %</td></tr>
+    <tr class="fxbest"><td data-l="Règle">Mise divisée par 2 dès 4 pertes</td><td data-l="50 mises">14,0 %</td><td data-l="100">26,8 %</td><td data-l="200">44,1 %</td><td data-l="400">66,1 %</td></tr>
+    <tr class="fxbest"><td data-l="Règle">Remboursement de la dette en 2 gains</td><td data-l="50 mises">8,9 %</td><td data-l="100">19,0 %</td><td data-l="200">34,2 %</td><td data-l="400">53,3 %</td></tr>
+    <tr class="fxbest"><td data-l="Règle">Profondeur maximale 5 (on accepte la perte)</td><td data-l="50 mises">0,6 %</td><td data-l="100">4,4 %</td><td data-l="200">15,3 %</td><td data-l="400">34,2 %</td></tr>
+    <tr class="fxbest"><td data-l="Règle">Profondeur maximale 4</td><td data-l="50 mises">0,0 %</td><td data-l="100">0,4 %</td><td data-l="200">3,7 %</td><td data-l="400">17,1 %</td></tr>
+   </tbody></table></div>
+   <p><b>Les règles de calendrier</b> (pause, sauts, entrée différée) donnent la même courbe que la stratégie pure, à l'erreur de simulation près. Elles font seulement jouer moins de coups par heure. <b>Les règles de taille</b> (en doré) réduisent vraiment la ruine, parce qu'elles plafonnent ce qu'une série peut coûter. Le prix à payer : des petites pertes plus fréquentes. L'avantage du casino reste de −2,70 % par euro misé dans tous les cas.</p>
+   <p>Cela confirme un résultat classique : <b>aucune règle qui choisit quand miser à partir des tirages passés ne change les chances des coups joués</b> (théorème d'arrêt de Doob, principe d'impossibilité d'un système de jeu).</p>
+
+   <h3>Ce qu'il faut faire à la place</h3>
+   <p>Saison de 20 séances de 300 lancers au plus, départ 1 000 €, la moitié de chaque séance gagnante en cagnotte, 10 000 saisons :</p>
+   <div class="scroll"><table><thead><tr><th>« 1 % par centaine » +</th><th>Total médian</th><th>Finit au-dessus de 1 000 €</th><th>Finit sous 500 €</th><th>Séances gagnantes</th></tr></thead><tbody>
+    <tr><td>rien</td><td>0 €</td><td>17,2 %</td><td>82,5 %</td><td>17,7 %</td></tr>
+    <tr><td>profondeur maximale 4, sans séance</td><td>135 €</td><td>4,7 %</td><td>84,1 %</td><td>31,1 %</td></tr>
+    <tr><td>séance +5 % / stop dur −20 % + pause après 4 pertes</td><td>818 €</td><td>33,1 %</td><td>13,8 %</td><td>75,5 %</td></tr>
+    <tr><td>séance +5 % / stop dur −20 % + profondeur 4</td><td>788 €</td><td>29,3 %</td><td>15,7 %</td><td>73,7 %</td></tr>
+    <tr class="fxbest"><td>séance +5 % / stop dur −20 %</td><td>814 €</td><td>33,1 %</td><td>13,9 %</td><td>75,4 %</td></tr></tbody></table></div>
+   <p>La protection efficace contre les séries de 6 à 8 pertes est le <b>stop-loss dur de séance</b>. Avec −20 % du capital, la progression est coupée d'elle-même après 4 pertes environ, et aucune série ne peut coûter plus de 20 %. La pause en plus n'apporte rien (818 € contre 814 € de médiane, c'est du bruit de simulation). Ces réglages s'appliquent automatiquement quand vous choisissez « Objectif 1 % par centaine » dans l'assistant. La stratégie « 1 % par centaine + pause en série » est aussi enregistrée pour que vous puissiez le vérifier vous-même dans le Labo.</p>
+  </div>
+
+  <h2>4. Ce qui a été testé, et les résultats</h2>
+  <div class="panel">
+   <p>Conditions : capital 1 000 €, unité 10 €, plafond de table 1 000 €, séances de 200 lancers au plus, 40 000 à 100 000 séances par stratégie, <b>mêmes tirages pour toutes</b>. Les valeurs exactes ont été recalculées par chaîne de Markov et concordent à 0,2 point près.</p>
+   <div class="scroll"><table class="stack" id="fxRes">
+    <thead><tr><th>Stratégie</th><th>Séances gagnantes</th><th>Perd ≥ 50 % du capital</th><th>Ruine</th><th>Résultat moyen</th><th>Avec partage</th></tr></thead>
+    <tbody>
+     <tr><td data-l="Stratégie">Fibonacci classique</td><td data-l="Gagnantes">62,5 %</td><td data-l="Perd ≥ 50 %">32,7 %</td><td data-l="Ruine">32,1 %</td><td data-l="Moyenne" class="neg">−120 €</td><td data-l="Avec partage">−62 €</td></tr>
+     <tr><td data-l="Stratégie">Pause dès 4 pertes (votre variante)</td><td data-l="Gagnantes">63,6 %</td><td data-l="Perd ≥ 50 %">29,3 %</td><td data-l="Ruine">28,4 %</td><td data-l="Moyenne" class="neg">−110 €</td><td data-l="Avec partage">—</td></tr>
+     <tr><td data-l="Stratégie">Plafond au cran 6 (mise max 13 u)</td><td data-l="Gagnantes">49,0 %</td><td data-l="Perd ≥ 50 %">20,6 %</td><td data-l="Ruine">13,6 %</td><td data-l="Moyenne" class="neg">−114 €</td><td data-l="Avec partage">—</td></tr>
+     <tr><td data-l="Stratégie">Coupe-circuit au cran 6</td><td data-l="Gagnantes">40,8 %</td><td data-l="Perd ≥ 50 %">10,7 %</td><td data-l="Ruine">1,0 %</td><td data-l="Moyenne" class="neg">−91 €</td><td data-l="Avec partage">−45 €</td></tr>
+     <tr><td data-l="Stratégie">Bouclier (coupe-circuit 6 + unité proportionnelle)</td><td data-l="Gagnantes">35,2 %</td><td data-l="Perd ≥ 50 %">6,0 %</td><td data-l="Ruine">0 %</td><td data-l="Moyenne" class="neg">−84 €</td><td data-l="Avec partage">−43 €</td></tr>
+     <tr class="fxbest"><td data-l="Stratégie">Objectif (+5 u, stop dur −20 u)</td><td data-l="Gagnantes">76,0 %</td><td data-l="Perd ≥ 50 %">0 % (−200 € au pire)</td><td data-l="Ruine">0 %</td><td data-l="Moyenne" class="neg">−9,9 €</td><td data-l="Avec partage">−4,5 € (77,8 % gagnantes)</td></tr>
+     <tr><td data-l="Stratégie">Fibonacci inversé (progression sur les gains)</td><td data-l="Gagnantes">34,3 %</td><td data-l="Perd ≥ 50 %">0,9 %</td><td data-l="Ruine">0 %</td><td data-l="Moyenne" class="neg">−69 €</td><td data-l="Avec partage">—</td></tr>
+     <tr><td data-l="Stratégie">Secours : un coup sur douzaine au cran 6</td><td data-l="Gagnantes">46,5 %</td><td data-l="Perd ≥ 50 %">17,6 %</td><td data-l="Ruine">4,4 %</td><td data-l="Moyenne" class="neg">−98 €</td><td data-l="Avec partage">—</td></tr>
+     <tr><td data-l="Stratégie">Mise fixe 10 €</td><td data-l="Gagnantes">32,4 %</td><td data-l="Perd ≥ 50 %">0,1 %</td><td data-l="Ruine">0 %</td><td data-l="Moyenne" class="neg">−55 €</td><td data-l="Avec partage">−27 €</td></tr>
+    </tbody></table></div>
+   <p class="note">Le résultat moyen dépend surtout de la somme misée (perte moyenne = 2,70 % × misé). L’Objectif perd peu en moyenne parce que ses séances sont courtes : 388 € misés par séance contre 4 339 € pour le classique.</p>
+
+   <h3>Les combinaisons de stratégies</h3>
+   <p>Six combinaisons testées : deux Fibonacci en parallèle (rouge et pair), Fibonacci rouge + Fibonacci noir, couverture du zéro, bascule selon le capital (façon « paradoxe de Parrondo »), Fibonacci sur deux douzaines, Fibonacci + pause. <b>Toutes gardent exactement le même avantage du casino</b> (−2,65 % à −2,76 %, l’écart n’est que du bruit de simulation). La plupart font miser davantage, donc perdre davantage.</p>
+   <p>Ce n’est pas un hasard. L’espérance d’une somme de paris est la somme de leurs espérances, et chaque pari à la roulette vaut −2,70 %. Le paradoxe de Parrondo, où deux jeux perdants combinés deviennent gagnants, exige que les probabilités d’un des jeux dépendent du capital ou des coups précédents. À la roulette, chaque lancer est indépendant : le paradoxe ne peut pas s’y produire. Le critère de Kelly, lui, donne une mise optimale nulle pour tout pari d’espérance négative.</p>
+
+   <h3>Atteindre un objectif : le Fibonacci est presque optimal</h3>
+   <p>Pour la question « atteindre +G avant de perdre L », Dubins et Savage ont démontré que la stratégie optimale dans un jeu défavorable est le <b>jeu audacieux</b> (« bold play ») : miser à chaque coup ce qu’il faut pour atteindre l’objectif, ou tout ce qui reste. Calculs exacts avec un capital de 100 u :</p>
+   <div class="scroll"><table><thead><tr><th>Objectif</th><th>Jeu audacieux (optimum)</th><th>Fibonacci classique</th><th>Coupe-circuit 7</th><th>Mise fixe 1 u</th></tr></thead><tbody>
+    <tr><td>+10 u</td><td>89,9 %</td><td>87,3 %</td><td>83,0 %</td><td>58,1 %</td></tr>
+    <tr><td>+30 u</td><td>75,4 %</td><td>68,6 %</td><td>58,2 %</td><td>19,7 %</td></tr>
+    <tr><td>+100 u</td><td>48,6 %</td><td>36,5 %</td><td>18,8 %</td><td>0,45 %</td></tr></tbody></table></div>
+   <p>Avec une perte maximale de 20 u et un objectif de +5 u, l’optimum théorique est 78,5 % (79,3 % avec la partage). Le Fibonacci Objectif atteint 76,0 % (77,8 % avec la partage), soit 97 % de l’optimum, en jouant des mises raisonnables plutôt que tout d’un coup. Pour un jeu équitable, la borne serait de 20 / 25 = 80 %.</p>
+
+   <h3>Sur une saison de 20 soirées</h3>
+   <p>Départ 1 000 €, 20 soirées de 200 lancers au plus, unité = 1 % du capital, la moitié de chaque gain de soirée mise en cagnotte. Total final = capital + cagnotte (20 000 saisons simulées) :</p>
+   <div class="scroll"><table><thead><tr><th>Méthode</th><th>Total moyen</th><th>Médiane</th><th>Finit au-dessus de 1 000 €</th><th>Finit sous 500 €</th></tr></thead><tbody>
+    <tr><td>Fibonacci classique, sans limites</td><td>489 €</td><td>200 €</td><td>12,9 %</td><td>72,7 %</td></tr>
+    <tr><td>Fibonacci classique + partage</td><td>703 €</td><td>245 €</td><td>18,3 %</td><td>66,1 %</td></tr>
+    <tr><td>Objectif +10 u / −30 u + partage</td><td>865 €</td><td>737 €</td><td>30,1 %</td><td>25,8 %</td></tr>
+    <tr><td>Objectif +5 u / −20 u, sans partage</td><td>848 €</td><td>780 €</td><td>26,5 %</td><td>13,3 %</td></tr>
+    <tr class="fxbest"><td>Objectif +5 u / −20 u + partage</td><td>923 €</td><td>884 €</td><td>34,3 %</td><td>9,0 %</td></tr></tbody></table></div>
+   <p class="note">Même la meilleure méthode perd en moyenne (923 € pour 1 000 € investis) : c’est le prix du jeu. Mais l’écart avec le classique est énorme : 9 % de risque de finir sous 500 € contre 73 %, et une médiane de 884 € contre 200 €.</p>
+  </div>
+
+  <h2>5. Comparateur : refaites l’expérience</h2>
+  <div class="panel">
+   <p>Les solutions retenues sont enregistrées dans <a href="#mes-strategies">Mes stratégies</a>, avec leur code commenté. Elles sont aussi disponibles dans l’assistant de la roulette. Ce comparateur les fait jouer sur <b>exactement les mêmes tirages</b>.</p>
+   <div class="fields">
+    <label>Capital (€)<input id="fxCB" type="number" min="10" value="1000"></label>
+    <label>Unité (€)<input id="fxCU" type="number" min="1" step="1" value="10"></label>
+    <label>Lancers max par séance<input id="fxCN" type="number" min="10" max="5000" value="200"></label>
+    <label>Séances simulées<input id="fxCM" type="number" min="500" max="50000" step="500" value="10000"></label>
+    <label>Plafond de table (€)<input id="fxCL" type="number" min="1" value="1000"></label>
+    <label>Graine du hasard<input id="fxCS" type="number" value="1"></label>
+    <label class="chk" style="align-self:end"><input type="checkbox" id="fxCP"> Partage</label>
+   </div>
+   <div class="row"><button id="fxCRun" class="pri">Comparer</button><span class="note" id="fxCStat"></span></div>
+   <div class="tr" style="height:6px;margin:10px 0;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden"><div id="fxCProg" style="height:100%;width:0;background:var(--gold)"></div></div>
+   <div id="fxCOut"></div>
+  </div>
+
+  <h2>6. Backtest sur vos vrais lancers</h2>
+  <div class="panel">
+   <p>Chaque stratégie rejoue la suite exacte des numéros sortis sur votre roulette (les <span id="fxHN">0</span> derniers lancers enregistrés, avec ou sans mise). Quand une stratégie s’arrête (objectif ou stop-loss atteint), une nouvelle séance commence au lancer suivant avec le capital restant.</p>
+   <div class="fields" style="max-width:720px">
+    <label>Capital (€)<input id="fxBB" type="number" min="10" value="1000"></label>
+    <label>Unité (€)<input id="fxBU" type="number" min="1" value="10"></label>
+    <label>Lancers max par séance<input id="fxBN" type="number" min="10" value="200"></label>
+    <label class="chk" style="align-self:end"><input type="checkbox" id="fxBP"> Partage</label>
+    <label class="chk" style="align-self:end;grid-column:1/-1"><input type="checkbox" id="fxBPr" checked> Unité recalculée à chaque séance (même pourcentage du capital)</label>
+   </div>
+   <div class="row"><button id="fxBRun" class="pri">Rejouer mes lancers</button></div>
+   <div id="fxBOut" style="margin-top:12px"></div>
+  </div>
+
+  <h2>7. Comment jouer la solution retenue</h2>
+  <div class="panel">
+   <ol>
+    <li>Choisissez une table avec <b>la partage</b> (case « Partage » de la roulette) : c’est le seul levier qui améliore réellement l’espérance (−1,35 % au lieu de −2,70 %).</li>
+    <li>Fixez l’unité à <b>1 % du capital</b> (10 € pour 1 000 €).</li>
+    <li>Dans l’assistant de la roulette, choisissez <b>« Fibonacci Objectif (+5 u / −20 u) »</b>. La gestion de séance se règle alors toute seule : unité de 1 % du capital, objectif +5 u, stop-loss dur −20 u, partage, et <b>la moitié de chaque séance gagnante part automatiquement dans la cagnotte</b>. Une nouvelle séance s’enchaîne avec une unité recalculée.</li>
+    <li>Suivez vos séances dans l’onglet <a href="#portefeuille">Portefeuille</a>. Les mêmes réglages (unité en % du capital, objectif, stop-loss, cagnotte) existent pour toutes les stratégies, à la roulette comme au blackjack.</li>
+    <li><b>Limite de soirée</b> : dans la même gestion de séance, fixez un nombre maximal de lancers (100 par défaut pour les stratégies retenues, soit environ 2 h à une table réelle), un nombre maximal de stop-loss (2), et si vous voulez une perte maximale de la soirée ou une durée maximale. Une fois une limite atteinte, l’assistant arrête de conseiller des mises. Rappel : sur 100 lancers, la probabilité de voir au moins une série de 7 pertes est d’environ 36 %. La limite ne change pas l’espérance, mais elle borne ce que vous risquez sur une soirée.</li>
+    <li>Après un stop-loss, <b>ne relancez pas tout de suite pour vous refaire</b> : c’est exactement le comportement qui transforme une perte contenue en ruine.</li>
+   </ol>
+   <p class="note">Ces résultats décrivent une roulette honnête où chaque lancer est indépendant. Aucune méthode ne rend la roulette gagnante sur la durée : plus vous misez au total, plus la perte moyenne se rapproche de 2,70 % (ou 1,35 %) de ce total.</p>
+  </div>
+
+  <h2>Sources</h2>
+  <div class="panel fxsrc">
+   <ul>
+    <li>S. N. Ethier, <a href="https://www.math.utah.edu/~ethier/DoC.html" target="_blank" rel="noopener">The Doctrine of Chances: Probabilistic Aspects of Gambling</a>, Springer, 2010, chapitre 8 sur les systèmes de mise (<a href="https://rd.springer.com/chapter/10.1007/978-3-540-78783-9_8" target="_blank" rel="noopener">Springer</a>).</li>
+    <li>Article sur le système de Labouchère, qui reprend le résultat d’Ethier sur le Fibonacci : <a href="https://arxiv.org/pdf/1807.11729v3" target="_blank" rel="noopener">arXiv:1807.11729</a>. Cours de S. N. Ethier sur les mathématiques du jeu : <a href="https://arxiv.org/pdf/1911.03008" target="_blank" rel="noopener">arXiv:1911.03008</a>.</li>
+    <li>Théorème d’arrêt optimal de Doob : <a href="https://en.wikipedia.org/wiki/Optional_stopping_theorem" target="_blank" rel="noopener">présentation</a>, <a href="https://math.dartmouth.edu/~pw/math100w13/lalonde.pdf" target="_blank" rel="noopener">démonstration complète (Dartmouth)</a>.</li>
+    <li>Dubins &amp; Savage, optimalité du jeu audacieux, et ses extensions : <a href="https://faculty.wharton.upenn.edu/wp-content/uploads/2012/04/Optimality.pdf" target="_blank" rel="noopener">Chen, Shepp, Yao &amp; Zhang (2005)</a>, <a href="https://cambridge.org/core/journals/journal-of-applied-probability/article/on-optimality-of-bold-play-for-discounted-dubinssavage-gambling-problems-with-limited-playing-times/8D10E45237E7A79E7B018D2280EA3B6A" target="_blank" rel="noopener">Yao, Journal of Applied Probability</a>.</li>
+    <li>Paradoxe de Parrondo et ses conditions : <a href="https://arxiv.org/pdf/1602.04783" target="_blank" rel="noopener">arXiv:1602.04783</a>, <a href="https://arxiv.org/pdf/0902.2368" target="_blank" rel="noopener">arXiv:0902.2368</a>.</li>
+    <li>Dimitrov &amp; Shafer, <a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/E7681FC6795B454F83EA76EEA4F53D73/S1930297525000129a.pdf/the-martingale-index-a-measure-of-self-deception-in-betting-and-finance.pdf" target="_blank" rel="noopener">The martingale index</a>, Judgment and Decision Making, 2025.</li>
+    <li>Croson &amp; Sundali, biais des joueurs de roulette observés en casino (sophisme du joueur, main chaude) : <a href="https://www.stat.berkeley.edu/~aldous/157/Papers/croson.pdf" target="_blank" rel="noopener">2005</a>, <a href="https://ideas.repec.org/a/cup/judgdm/v1y2006i1p1-12_1.html" target="_blank" rel="noopener">2006</a>.</li>
+    <li>Principe d’impossibilité d’un système de jeu (sélection de sous-suites) : <a href="https://www.wikipedia.org/wiki/Impossibility_of_a_gambling_system" target="_blank" rel="noopener">présentation</a> ; théorème d’arrêt et paris doublés : <a href="https://www.ma.ic.ac.uk/~bin06/M3A22/2016/m3a22l13.pdf" target="_blank" rel="noopener">notes de cours (Imperial College)</a>.</li>
+    <li>Temps d’attente d’une série de k échecs (loi géométrique d’ordre k) : <a href="https://arxiv.org/html/2312.15886v2" target="_blank" rel="noopener">arXiv:2312.15886</a>, <a href="https://arxiv.org/html/2412.00002v1" target="_blank" rel="noopener">arXiv:2412.00002</a>, <a href="https://ideas.repec.org/a/eee/stapro/v176y2021ics0167715221000948.html" target="_blank" rel="noopener">Drekic &amp; Spivey (2021)</a>.</li>
+    <li>Payne &amp; Klima, comparaison Martingale, Paroli et Fibonacci par simulation : <a href="https://ejmt.mathandtech.org/Contents/eJMT_v18n2p3.pdf" target="_blank" rel="noopener">eJMT vol. 18</a>.</li>
+   </ul>
+   <p class="note">Calculs de cette page : chaînes de Markov exactes (programmation dynamique sur le cran et le capital) et simulations Monte-Carlo sur tirages identiques. Aucun jeu de données public de vrais tirages de casino n’était accessible : le backtest « réel » se fait donc sur vos propres lancers.</p>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="v-mes-strategies">
+ <div class="wrap">
+  <h1>Mes stratégies</h1>
+  <p class="mut" style="max-width:800px">Construisez vos propres systèmes avec des règles simples ou du code JavaScript, enregistrez-les dans ce navigateur, puis comparez-les aux stratégies connues dans le Labo.</p>
+  <div class="cust">
+   <form class="panel" id="cForm">
+    <div class="fields">
+     <label>Nom<input id="fName" value="Ma progression"></label>
+     <label>Jeu<select id="fGame"><option value="r">Roulette</option><option value="b">Blackjack</option></select></label>
+     <label>Méthode<select id="fMode"><option value="rules">Règles « si… alors… »</option><option value="prog">Progression simple</option><option value="code">Code JavaScript</option></select></label>
+    </div>
+    <div id="fR">
+     <div class="fields">
+      <label>Cible<select id="fTarget">
+       <option value="rouge">Rouge</option><option value="noir">Noir</option><option value="pair">Pair</option><option value="impair">Impair</option><option value="manque">Manque</option><option value="passe">Passe</option>
+       <option value="d1">1re douzaine</option><option value="d2">2e douzaine</option><option value="d3">3e douzaine</option><option value="c1">1re colonne</option><option value="c2">2e colonne</option><option value="c3">3e colonne</option>
+       <option value="follow">Suivre la dernière couleur</option><option value="opposite">Contre la dernière couleur</option>
+       <option value="voisins">Voisins du zéro</option><option value="tiers">Tiers du cylindre</option><option value="orphelins">Orphelins</option><option value="zero">Jeu zéro</option>
+       <option value="nums">Numéros pleins…</option></select></label>
+      <label id="fNumsL" hidden>Numéros (séparés par des virgules)<input id="fNums" value="7,17,27"></label>
+      <label id="fWaitL">Attendre N pertes virtuelles avant d'entrer<input id="fWait" type="number" min="0" value="0"></label>
+     </div>
+    </div>
+    <div id="fB" hidden><div class="fields">
+     <label>Jeu des mains<select id="fPlay"><option value="basic">Stratégie de base</option><option value="dev">Base + Illustrious 18</option><option value="mimic">Imiter le croupier</option><option value="nobust">Ne jamais sauter</option></select></label>
+     <label>Comptage pour la mise<select id="fCount"><option value="none">Aucun</option><option value="hilo">Hi-Lo (écart)</option><option value="wong">Hi-Lo + affût</option></select></label>
+     <label>Assurance<select id="fIns"><option value="never">Jamais</option><option value="tc3">Si TC ≥ 3</option><option value="always">Toujours</option></select></label>
+     <label>Écart max<input id="fSpread" type="number" min="1" value="8"></label>
+    </div></div>
+    <div id="fProg"><h3>Progression</h3>
+    <div class="fields">
+     <label>Après une perte<select id="fLoss"><option value="same">Garder la mise</option><option value="reset">Revenir à 1 unité</option><option value="mul">Multiplier par…</option><option value="add">Ajouter … unités</option><option value="sub">Retirer … unités</option><option value="fibUp">Avancer dans Fibonacci</option><option value="muladd">Doubler + … unités</option></select></label>
+     <label>Valeur<input id="fLossV" type="number" step="0.5" value="2"></label>
+     <label>Après un gain<select id="fWin"><option value="reset">Revenir à 1 unité</option><option value="same">Garder la mise</option><option value="mul">Multiplier par…</option><option value="add">Ajouter … unités</option><option value="sub">Retirer … unités</option><option value="fibDown">Reculer dans Fibonacci</option></select></label>
+     <label>Valeur<input id="fWinV" type="number" step="0.5" value="1"></label>
+     <label>Revenir à 1 après N gains de suite (0 = non)<input id="fResetW" type="number" min="0" value="0"></label>
+     <label>Plafond en unités (0 = aucun)<input id="fCap" type="number" min="0" value="16"></label>
+     <label>Au plafond<select id="fCapMode"><option value="stay">Rester au plafond</option><option value="reset">Revenir à 1 unité</option></select></label>
+    </div>
+    </div>
+    <div id="fRulesBox">
+     <h3>Règles « si… alors… »</h3>
+     <p class="note">Avant chaque coup, les règles sont lues de haut en bas. La mise vaut niveau × unité ; le niveau part de 1. Les conditions sur le dernier coup ne s’appliquent qu’une fois par résultat.</p>
+     <div id="fRules"></div>
+     <div class="row"><button type="button" class="sm" id="fAddRule">Ajouter une règle</button><select id="fPreset" style="width:auto"></select></div>
+     <div class="fields" style="margin-top:8px"><label>Plafond du niveau (0 = aucun)<input id="fRCap" type="number" min="0" value="32"></label></div>
+     <label class="chk"><input type="checkbox" id="fFirst"> N’appliquer que la première règle vraie</label>
+    </div>
+    <div id="fCodeBox" hidden>
+     <p class="note" id="fCodeHelp"></p>
+     <div class="row"><button type="button" class="sm" id="fTpl">Insérer un modèle</button></div>
+     <textarea id="fCode" spellcheck="false"></textarea>
+    </div>
+    <div class="row" style="margin-top:12px"><button type="submit" class="pri">Enregistrer</button><button type="button" id="fTest">Tester dans le Labo</button><button type="button" id="fNew">Nouvelle</button></div>
+    <p class="note" id="fMsg"></p>
+   </form>
+   <div class="panel"><h3>Stratégies enregistrées</h3><div id="cList"></div>
+    <h3 style="margin-top:18px">Aperçu sur 12 tours</h3><div id="cPrev" class="scroll"></div></div>
+  </div>
+  <div class="panel" id="vAn" style="margin-top:18px">
+   <h2 style="margin-top:0">Analyser une stratégie de roulette</h2>
+   <p class="mut" style="max-width:820px">Retrouvez dans votre historique les coups joués avec une de vos stratégies, comparez votre résultat réel à la théorie, puis faites-la tourner sur autant de lancers que vous voulez.</p>
+   <div class="row"><label style="flex:1 1 280px">Stratégie<select id="anStrat"></select></label><button id="anRefresh" class="sm" style="align-self:flex-end">Actualiser</button></div>
+   <h3>Mon historique réel</h3><div id="anHist"></div>
+   <h3 style="margin-top:22px">Simulation sur un grand nombre de lancers</h3>
+   <div class="fields">
+    <label>Nombre de lancers<input id="anN" type="number" min="10" max="5000000" step="1000" value="100000"></label>
+    <label>Répétitions<input id="anM" type="number" min="1" max="10000" value="1"></label>
+    <label>Unité (valeur d’un jeton)<input id="anU" type="number" min="0.1" step="0.1" value="1"></label>
+    <label>Bankroll de départ (0 = illimitée)<input id="anBank" type="number" min="0" value="0"></label>
+    <label>Graine du hasard<input id="anSeed" type="number" value="1"></label>
+    <label class="chk" style="align-self:end"><input type="checkbox" id="anPart"> Appliquer la partage</label>
+   </div>
+   <div class="row"><button id="anRun" class="pri">Lancer la simulation</button><span class="note" id="anStat">Un lancer où la stratégie ne mise pas compte comme un tour passé. Jusqu’à 5 millions de lancers, et 20 millions au total avec les répétitions.</span></div>
+   <div class="tr" style="height:6px;margin:10px 0;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden"><div id="anProg" style="height:100%;width:0;background:var(--gold)"></div></div>
+   <div id="anOut"></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap" style="padding-block:20px">
+ <details class="smp" id="svBox"><summary>Sauvegarder ou transférer ma progression</summary>
+  <p class="note">Capital, historique, stratégies et cours validés restent dans ce navigateur, sur cet appareil. Pour les retrouver ailleurs : copiez la sauvegarde ici, puis restaurez-la là-bas.</p>
+  <div class="row" style="flex-wrap:wrap;gap:8px"><button id="svCopy">Copier ma sauvegarde</button><button id="svFile">Télécharger le fichier</button><label class="note">Ouvrir un fichier <input type="file" id="svOpen" accept=".json,application/json,text/plain" style="max-width:100%"></label></div>
+  <textarea id="svTxt" rows="4" aria-label="Texte de la sauvegarde" placeholder="Collez ici une sauvegarde à restaurer" spellcheck="false" style="width:100%;margin:8px 0;font-size:16px"></textarea>
+  <div class="row" style="flex-wrap:wrap;gap:8px"><button id="svGo">Restaurer</button><span id="svMsg" role="status"></span></div>
+ </details>
+ Jeu de simulation avec de l'argent virtuel, sans mise réelle. Les jeux d'argent comportent des risques : endettement, dépendance. Besoin d'aide en France : Joueurs Info Service, 09 74 75 13 13 (appel non surtaxé). Les avantages du blackjack sont des approximations publiées ; vérifiez-les par simulation dans le Labo.
+</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>/*THREE*/</script>
+<script>{
+/*CORE*/
+/*UI*/
+}</script>
+</body>
+</html>

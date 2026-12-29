@@ -1,0 +1,4 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();
+const seg=[...Array(8)].map((_,i)=>`<rect x="-26" y="-190" width="52" height="46" fill="#f7f3e6" transform="rotate(${i*45})"/>`).join('');
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%"><rect width="512" height="512" fill="#0b231b"/><g transform="translate(256 256)"><circle r="190" fill="#d23c3c"/>${seg}<circle r="128" fill="#0f3a2c" stroke="#e8c55e" stroke-width="10"/><path d="M0-72C24-36 66-14 66 22c0 24-18 38-36 38-10 0-18-4-24-11 2 18 8 28 18 36h-48c10-8 16-18 18-36-6 7-14 11-24 11-18 0-36-14-36-38C-66-14-24-36 0-72z" fill="#e8c55e"/></g></svg>`;
+for(const s of [180,192,512]){await p.setViewportSize({width:s,height:s});await p.setContent(`<style>body{margin:0}</style>${svg}`);await p.screenshot({path:`${__dirname}/docs/icone-${s}.png`})}await b.close()})();
