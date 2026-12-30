@@ -170,6 +170,16 @@ kx_full(){const t=rint(0,2);
  const V=rint(10,28),Bl=rint(3,14),P=kRndPot(),B=kRound(P*pick(kSizes)[0]),e=Bl/(V+Bl),need=B/(P+2*B),nb=V*need/(1-need),ok=e>=need;
  return kqc(kp(`River. Pot ${P}, mise adverse ${B}. Vous comptez ${V} combinaisons de value et ${Bl} de bluff dans sa range. Avec un bluff-catcher, et en sachant qu’il vous faut au moins ${kf(nb,1)} bluffs pour payer…`),[['c','Payer'],['f','Se coucher']],ok?'c':'f',kSt([`Prix : ${kPc(need)} ; équité : ${Bl} ÷ ${V+Bl} = ${kPc(e)}.`,`Bluffs nécessaires : ${V} × ${kf(need,3)} ÷ ${kf(1-need,3)} = ${kf(nb,1)} ; il en a ${Bl}.`,`<b>${ok?'Payer':'Se coucher'}</b>${Math.abs(Bl-nb)<2?' — décision serrée : la solidité de votre lecture compte plus que le calcul.':'.'}`]))}
 };
+/* ----- niveau 5 : réflexes de table ----- */
+const kFX={
+kx_fprice(){const P=kRndPot(),[b]=pick(kSizes),B=kRound(P*b),M=P+B,n=B/(M+B),k=M/B;return kqp(kp(`Il y a <b>${M}</b> au milieu, mise adverse comprise. Vous devez payer <b>${B}</b>. De tête : quelle équité faut-il (en %, à 3 points près) ?`),n,kSt([`Le milieu contient ${kf(k,1)} fois votre paiement.`,`Une chance sur ${kf(k+1,1)} → <b>${kPc(n,0)}</b>.`]),3,0)},
+kx_fmarge(){const F=pick([80,100,120,150,200,240,300,400]),n=pick([20,25,29,33]),m=pick([-12,-8,-5,-3,4,6,9,12,16,20]),e=n+m,v=m/100*F;return kq(kp(`Vos chances : <b>${e} %</b>. Le prix : <b>${n} %</b>. Pot final si vous payez : <b>${F}</b>. Quelle est l’espérance du paiement ?`),v,Math.max(1,F*.012),kSt([`Marge : ${e} − ${n} = ${sg(m,0)} points.`,`10 % du pot final : ${kn(F/10)}.`,`${sg(m,0)} % de ${F} = <b>${sg(v,1)}</b>.`]),sg(v,1))},
+kx_fmult(){const [o,m,l]=pick([[4,11,'une quinte ventrale (4 outs)'],[8,5,'une quinte par les deux bouts (8 outs)'],[9,4,'une couleur (9 outs)'],[12,3,'une couleur et une ventrale (12 outs)'],[15,2,'une couleur et une quinte par les deux bouts (15 outs)']]),C=pick([10,15,20,25,30,40]),M=Math.round(C*(m-pick([.5,1,1.5,2].filter(x=>m-x>=1.4)))),x=(46-o)/o*C-M,ap=m*C-M;return kq(kp(`Au turn, vous tirez à <b>${l}</b>. Il y a <b>${M}</b> au milieu, vous payez <b>${C}</b>. Combien devez-vous encore gagner à la river quand vous touchez ?`),ap,Math.max(5,C*.6),kSt([`Multiplicateur : × ${m}.`,`À ramasser : ${m} × ${C} = ${m*C}.`,`Moins ce qui est au milieu : ${m*C} − ${M} = <b>${ap}</b> (calcul exact : ${kf(Math.max(0,x),0)}).`]),String(ap))},
+kx_ffold(){const [s,l]=pick([[.5,'un demi-pot'],[2/3,'deux tiers du pot'],[1,'le pot']]),[e,d]=pick([[0,'rien, aucune chance si on vous paie'],[0,'un tirage raté à la river'],[.2,'un tirage couleur, 20 % de chances si on vous paie'],[.09,'une ventrale, 9 % de chances si on vous paie']]),n=kNeedF(s,e),L=s-e*(1+2*s);return kqp(kp(`Vous misez <b>${l}</b> avec ${d}. Il ne reste plus de mise ensuite. À quelle fréquence doit-il se coucher (en %, à 4 points près) ?`),n,kSt(e?[`Prenons un pot de 100. Mise ${kf(s*100,0)}, pot final si payé : ${kf((1+2*s)*100,0)}.`,`Payé, vous récupérez ${kPc(e,0)} de ce pot, soit ${kf(e*(1+2*s)*100,0)}, pour ${kf(s*100,0)} mis : perte moyenne ${kf(L*100,0)}.`,`Il faut ${kf(L*100,0)} ÷ (100 + ${kf(L*100,0)}) = <b>${kPc(n,0)}</b> d’abandons.`]:[`Risque ÷ (risque + pot) = ${kf(s*100,0)} ÷ ${kf(s*100+100,0)} = <b>${kPc(n,0)}</b>.`]),4,0)},
+kx_f3pack(){const a=rint(1,6),c=rint(1,9-a),b=10-a-c,[st,g]=pick([['Flop',3],['Turn',4],['River',5]]),e=(500+(c-a)*g*10)/1000,[s,l]=pick([[.5,'un demi-pot'],[1,'le pot'],[2/3,'deux tiers du pot']]),n=s/(1+2*s);return kqp(kp(`<b>${st}</b>. Sur 10 mains qu’il peut avoir, <b>${a}</b> vous domine${a>1?'nt':''}, <b>${b}</b> ${b>1?'sont':'est'} à égalité et vous en dominez <b>${c}</b>. Votre équité approchée (en %) ?`),e,kSt([`${st} : ${g} points par dixième de sa range. Départ : 50.`,`− ${g} × ${a} = −${g*a}, puis + ${g} × ${c} = +${g*c}.`,`Total : <b>${kPc(e,0)}</b>.`,`S’il mise ${l}, le prix est de ${kPc(n,0)} : ${e>n?'vous payez':'vous vous couchez'}.`]),2,0)},
+kx_fgo(){let P,b,B,o,l,n,e;do{P=kRndPot();[b]=pick(kSizes);B=kRound(P*b);[o,l]=pick([[4,'une quinte ventrale'],[8,'une quinte par les deux bouts'],[9,'un tirage couleur'],[12,'une couleur et une ventrale'],[15,'une couleur et une quinte par les deux bouts']]);n=B/(P+2*B);e=o/46}while(Math.abs(n-e)<.04);return kqc(kp(`Turn. Il y a <b>${P+B}</b> au milieu, vous devez payer <b>${B}</b>, qui est tout ce qu’il lui restait. Vous avez <b>${l}</b>. En cinq secondes ?`),[['c','Payer'],['f','Se coucher']],e>n?'c':'f',kSt([`Prix : ${kf((P+B)/B,1)} fois votre paiement → ${kPc(n,0)}.`,`Chances : ${o} × 2 = ${2*o} % (exact : ${kPc(e)}).`,`Il est à tapis : aucun gain futur. <b>${e>n?'Payer':'Se coucher'}</b>.`]))}
+};
+Object.assign(KX,kFX);
 Object.assign(MG,KX);
 
 /* ---------- quiz sans répétition : 2 échauffements, 5 approfondissements, 1 défi ---------- */
@@ -180,14 +190,16 @@ const KQX={k01:{n:['kx_conv','kx_pot','kx_potcote'],d:['kx_pot']},k02:{n:['kx_ne
  k09:{n:['kx_eqpre','kx_eqflop','kx_outsvs'],d:['kx_eqflop']},k10:{n:['kx_rangecount','kx_rangepct','kx_narrow'],d:['kx_narrow','kx_rangecount']},
  k11:{n:['kx_combo','kx_combo2','kx_vbratio'],d:['kx_combo2']},k12:{n:['kx_wavg','kx_eqrange','kx_bc'],d:['kx_eqrange']},
  k13:{n:['kx_bc','kx_bcneed','kx_eqrange','kx_full'],d:['kx_full']},k14:{n:['kx_mdf','kx_bluffratio','kx_exploit'],d:['kx_bluffratio','kx_bcneed']},
- k15:{n:['kx_full','kx_valuesize','kx_decide2','kx_semi','kx_bc','kx_impl'],d:['kx_full']}};
+ k15:{n:['kx_full','kx_valuesize','kx_decide2','kx_semi','kx_bc','kx_impl'],d:['kx_full']},
+ k16:{n:['kx_fprice','kx_fgo','kx_fmarge'],d:['kx_decide2']},k17:{n:['kx_fmarge','kx_fprice','kx_ev'],d:['kx_decide2']},k18:{n:['kx_fmult','kx_fprice','kx_fgo','kx_drawtype'],d:['kx_impl']},
+ k19:{n:['kx_f3pack','kx_bcneed','kx_fprice'],d:['kx_eqrange']},k20:{n:['kx_ffold','kx_valuesize','kx_bluff'],d:['kx_semi']},k21:{n:Object.keys(kFX),d:['kx_full']}};
 function kQuizBuild(x){const seen=new Set(store.get('kqSeen',[])),added=[];
  const mk=(k,lvl)=>{let q;for(let t=0;t<20;t++){q=mGen(k);if(!seen.has(pFP(q)))break}const fp=pFP(q);seen.add(fp);added.push(fp);return Object.assign({},q,{lvl})};
  const take=(pool,n)=>{const out=[];let bag=[];while(out.length<n&&pool.length){if(!bag.length)bag=xS(pool);out.push(bag.pop())}return out};
  const B=KQX[x.id]||{n:x.quiz,d:x.quiz};const warm=take([...new Set(x.quiz)],2);
  const list=[...warm.map(k=>mk(k,'Échauffement')),...take(B.n,5).map(k=>mk(k,'Approfondissement')),mk(pick(B.d),'Défi')];
  store.set('kqSeen',[...seen].slice(-600));return list}
-MDRILLS.splice(MDRILLS.length-1,0,{id:'kpoker',n:'Situations de poker',d:'Cotes du pot, outs, EV, équité, ranges, bluffs : des situations toujours nouvelles, corrigées pas à pas.',g:Object.keys(KX)});
+MDRILLS.splice(MDRILLS.length-1,0,{id:'kpoker',n:'Situations de poker',d:'Cotes du pot, outs, EV, équité, ranges, bluffs : des situations toujours nouvelles, corrigées pas à pas.',g:Object.keys(KX)},{id:'kflash',n:'Réflexes de table',d:'Prix, marge, multiplicateurs, abandons, trois paquets : à répondre de tête, comme pendant une main.',g:Object.keys(kFX)});
 
 /* ---------- calculateurs intégrés aux cours ---------- */
 const kNum=id=>{const v=+($('#'+id)||{}).value;return Number.isFinite(v)?Math.max(0,v):0};
@@ -206,6 +218,7 @@ function kCalcEV(){kBind(['kEvP','kEvB','kEvE'],()=>{const P=kNum('kEvP'),B=kNum
 /* ---------- navigation : ouvrir un chapitre ou un outil ---------- */
 function kNav(h){
  if(h.startsWith('kmath:')){const id=h.slice(6);mSwitch('poker');const lv=KCOURS.findIndex(l=>l.L.some(x=>x.id===id));if(lv>=0){MM.lv=lv;MM.cur=id}if(location.hash==='#maths')mShow();else location.hash='#maths';scrollTo(0,0);return true}
+ if(h.startsWith('pkcoach:')){const [,k,m]=h.split(':'),P=COPRE.find(p=>p[0]===k);if(!PK.cfg)pkCfgLoad();coCfg();if(P)PK.cfg.co=[...P[3]];PK.cfg.coM=m||'quiz';coCfg();pkSave();PK.view='table';if(PK.T&&PK.H&&!PK.H.done)coRefresh();if(location.hash==='#poker')pkShow();else location.hash='#poker';scrollTo(0,0);return true}
  if(h.startsWith('pktool:')){if(!PK.cfg)pkCfgLoad();PK.view='tools';PK.tool=h.slice(7);if(location.hash==='#poker')pkShow();else location.hash='#poker';scrollTo(0,0);return true}
  return false}
 /* liens depuis les leçons de poker existantes */

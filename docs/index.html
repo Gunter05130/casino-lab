@@ -106,7 +106,7 @@ select option{background:#0d2a20}
 label{display:block;font-size:14px;color:var(--mut);margin-bottom:10px}
 label>input,label>select{margin-top:4px}
 .chk{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:15px;min-height:36px;margin:0}
-.chk input{width:22px;height:22px;min-height:0;accent-color:var(--gold)}
+.chk input{flex:none;width:22px;height:22px;min-height:0;accent-color:var(--gold)}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 14px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:12px 0}
 .kpi{background:var(--card2);border-radius:10px;padding:10px 12px}.kpi span{display:block;font-size:13px;color:var(--mut)}.kpi b{font-size:22px;font-variant-numeric:tabular-nums}
@@ -227,41 +227,84 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px}
 
 /* ---------- POKER ---------- */
 .pkmini{gap:3px;flex-wrap:nowrap;min-height:0}.pkmini .card{zoom:.5;margin:0}
-.pkl{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start}
-@media(max-width:980px){.pkl{grid-template-columns:1fr}}
-.pkfelt{background:#0b1a12;border-radius:22px;padding:14px;border:1px solid #2a3a30}
-.pkoval{position:relative;height:420px;border-radius:50%/42%;background:radial-gradient(ellipse at 50% 45%,#1f7a49 0%,#136038 55%,#0c4528 100%);border:12px solid #4a2c17;box-shadow:inset 0 0 40px rgba(0,0,0,.55),0 8px 30px rgba(0,0,0,.5);margin:40px 30px 46px}
-.pkcenter{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#e9f3ec;width:70%}
-.pkboard{display:flex;gap:6px;justify-content:center;min-height:74px}
-.pkboard .card,.pkcards .card{margin:0}
-.card.ghost{background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.25);box-shadow:none}
-.pkpot{margin-top:8px;font-weight:700;color:#f3d77c;font-size:16px}
-.pkseat{position:absolute;transform:translate(-50%,-50%);width:132px;text-align:center;background:rgba(10,18,14,.88);border:1px solid #33463a;border-radius:12px;padding:6px 6px 7px;font-size:12.5px;transition:opacity .3s,box-shadow .3s}
-.pkseat.s0{left:50%;top:100%}.pkseat.s1{left:5%;top:72%}.pkseat.s2{left:5%;top:24%}.pkseat.s3{left:50%;top:0}.pkseat.s4{left:95%;top:24%}.pkseat.s5{left:95%;top:72%}
-.pkseat.fold{opacity:.45}.pkseat.turn{box-shadow:0 0 0 2px #e8c55e,0 0 18px rgba(232,197,94,.6)}.pkseat.win{box-shadow:0 0 0 2px #3ecf75,0 0 18px rgba(62,207,117,.6)}
-.pkseat.hero{background:rgba(30,26,8,.92);border-color:#8a7330}
-.pkcards{display:flex;gap:3px;justify-content:center;min-height:40px;margin-bottom:4px}
-.pkcards .card{zoom:.5}.pkseat.hero .pkcards .card{zoom:.68}.pkboard .card{zoom:.8}
-.pknm{display:flex;align-items:center;gap:5px;justify-content:center}.pknm .bav{width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;font-size:10px;color:#fff;font-weight:700}
-.pkpos{font-size:10px;background:#26352c;border-radius:6px;padding:0 4px;color:#b9cbbf}
-.pkdb{background:#fff;color:#111;border-radius:50%;width:17px;height:17px;display:inline-grid;place-items:center;font-size:10px;font-weight:800}
-.pkst{color:#f3d77c;font-weight:700}.pkty{font-size:10.5px;color:#9fb3a6}
-.pkla{position:absolute;left:50%;top:-12px;transform:translateX(-50%);background:#e8c55e;color:#1a1405;font-weight:700;border-radius:8px;padding:1px 7px;font-size:11px;white-space:nowrap}.pkla.win{background:#3ecf75}
-.pkbet{position:absolute;left:50%;transform:translateX(-50%);bottom:-22px;background:#162119;border:1px solid #e8c55e;border-radius:10px;padding:0 7px;color:#f3d77c;font-size:11.5px;white-space:nowrap}
-.pkseat.s0 .pkbet{bottom:auto;top:-22px}.pkseat.s0 .pkla{top:auto;bottom:-14px}
-.pkmsg{text-align:center;margin:8px 0;min-height:24px}
-.pkacts .row{margin:6px 0;flex-wrap:wrap}.pkacts button{flex:1 1 110px}.pkpre button{flex:0 1 auto}
-.pklog{max-height:220px;overflow:auto;font-size:12.5px;color:#b9cbbf;line-height:1.5}
+.pkh1{font-size:clamp(26px,3vw,36px);margin:0}
+.pkl{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,410px);grid-template-areas:"t c" "m c";grid-template-rows:auto 1fr;gap:22px;align-items:start;margin-top:10px}
+.pkmain{grid-area:t}.pkco{grid-area:c}.pkmore{grid-area:m}
+.pkfelt{padding:2px 0 0}
+.pkoval{position:relative;height:430px;border-radius:220px;margin:52px 44px 62px;background:radial-gradient(ellipse at 50% 38%,#1d7d55 0%,#125a3d 58%,#0c432d 100%);border:14px solid #2b1a10;box-shadow:inset 0 0 0 2px #c9a94a66,inset 0 14px 44px #0009,0 0 0 1px #5b3b22,0 22px 40px #0007}
+.pkoval::before{content:"";position:absolute;inset:30px;border:1px solid #ffffff1f;border-radius:180px;pointer-events:none}
+.pkcenter{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);text-align:center;width:64%}
+.pkboard{display:flex;gap:7px;justify-content:center}.pkboard .card,.pkcards .card{margin:0}.pkboard .card{zoom:.86}
+.card.ghost{background:#0000001f;border:1px solid #ffffff1a;box-shadow:none;animation:none}
+.pkpot{margin-top:12px;font-size:15px;color:#d5e6dc;display:flex;gap:7px;align-items:center;justify-content:center;flex-wrap:wrap}.pkpot b{font-size:21px;color:#fff;font-variant-numeric:tabular-nums}
+.pkch,.pkbet i{display:inline-block;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle,#e8c55e 0 34%,#fff 36% 46%,transparent 47%),repeating-conic-gradient(#c43a3a 0 30deg,#fff 30deg 60deg);flex:none}
+.pkseat{position:absolute;transform:translate(-50%,-50%);width:128px;text-align:center;transition:opacity .25s}
+.pkseat.s0{left:50%;top:100%}.pkseat.s1{left:3%;top:76%}.pkseat.s2{left:3%;top:22%}.pkseat.s3{left:50%;top:-3%}.pkseat.s4{left:97%;top:22%}.pkseat.s5{left:97%;top:76%}
+.pkcards{display:flex;gap:3px;justify-content:center;min-height:36px;margin-bottom:-12px}.pkcards .card{zoom:.5}.pkcards .card:first-child{transform:rotate(-4deg)}.pkcards .card:last-child{transform:rotate(4deg)}
+.pkseat.hero{width:158px}.pkseat.hero .pkcards .card{zoom:.94}.pkseat.hero .pkcards{margin-bottom:-16px}
+.pknm,.pkst,.pkty{position:relative;background:#081c14}
+.pknm{display:flex;align-items:center;gap:6px;justify-content:center;padding:7px 8px 0;border-radius:12px 12px 0 0;font-size:13.5px}.pknm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pknm .bav{width:20px;height:20px;font-size:11px}.pkst{color:#f0d27a;font-weight:700;font-size:15px;padding:0 8px 6px;border-radius:0 0 12px 12px;font-variant-numeric:tabular-nums}
+.pkseat:has(.pkty) .pkst{border-radius:0;padding-bottom:0}.pkty{font-size:11.5px;color:var(--mut);padding:0 6px 6px;border-radius:0 0 12px 12px}
+.pkpos{font-size:11px;font-weight:700;color:#a9c4b5}.pkdb{background:#fff;color:#111;border-radius:50%;width:18px;height:18px;display:inline-grid;place-items:center;font-size:11px;font-weight:800;flex:none}
+.pkseat.fold{opacity:.42}.pkseat.turn .pknm,.pkseat.hero .pknm{background:#17362a}.pkseat.turn .pkst,.pkseat.hero .pkst{background:#17362a}
+.pkseat.turn .pkst{box-shadow:0 4px 0 -1px var(--gold)}.pkseat.win .pkst{box-shadow:0 4px 0 -1px var(--ok)}
+.pkla{position:absolute;left:50%;top:-10px;transform:translateX(-50%);background:#f5f2e9;color:#10271c;font-weight:700;border-radius:7px;padding:1px 9px;font-size:12px;white-space:nowrap;z-index:2}.pkla.win{background:var(--ok)}
+.pkseat.s0 .pkla{top:auto;bottom:-26px}
+.pkbet{position:absolute;display:flex;gap:5px;align-items:center;font-weight:700;font-size:14px;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pkseat.s0 .pkbet{left:50%;transform:translateX(-50%);top:-26px}.pkseat.s3 .pkbet{left:50%;transform:translateX(-50%);bottom:-26px}
+.pkseat.s1 .pkbet,.pkseat.s2 .pkbet{left:calc(100% + 10px);top:50%}.pkseat.s4 .pkbet,.pkseat.s5 .pkbet{right:calc(100% + 10px);top:50%}
+.pkmsg{text-align:center;margin:0 0 12px;min-height:26px;font-size:16px;font-weight:600}.pkmsg b{font-weight:700}
+.pkacts{background:#081f16;border-radius:16px;padding:14px}.pkacts .row+.row{margin-top:12px}.pkacts>.row:first-of-type button{flex:1 1 100px;min-height:52px;font-size:16px}
+.pkacts button[hidden]{display:none}.pklk{margin:0 0 10px;text-align:center;color:var(--gold);font-weight:600;font-size:14px}
+#pkAmtW{gap:12px}#pkAmtW[hidden],#pkActs[hidden],#pkBar[hidden]{display:none}.pkpre{display:flex;gap:6px;flex-wrap:wrap}#pkAmt{flex:1 1 120px;width:auto;accent-color:var(--gold);padding:0;min-height:36px;background:none;border:0}#pkAmtN{width:88px;text-align:center;font-weight:700}
+.pkbar{margin-top:12px;justify-content:center}.pkbar #pkNextB{flex:1 1 200px;min-height:50px}.pkbar #pkNextB[hidden]{display:none}
+.pkmore{display:grid;gap:26px;border-top:1px solid var(--line);padding-top:22px}.pkmore .kpis{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}
+.pklog{max-height:200px;overflow:auto;font-size:14px;color:var(--mut);line-height:1.6}
+.cobig{background:var(--card2);border-radius:12px;padding:14px 16px;font-size:17px;font-weight:600;text-align:center}
+.pkfelt.vide .pkoval{height:190px;margin:14px 10px 22px}
+/* coach */
+.pkco{color-scheme:light;background:#f4efe1;color:#17261e;border-radius:18px;padding:16px;position:sticky;top:118px;max-height:calc(100vh - 134px);overflow:auto;scrollbar-width:thin;--line:#17261e24;--mut:#56665c;--ok:#0f7a45;--bad:#b3261e;--ink:#17261e;--card2:#17261e0d;--gold:#8a6300}
+.pkco button{background:#fff;color:#17261e;border-color:#17261e2e}.pkco button:hover{background:#fffaf0}.pkco button.pri{background:#125a3d;color:#fff;border-color:#125a3d}.pkco button.pri:hover{background:#0e4a32}
+.pkco input,.pkco select{background:#fff;color:#17261e;border-color:#17261e40}.pkco select option{background:#fff}.pkco .kred{color:#c4161c}.pkco a{color:#125a3d}.pkco :focus-visible{outline-color:#125a3d}
+.cohd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.cohd h3{font:800 24px/1 "Bodoni Moda",Georgia,serif;margin:0}
+.cohd .seg{margin:0;background:#17261e12;border-radius:11px;padding:3px;gap:0}.cohd .seg button{background:none;border:0;min-height:38px;padding:0 11px}.cohd .seg button.on{background:#17261e;color:#fff}
+.pkco .cobt{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding:0 14px;font-size:14.5px}.cobt b{color:#125a3d;font-size:13.5px;white-space:nowrap}
+.coe{color:var(--mut);font-size:14px;margin:14px 0 4px}
+.cogr{margin-top:18px}.cogr h4{margin:0 0 4px;font-size:15px}
+.coc{border-top:1px solid var(--line)}.coc summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:10px 2px;align-items:baseline}.coc summary::-webkit-details-marker{display:none}
+.con{font-weight:600;font-size:15px}.con em{font-style:normal;font-size:12.5px;font-weight:600;margin-left:8px}.cov{font-size:18px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}.cosm{grid-column:1/-1;font-size:13.5px;color:var(--mut)}
+.coc[open] summary{padding-bottom:4px}.cod{font-size:14.5px;padding:2px 2px 12px}.cod p{margin:.45em 0}.cod ol.pwst{margin:6px 0;padding-left:20px}.cod ol.pwst li{margin:4px 0}
+.cot{background:#e3ead9;border-radius:10px;padding:10px 12px;margin:10px 0;line-height:1.5}.cot>b:first-child{display:block;color:#125a3d;font-size:13.5px}
+.cog{grid-column:1/-1;position:relative;height:14px;border-radius:7px;background:#17261e1c;margin:10px 0 24px}.cog i{position:absolute;inset:0 auto 0 0;border-radius:7px;background:#b3261e}.cog i.up{background:#0f7a45}.cog u{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:#17261e;border-radius:2px}.cog small{position:absolute;top:19px;transform:translateX(-50%);font-size:12.5px;font-weight:600;white-space:nowrap}
+.cos{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:10px 0 6px;gap:2px}.colg{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:13px}.colg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.pkco .cos i,.pkco .colg i{filter:saturate(1.25) brightness(.86)}.pkco .pkg{background:#17261e14;color:#56665c}.pkco .pkg.hl{outline-color:#17261e;animation:none;box-shadow:0 0 0 2px #f4efe1 inset}.pkco .pkgrid{gap:1px}.pkco .pkgrid .pkg{font-size:9.5px}
+.cotb td,.cotb th{padding:6px 4px;font-size:13.5px}.cotb tr.best td{background:#e3ead9;font-weight:700}
+.coq{margin-top:16px}.coqh{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mut)}.coqh b{color:var(--ink);text-align:right}
+.codots{display:flex;gap:4px;margin:8px 0 14px}.codots i{flex:1;height:5px;border-radius:3px;background:#17261e22}.codots i.cur{background:#17261e}.codots i.ok{background:#0f7a45}.codots i.ko{background:#b3261e}
+.cotm{height:4px;background:#17261e18;border-radius:2px;margin:-6px 0 12px;overflow:hidden}.cotm i{display:block;height:100%;background:#c28a00;transition:width .2s linear}
+.coqt{font-size:17px;line-height:1.5;margin:0 0 14px}.coin{display:flex;gap:8px;align-items:center}.coin input{flex:1;font-size:18px;font-weight:600}.cer{font-size:13.5px;margin:6px 0 0;min-height:20px}
+.coch{display:grid;gap:8px}.coch button{text-align:left;min-height:46px;font-weight:600;padding:8px 14px}
+.cosk{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.pkco .cosk .sm{font-size:13.5px}.cosk .pri{flex:1 1 170px}
+.cofb{border-radius:11px;padding:11px 13px;margin:0 0 10px;background:#17261e0f;font-size:15px}.cofb>b{display:block;font-size:17px}.cofb.ok{background:#d5ebd8}.cofb.ok>b{color:#0f6a3c}.cofb.ko{background:#f6dcd6}.cofb.ko>b{color:#a3241d}.cofb.nt{margin-top:14px}
+.copk{border-bottom:1px solid var(--line);padding-bottom:12px}.copr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.copr button{text-align:left;min-height:56px;padding:8px 12px;line-height:1.25}.copr small{display:block;font-weight:500;font-size:12.5px;color:var(--mut)}.copr button.on{background:#17261e;color:#fff}.copr button.on small{color:#cfdcd3}.copr button:last-child{grid-column:1/-1}
+.copk fieldset{border:0;padding:0;margin:16px 0 0}.copk legend{font-weight:700;font-size:15px;padding:0;margin-bottom:2px}.coo{display:flex;gap:12px;align-items:flex-start;padding:8px 0;margin:0;color:var(--ink);border-top:1px solid var(--line);cursor:pointer}.coo input{width:22px;height:22px;min-height:0;margin:1px 0 0;flex:none;accent-color:#125a3d}.coo b{display:block;font-size:14.5px;font-weight:600;line-height:1.35}.coo small{font-size:13px;color:var(--mut)}.cosel{margin:8px 0 0}
+.coop{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:13.5px;color:var(--mut)}.coop span{width:100%}.coop button.on{background:#17261e;color:#fff}
+.cosc{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}.cosc summary{cursor:pointer;font-weight:600;font-size:15px;min-height:32px}.cosr{display:grid;grid-template-columns:minmax(0,1.5fr) 1fr auto 38px;gap:8px;align-items:center;font-size:13.5px;padding:4px 0}.cosr .tr{height:7px;border-radius:4px;background:#17261e1a;overflow:hidden}.cosr .tr i{display:block;height:100%;background:#0f7a45}.cosr small{text-align:right;color:var(--mut)}
+.corc{margin:6px 0;padding-left:20px}.corc li{margin:9px 0}.corc small{font-size:13.5px;color:var(--mut)}
+@media(max-width:980px){.pkl{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "c" "m";grid-template-rows:none;gap:16px}.pkco{position:static;max-height:none}.pkkey{display:none}}
 .pkgrid{display:grid;grid-template-columns:repeat(13,1fr);gap:2px;max-width:560px;margin:8px 0;user-select:none}
 .pkg{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10.5px;background:#1b2a21;color:#8fa597;border-radius:3px;cursor:pointer;line-height:1.05;overflow:hidden}
 .pkg small{font-size:8.5px;opacity:.9}.pkg.hl{outline:2px solid #fff;outline-offset:-1px;animation:bspulse 1.2s infinite}
 .pkgrid.sm{max-width:300px;gap:1px}.pkgrid.sm .pkg{font-size:0;border-radius:2px}
 @media(max-width:640px){
- .pkoval{height:340px;margin:34px 8px 40px;border-width:8px}
- .pkseat{width:92px;font-size:11px;padding:4px}.pkseat.s1,.pkseat.s2{left:9%}.pkseat.s4,.pkseat.s5{left:91%}
- .pkcards .card{zoom:.38}.pkseat.hero .pkcards .card{zoom:.55}
- .pkboard{gap:3px;min-height:56px}.pkboard .card{zoom:.55}.pkcenter{width:64%}
- .pkty{display:none}.pkg{font-size:8px}
+ .pkoval{height:372px;margin:44px 22px 60px;border-width:9px;border-radius:150px}.pkoval::before{inset:20px;border-radius:120px}
+ .pkseat{width:88px}.pkseat.hero{width:132px}.pkseat.s1,.pkseat.s2{left:6%}.pkseat.s4,.pkseat.s5{left:94%}.pkseat.s1,.pkseat.s5{top:77%}.pkseat.s2,.pkseat.s4{top:21%}
+ .pknm{font-size:12px;gap:4px;padding:6px 4px 0}.pknm .bav{display:none}.pkst{font-size:13.5px;padding-bottom:5px}.pkcards .card{zoom:.42}.pkseat.hero .pkcards .card{zoom:.78}
+ .pkseat.s1 .pkbet,.pkseat.s2 .pkbet{left:62%;top:calc(100% + 4px)}.pkseat.s4 .pkbet,.pkseat.s5 .pkbet{right:62%;top:calc(100% + 4px)}.pkseat.s1 .pkbet,.pkseat.s5 .pkbet{top:-14px}
+ .pkboard{gap:4px}.pkboard .card{zoom:.58}.pkcenter{width:84%;top:49%}.pkpot{margin-top:7px}.pkpot b{font-size:18px}
+ .pkty{display:none}.pkseat:has(.pkty) .pkst{border-radius:0 0 12px 12px;padding-bottom:5px}.pkg{font-size:8px}
+ .pkacts>.row:first-of-type{gap:8px;flex-wrap:nowrap}.pkacts>.row:first-of-type button{flex:1 1 0;padding:0 6px;font-size:14.5px;line-height:1.2}
 }
 
 /* ---------- MATHS ---------- */
@@ -698,35 +741,31 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px}
 <!-- ============ LABO ============ -->
 <section class="view" id="v-poker">
  <div class="wrap">
-  <div class="row between"><h1>Poker : Texas Hold’em No-Limit</h1><div class="seg" id="pkTabs"><button data-t="table" class="on">Table</button><button data-t="tools">Outils et calculateurs</button></div></div>
+  <div class="row between"><h1 class="pkh1">Texas Hold’em</h1><div class="seg" id="pkTabs"><button data-t="table" class="on">Table</button><button data-t="tools">Outils et calculateurs</button></div></div>
   <div id="pkTableV" class="pkl">
-   <div>
+   <div class="pkmain">
     <div class="pkfelt" id="pkTableW"><div class="pkoval" id="pkFelt"></div></div>
     <div id="pkMsg" class="result pkmsg">Asseyez-vous pour jouer contre des bots aux styles différents.</div>
     <div class="pkacts" id="pkActs" hidden>
+     <p class="pklk" id="pkLk" hidden></p>
      <div class="row"><button id="pkFold">Se coucher</button><button id="pkCall">Checker / suivre</button><button id="pkRaise" class="pri">Relancer</button></div>
-     <div class="row" id="pkAmtW"><input id="pkAmt" type="range" min="0" max="100" step="1" style="flex:1 1 160px"><input id="pkAmtN" type="number" style="width:96px"></div>
-     <div class="row pkpre" id="pkPre"></div>
-     <div class="row"><button id="pkNextB" class="pri" style="flex:1 1 150px">Main suivante</button><button id="pkRebuyB" class="sm">Recaver</button><button id="pkLeaveB" class="sm">Quitter la table</button><span class="note">Raccourcis : F se coucher, C checker/suivre, R relancer, espace main suivante</span></div>
+     <div class="row" id="pkAmtW"><div class="pkpre" id="pkPre"></div><input id="pkAmt" type="range" min="0" max="100" step="1" aria-label="Montant de la mise"><input id="pkAmtN" type="number" aria-label="Montant exact"></div>
     </div>
+    <div class="row pkbar" id="pkBar" hidden><button id="pkNextB" class="pri">Main suivante</button><button id="pkRebuyB" class="sm">Recaver</button><button id="pkLeaveB" class="sm">Quitter la table</button></div>
     <div class="panel" id="pkSetup"><h3>S’asseoir à une table</h3><div class="fields" id="pkSetupF"></div><button id="pkSitB" class="pri">S’asseoir</button>
-     <p class="note">Les bots jouent des stratégies réelles (TAG, LAG, roc, calling station, maniaque…) et décident avec le même moteur que l’aide. Votre cave est prélevée sur le capital et y revient quand vous quittez la table. Monnaie fictive uniquement.</p></div>
-    <div class="panel" id="pkPlay" hidden><h3>Historique de la main</h3><div class="pklog" id="pkLog"></div></div>
-    <div class="panel"><h3>Vos statistiques</h3><div id="pkStats"></div></div>
+     <p class="note">Les bots jouent des stratégies réelles (TAG, LAG, roc, calling station, maniaque…). Votre cave est prélevée sur le capital et y revient quand vous quittez la table. Monnaie fictive uniquement.</p></div>
    </div>
-   <aside class="side">
-    <div class="panel"><div class="row between"><h3 style="margin:0">Aide à la décision</h3><span class="note" id="pkBankI"></span></div>
-     <div class="fields"><label>Stratégie de référence<select id="pkAidS"></select></label>
-      <label>Conseil<select id="pkAidM"><option value="show">Afficher</option><option value="hide">Masquer (s’entraîner puis comparer)</option><option value="off">Désactiver l’aide</option></select></label></div>
-     <div id="pkAid"></div>
-     <details class="fx"><summary>Comment l’aide calcule</summary><p><b>Équité</b> : part du pot que votre main gagne en moyenne, simulée par Monte-Carlo contre les ranges <b>estimées</b> des adversaires (à partir de leurs actions et de leurs statistiques observées, jamais de leurs cartes ni de leur stratégie).</p><p><b>Cote du pot</b> : équité nécessaire = à payer / (pot + à payer). Si votre équité dépasse ce seuil, suivre est rentable à long terme, hors cotes implicites.</p><p><b>Outs</b> : cartes qui améliorent votre main ; règle du 2 et du 4 pour estimer vite la probabilité de toucher.</p></details>
-    </div>
-    <div class="panel"><h3>Réglages de la table</h3>
-     <label class="chk"><input type="checkbox" id="pkShowS"> Afficher la stratégie des bots (sinon : profil déduit de leurs statistiques)</label>
-     <label class="chk"><input type="checkbox" id="pkAutoN"> Enchaîner automatiquement les mains</label>
+   <aside class="pkco" id="pkCo" aria-label="Coach de poker"></aside>
+   <div class="pkmore">
+    <div id="pkPlay" hidden><h3>Historique de la main</h3><div class="pklog" id="pkLog"></div></div>
+    <div><h3>Vos statistiques</h3><div id="pkStats"></div></div>
+    <div><h3>Réglages de la table</h3>
+     <label class="chk"><input type="checkbox" id="pkShowS"><span>Afficher la stratégie des bots (sinon, profil déduit de leurs statistiques)</span></label>
+     <label class="chk"><input type="checkbox" id="pkAutoN"><span>Enchaîner automatiquement les mains</span></label>
      <label>Vitesse des bots<select id="pkSpeed"><option value="0">Lente</option><option value="1">Normale</option><option value="2">Rapide</option></select></label>
-     <p class="note">Positions : BTN = bouton (parle en dernier après le flop), SB / BB = blindes, UTG = premier de parole, HJ = hijack, CO = cutoff.</p></div>
-   </aside>
+     <p class="note">BTN : bouton, parle en dernier après le flop. SB et BB : blindes. UTG : premier de parole. HJ : hijack. CO : cutoff.</p>
+     <p class="note pkkey">Clavier : F se coucher, C checker ou suivre, R relancer, espace main suivante.</p></div>
+   </div>
   </div>
   <div id="pkToolsV" hidden>
    <div class="seg scroll" id="pkToolT"><button data-t="eq" class="on">Équité</button><button data-t="odds">Cotes et outs</button><button data-t="charts">Tableaux préflop</button><button data-t="push">Push or fold</button><button data-t="icm">ICM</button><button data-t="var">Variance et bankroll</button></div>
@@ -3212,7 +3251,9 @@ function pkNeeds(H,p){return pkCanAct(p)&&(!p.acted||p.bet<H.cur)}
 function pkNextFrom(H,i,incl){const n=H.n;for(let k=incl?0:1;k<=n;k++){const j=(i+k)%n;if(pkNeeds(H,H.ps[j]))return j}return-1}
 /* options légales */
 function pkOpts(H,i){const p=H.ps[i],toCall=Math.min(H.cur-p.bet,p.st),others=H.ps.filter((q,j)=>j!==i&&pkCanAct(q)).length;
-  const canR=p.ra&&p.st>toCall&&others>0,minTo=Math.min(H.cur+H.minR,p.bet+p.st),maxTo=p.bet+p.st;return{toCall,canCheck:toCall===0,canR,minTo,maxTo,pot:pkPot(H)}}
+  const canR=p.ra&&p.st>toCall&&others>0,minTo=Math.min(H.cur+H.minR,p.bet+p.st),maxTo=p.bet+p.st;
+  /* pot que ce joueur peut réellement gagner : à tapis pour moins, le surplus adverse ne compte pas */
+  const pot=toCall>0&&toCall===p.st?H.ps.reduce((s,q)=>s+Math.min(q.tot,p.tot+toCall),0):pkPot(H);return{toCall,canCheck:toCall===0,canR,minTo,maxTo,pot}}
 const PKACTN={f:'se couche',k:'checke',c:'suit',r:'relance',b:'mise'};
 /* applique une action : a = 'f' | 'k' | 'c' | 'r' (to = montant total misé sur ce tour) */
 function pkApply(H,i,a,to){const p=H.ps[i],o=pkOpts(H,i);let txt='';
@@ -3276,11 +3317,12 @@ function pkLevel(h,b){if(b.length<3)return 1;const v=pkEval7(h,b),c=v>>20,bc=pkE
   if(c===1&&bc===0){const pr=(v>>16)&15,top=Math.max(...b.map(x=>x>>2));return pr>=top?2:1}
   const d=pkDraws(h,b);if(d.fd&&(d.oe||d.gut))return 2;if(d.fd||d.oe)return 1.5;if(d.gut)return .8;return 0}
 /* fonctions d'acceptation pour rétrécir la range selon les mises postflop */
-function pkAcceptFor(H,j,rnd){const p=H.ps[j];let need=0;for(let st=1;st<=H.street;st++)for(const a of p.acts[st]){if(a==='b')need=Math.max(need,1);if(a==='r')need=Math.max(need,2);if(a==='c'&&st<H.street)need=Math.max(need,.8)}
+function pkNeedOf(H,j){const p=H.ps[j];let need=0;for(let st=1;st<=H.street;st++)for(const a of p.acts[st]){if(a==='b')need=Math.max(need,1);if(a==='r')need=Math.max(need,2);if(a==='c'&&st<H.street)need=Math.max(need,.8)}
   if(!need)return null;const st=pkStatOf(H.T,p);let bl=need>=2?.12:.25;
   /* un adversaire très agressif bluffe plus souvent : sa range de mise est moins forte */
   if(st){const k=Math.max(0,Math.min(1,(st.af-2)/5+(st.pfr-.2)));bl=Math.min(.65,bl+k*.45)}
-  return(h,b)=>rnd()<bl||pkLevel(h,b)>=need}
+  return{need,bl}}
+function pkAcceptFor(H,j,rnd){const a=pkNeedOf(H,j);return a&&((h,b)=>rnd()<a.bl||pkLevel(h,b)>=a.need)}
 /* équité du joueur i contre les ranges estimées des adversaires encore en jeu */
 function pkHeroEq(H,i,trials,rnd=Math.random){const opp=[],acc=[];H.ps.forEach((p,j)=>{if(j===i||p.fold)return;opp.push({w:pkOppRange(H,j)});acc.push(pkAcceptFor(H,j,rnd))});
   const r=pkEquity([H.ps[i].hole,...opp],H.board,trials,rnd,[null,...acc]);return{eq:r.eq[0],n:opp.length}}
@@ -3344,7 +3386,7 @@ function pkPost(H,i,S,o,rnd,opt){const p=H.ps[i],P={...S.P},trials=opt.trials||(
     else if(ty==='roc (très serré)'){P.cbet=.92;P.bluff*=1.6;P.callAdj-=.08;note=` (contre ${tg.name}, très serré : il se couche souvent)`}
     else if(ty==='maniaque'){P.callAdj+=.08;P.trap=.35;P.bluff*=.5;note=` (contre ${tg.name}, maniaque : on le laisse bluffer)`}
     if(st.fcb!=null&&st.fcb>.6){P.cbet=1;note+=note?'':` (${tg.name} abandonne ${fm(st.fcb*100,0)} % des c-bets)`}}}
-  const {eq}=pkHeroEq(H,i,trials,rnd),r=Math.pow(Math.max(eq,1e-4),1/Math.max(1,n)),lvl=pkLevel(p.hole,b),d=pkDraws(p.hole,b),draw=(d.fd||d.oe)&&street<3;
+  const {eq}=opt.eq!=null?opt:pkHeroEq(H,i,trials,rnd),r=Math.pow(Math.max(eq,1e-4),1/Math.max(1,n)),lvl=pkLevel(p.hole,b),d=pkDraws(p.hole,b),draw=(d.fd||d.oe)&&street<3;
   const tx=pkTexture(b),ip=opp.every(q=>pkPosRel(H,i,H.ps.indexOf(q)));const pf=x=>fm(x*100,0)+' %';
   const betTo=f=>Math.max(o.minTo,Math.min(o.maxTo,Math.round(f*pot)));
   const info={eq,r,lvl};
@@ -3383,6 +3425,66 @@ function pkSimCand(id,field,hands,seed,trials,onChunk){const rnd=pkRng(seed),T={
     if(h%step===0)res.cum.push(res.net)}
     if(h>=hands){const st=T.stats.s0;res.st=st;res.cum.push(res.net)}return h>=hands};run.res=res;run.T=T;return run}
 function pkSimSummary(r){const n=r.h,m=r.net/n,sd=Math.sqrt(Math.max(0,r.sq/n-m*m));return{bb100:m*100,sd100:sd*10,ci:1.96*sd*10/Math.sqrt(n/100),n}}
+
+/* ===================================================================
+   POKER : coach de table (1/2) — calculs d'une décision
+   Tout part de ce qu'un joueur peut savoir : ses cartes, le board, les mises et les statistiques observées.
+   =================================================================== */
+const cp=(x,d=0)=>fm(x*100,d)+'\u00a0%';
+/* chance qu'une main adverse continue face à une mise de s × pot : niveau de main, taille, profil observé
+   (coefficients relevés sur les décisions des bots de l'application) */
+const coAdj=st=>{const t=pkTypeOf(st);return t==='calling station'?-.14:t==='passif'?-.12:t==='roc (très serré)'?.06:0};
+function coCont(L,s,a){const x=s-.33,f=L<.8?.5+.27*x+a:L<1?.17+.55*x+a:L<1.5?.12+.28*x+a:L<2?.06+a/3:.02+.03*x;return 1-Math.max(.01,Math.min(.95,f))}
+/* préflop : part de sa range avec laquelle un joueur continue face à une relance à « to » */
+function coContPre(H,j,to){const q=H.ps[j],st=pkStatOf(H.T,q),v=st?st.vpip:.28,big=Math.min(1.25,Math.sqrt((H.nR?3*H.cur:3*H.bb)/Math.max(H.bb,to)));
+  if(H.agg===j)return Math.max(.2,Math.min(.95,.5*big-coAdj(st)*1.2));
+  if(H.nR===0&&q.acts[0].includes('c'))return Math.max(.2,Math.min(.95,.62*big-coAdj(st)*1.2));
+  if(H.nR>0)return Math.max(.03,Math.min(.6,(q.acts[0].includes('c')?.45:v*.3)*big));
+  return Math.max(.06,Math.min(.75,(v*.8+(q.pos==='BB'?.14:0))*big))}
+/* range adverse pondérée, combinaison par combinaison */
+function coRange(H,j,dead){const w=pkOppRange(H,j),a=H.street?pkNeedOf(H,j):null,b=H.board,L=[];let tot=0,raw=0;
+  for(let i=0;i<169;i++){if(!w[i])continue;for(const h of PKCOMBOS[i]){if(b.includes(h[0])||b.includes(h[1]))continue;const lv=b.length>=3?pkLevel(h,b):1,x=w[i]*(a?(lv>=a.need?1:a.bl):1);raw+=x;if(dead.has(h[0])||dead.has(h[1]))continue;L.push({h,i,lv,w:x,e:0,now:0});tot+=x}}
+  return{j,p:H.ps[j],st:pkStatOf(H.T,H.ps[j]),w,a,L,tot,raw,pct:pkRangePct(w)}}
+/* équité du joueur contre chaque combinaison (exacte au turn et à la river, tirages répartis au flop) */
+function coEqEach(hole,b,R){const L=R.L,live=[];const used=new Set([...hole,...b]);for(let c=0;c<52;c++)if(!used.has(c))live.push(c);
+  if(b.length<3){const c=pkCls(hole[0],hole[1]);for(const x of L)x.e=pkEqHH(c,x.i);return}
+  const run=[];if(b.length===5)run.push([]);else if(b.length===4)live.forEach(c=>run.push([c]));else{for(let x=0;x<live.length;x++)for(let y=x+1;y<live.length;y++)run.push([live[x],live[y]]);pkShuffle(run,Math.random)}
+  const B=run.map(r=>[...b,...r]),me=B.map(z=>pkEval7(hole,z)),now=pkEval7(hole,b),per=b.length===3?Math.max(24,Math.ceil(26000/Math.max(1,L.length))):run.length;let k=0;
+  for(const x of L){let s=0,n=0;for(let t=0;t<per&&t<run.length;t++){const q=(k+t)%run.length,r=run[q];if(r.length&&(r[0]===x.h[0]||r[0]===x.h[1]||r[1]===x.h[0]||r[1]===x.h[1]))continue;const o=pkEval7(x.h,B[q]);s+=me[q]>o?1:me[q]===o?.5:0;n++}
+    k+=b.length===3?per:0;x.e=n?s/n:.5;const o=pkEval7(x.h,b);x.now=now>o?1:now===o?.5:0}}
+const coAvg=(L,f,g)=>{let s=0,n=0;for(const x of L){const w=g?x.w*g(x):x.w;s+=w*f(x);n+=w}return n?s/n:0};
+/* outs contre la range : parmi les mains qui nous battent, quelle carte nous fait passer devant ? */
+function coOuts(hole,b,R){const used=new Set([...hole,...b]),bad=R.L.filter(x=>x.now===0),cat=pkEval7(hole,b)>>20,o={clean:[],dirty:[],fake:[],risk:0};let rs=0,rn=0;
+  for(let c=0;c<52;c++){if(used.has(c))continue;const B=[...b,c],v=pkEval7(hole,B);let s=0,n=0;for(const x of bad){if(x.h[0]===c||x.h[1]===c)continue;const q=pkEval7(x.h,B);s+=x.w*(v>q?1:v===q?.5:0);n+=x.w}
+    const a=n?s/n:0;if(a>=.8)o.clean.push(c);else if(a>=.45)o.dirty.push(c);else if((v>>20)>cat&&(v>>20)>(B.length===5?pkEval(B,5)>>20:0)&&!pkBoardPairUp(b,c))o.fake.push(c);if(a>=.45){rs+=1-a;rn++}}
+  o.adj=o.clean.length+o.dirty.length/2;o.risk=rn?rs/rn:0;return o}
+/* part de l'équité réellement encaissée quand il reste des mises à jouer (repères usuels, préflop) */
+function coReal(H,i,agg){const k=PKCL[pkCls(...H.ps[i].hole)],ip=agg>=0&&pkPosRel(H,i,agg),conn=k.hi-k.lo<=2&&k.lo>=3;let r=k.t==='p'?(k.hi>=8?1:.88):k.t==='s'?.92:.78;if(conn)r+=.04;if(k.hi===12&&k.lo>=9)r+=.1;return Math.min(1.05,r+(ip?.08:-.06))}
+function coCtx(H,oppSel){const i=H.heroI,p=H.ps[i],o=pkOpts(H,i),b=H.board,dead=new Set(p.hole),st=H.street;
+  const X={H,i,p,o,b,st,bb:H.bb,hole:p.hole,cls:pkCls(...p.hole),pos:p.pos,P:o.pot,C:o.toCall,F:o.pot+o.toCall,need:o.toCall?o.toCall/(o.pot+o.toCall):0};
+  X.opps=H.ps.map((q,j)=>j).filter(j=>j!==i&&!H.ps[j].fold).map(j=>coRange(H,j,dead));X.n=X.opps.length;
+  const ag=st===0?H.agg:H.hist.filter(h=>h.st===st&&(h.a==='b'||h.a==='r')&&h.i!==i).map(h=>h.i).pop();
+  X.R=X.opps.find(r=>r.j===oppSel)||X.opps.find(r=>r.j===(ag??-1))||X.opps.find(r=>r.j===H.agg)||X.opps.slice().sort((x,y)=>x.pct-y.pct)[0];
+  for(const r of X.opps)coEqEach(p.hole,b,r);X.eqHU=coAvg(X.R.L,x=>x.e);
+  X.eq=X.n===1?X.eqHU:st?pkHeroEq(H,i,6000).eq:pkEquity([p.hole,...X.opps.map(r=>({w:r.w}))],[],5000).eq[0];
+  X.eqRnd=st?pkEquity([p.hole,null],b,3000).eq[0]:pkEqVsRange(X.cls,new Float32Array(169).fill(1));
+  const rest=X.opps.filter(r=>r.p.st>0).length;X.allin=X.C>0&&(p.st<=X.C||!rest);X.effR=Math.max(0,Math.min(p.st-X.C,Math.max(0,...X.opps.map(r=>r.p.st))));
+  X.spr=Math.min(p.st,Math.max(...X.opps.map(r=>r.p.st+r.p.bet)))/Math.max(1,X.P);
+  X.real=st===0&&X.C&&!X.allin?coReal(H,i,H.agg):1;X.eqU=Math.min(1,X.eq*X.real);X.mar=X.eqU-X.need;X.ev=X.mar*X.F;
+  if(st){X.made=pkEval7(p.hole,b);X.dr=pkDraws(p.hole,b);X.tx=pkTexture(b);X.behind=coAvg(X.R.L,x=>x.now===0?1:0);X.ahead=coAvg(X.R.L,x=>x.now===1?1:0)}
+  X.unseen=52-2-b.length;
+  if(st===1||st===2){X.outs=coOuts(p.hole,b,X.R);X.draw=X.behind>=.35&&X.outs.adj>=2;X.p1=X.outs.adj/X.unseen;X.p2=st===1?1-(1-X.p1)*(1-Math.min(1,X.outs.adj/(X.unseen-1))):X.p1;X.pT=X.allin&&st===1?X.p2:X.p1}
+  /* dernière mise adverse : risque pris et pot visé */
+  const hi=H.hist,ks=hi.map((h,k)=>k).filter(k=>hi[k].st===st&&(hi[k].a==='b'||hi[k].a==='r')&&hi[k].i!==i),kk=ks[ks.length-1];
+  if(st&&X.C&&kk!=null){const pot0=hi[kk-1].pot;X.agR=hi[kk].pot-pot0;X.agP=pot0;X.agI=hi[kk].i;X.mdf=pot0/(pot0+X.agR)}
+  X.canBet=o.canR&&X.opps.every(r=>r.p.st>0);return X}
+/* effet d'une mise (ou relance) à « to » : abandons, équité quand on est payé, espérance sur ce tour */
+function coBet(X,to){const {H,p,P}=X,most=Math.max(...X.opps.map(r=>r.p.bet+r.p.st)),t=Math.min(to,most),risk=t-p.bet,s=(t-H.cur)/Math.max(1,P+X.C);let f=1;const M=X.R;
+  let g=null;if(X.st){for(const r of X.opps){const a=coAdj(r.st);f*=1-coAvg(r.L,x=>coCont(x.lv,s,a))}const a=coAdj(M.st);g=x=>coCont(x.lv,s,a)}
+  else{pkRankInit();for(const r of X.opps)f*=1-coContPre(H,r.j,t);const lim=coContPre(H,M.j,t),ord=M.L.slice().sort((x,y)=>PKRANKPOS[x.i]-PKRANKPOS[y.i]);let n=0;const keep=new Set();for(const x of ord){if(n>=lim*M.tot)break;keep.add(x);n+=x.w}g=x=>keep.has(x)?1:0}
+  const eC=coAvg(M.L,x=>x.e,g),add=Math.max(0,Math.min(t,M.p.bet+M.p.st)-M.p.bet),pot=P+risk+add,called=eC*pot-risk;
+  return{to:t,risk,s,f,eC,pot,add,called,ev:f*P+(1-f)*called,be:risk/(risk+P),seuil:called>=0?0:-called/(P-called)}}
+const coTo=(X,fr)=>Math.round(Math.max(X.o.minTo,Math.min(X.o.maxTo,X.H.cur+fr*(X.P+X.C))));
 
 /* ===================================================================
    POKER : tutoriels de stratégie, exercices interactifs
@@ -3709,7 +3811,7 @@ function pkTutoHTML(t){const E=PKEV[t.ev]||PKEV.tool;
 function pkGo(b){const [k,v]=b.dataset.pkgo.split(':');
   if(k==='labo'){L0.game='p';LP.sel=new Set(v==='pktag'?['pktag','pkabc','pklag','pkfish']:['pktag',v]);location.hash='#labo';labRenderList();return}
   if(!PK.cfg)pkCfgLoad();
-  if(k==='table'){if(v&&PKAIDS.includes(v)){PK.cfg.aid=v;PK.cfg.mode='show'}else if(v&&!PK.T){PK.cfg.field='custom';PK.cfg.custom=[v,v,'pktag','pkrock','pklag'];PK.cfg.nb=Math.max(PK.cfg.nb,2)}pkSave();PK.view='table'}
+  if(k==='table'){if(v&&PKAIDS.includes(v)){PK.cfg.aid=v;PK.cfg.coM='show';coCfg();if(!PK.cfg.co.includes('conseil'))PK.cfg.co.push('conseil')}else if(v&&!PK.T){PK.cfg.field='custom';PK.cfg.custom=[v,v,'pktag','pkrock','pklag'];PK.cfg.nb=Math.max(PK.cfg.nb,2)}pkSave();PK.view='table'}
   if(k==='tool'){PK.view='tools';PK.tool=v}
   if(location.hash==='#poker')pkShow();else location.hash='#poker'}
 
@@ -3955,16 +4057,17 @@ async function pkNext(){const T=PK.T;if(!T||PK.busy)return;clearTimeout(PK.auto)
   /* les bots à court de jetons recavent */
   const {bb}=pkBlinds();T.seats.forEach(s=>{if(!s.hero&&s.stack<bb*30){s.stack=Math.round(bb*(PSTRAT[s.strat].buy||100));s.rebuy=true}});
   T.btn=(T.btn+1)%T.seats.length;pkPersist();
-  PK.H=pkNewHand(T);PK.H.heroI=PK.H.ps.findIndex(p=>p.s.hero);PK.lastAdv=null;PK.fb='';pkMsg(`Main n° ${PK.st.hands+1} · blindes ${T.sb}/${T.bb} · vous êtes <b>${PK.H.ps[PK.H.heroI].pos}</b> (${PKPOSN[PK.H.ps[PK.H.heroI].pos]||''}).`);sfxPk('deal');pkRender();await pkRun()}
+  PK.H=pkNewHand(T);PK.H.heroI=PK.H.ps.findIndex(p=>p.s.hero);PK.lastAdv=null;PK.K=null;PK.hand=null;PK.oppSel=null;PK.fb='';pkMsg(`Main n° ${PK.st.hands+1} · blindes ${T.sb}/${T.bb} · vous êtes <b>${PK.H.ps[PK.H.heroI].pos}</b> (${PKPOSN[PK.H.ps[PK.H.heroI].pos]||''}).`);sfxPk('deal');pkRender();await pkRun()}
 async function pkRun(){const H=PK.H;PK.busy=true;try{
   while(!H.done&&H.toAct!==H.heroI){await sleep(pkDelay());if(PK.H!==H)return;const j=H.toAct,s=H.ps[j].s,st=H.street,d=pkDecide(H,j,s.strat,{trials:T3trials()});pkApply(H,j,d.a,d.to);sfxPk(d.a);H.ps[j].why=d.why;pkRender();if(H.street!==st&&!H.done){await sleep(pkDelay()*.6);sfxPk('deal')}}
   }finally{PK.busy=false}
-  if(H.done)pkEnd();else{pkAidCalc();pkRender()}}
+  if(H.done)pkEnd();else{coNew();pkRender()}}
 const T3trials=()=>220;
-function pkHero(a,to){const H=PK.H;if(!H||H.done||H.toAct!==H.heroI||PK.busy)return;const adv=PK.lastAdv;
-  if(adv&&PK.cfg.mode!=='off'){const o0=pkOpts(H,H.heroI),norm=x=>x==='b'?'r':(x==='k'||x==='c')&&o0.canCheck?'k':x;PK.st.dec++;const ok=norm(a)===norm(adv.a);if(ok)PK.st.ok++;
-    PK.fb=(H.street?['','Au flop','Au turn','À la river'][H.street]:'Préflop')+' : '+(ok?`<span class="pos"><b>conforme</b></span> à la stratégie ${esc(PSTRAT[PK.cfg.aid].n)}.`:`<span class="neg"><b>écart</b></span> : la stratégie ${esc(PSTRAT[PK.cfg.aid].n)} conseillait « ${pkActTxt(adv,H)} » (${esc(adv.why)}).`);pkSave()}
-  const st=H.street;pkApply(H,H.heroI,a,to);sfxPk(a);H.ps[H.heroI].why='';PK.aid=null;pkRender();pkRun()}
+function pkHero(a,to){const H=PK.H;if(!H||H.done||H.toAct!==H.heroI||PK.busy||coLocked())return;const adv=PK.lastAdv,rec=PK.K&&PK.K.rec;clearInterval(PK.kt);PK.fb='';
+  if(rec)rec.aTxt=pkActTxt({a,to},H);
+  if(adv&&PK.cfg.mode!=='off'){const o0=pkOpts(H,H.heroI),norm=x=>x==='b'?'r':(x==='k'||x==='c')&&o0.canCheck?'k':x;PK.st.dec++;const ok=norm(a)===norm(adv.a);if(ok)PK.st.ok++;const see=PK.cfg.co.includes('conseil');if(rec&&see){rec.ok=ok;rec.advTxt=pkActTxt(adv,H)}
+    if(see)PK.fb=(H.street?['','Au flop','Au turn','À la river'][H.street]:'Préflop')+' : '+(ok?`<span class="pos"><b>conforme</b></span> à la stratégie ${esc(PSTRAT[PK.cfg.aid].n)}.`:`<span class="neg"><b>écart</b></span> : la stratégie ${esc(PSTRAT[PK.cfg.aid].n)} conseillait « ${pkActTxt(adv,H)} » (${esc(adv.why)}).`);pkSave()}
+  const st=H.street;pkApply(H,H.heroI,a,to);sfxPk(a);H.ps[H.heroI].why='';PK.K=null;pkRender();pkRun()}
 function pkEnd(){const H=PK.H,me=H.ps[H.heroI],{bb}=pkBlinds();PK.st.hands++;PK.st.net+=me.net;PK.st.bbnet+=me.net/bb;
   const pre=me.acts[0];if(pre.some(a=>a==='c'||a==='r'||a==='b')&&!(me.pos==='BB'&&pre.every(a=>a==='k')))PK.st.vpip++;if(pre.some(a=>a==='r'||a==='b'))PK.st.pfr++;
   if(me.net>0)PK.st.won++;if(H.shown&&!me.fold)PK.st.sd++;PK.st.curve.push(Math.round(PK.st.bbnet*10)/10);if(PK.st.curve.length>2000)PK.st.curve.splice(0,PK.st.curve.length-2000);
@@ -3976,28 +4079,7 @@ function sfxPk(k){try{if(typeof sfx==='undefined')return;if(k==='deal')sfx.card(
 function pkActTxt(d,H){const o=pkOpts(H,H.toAct>=0?H.toAct:H.heroI);if(d.a==='f')return'se coucher';if(d.a==='k')return'checker';if(d.a==='c')return o.toCall>=PK.hero.stack&&o.toCall>0?'suivre à tapis':`suivre ${fm(o.toCall)}`;
   const to=Math.max(o.minTo,Math.min(o.maxTo,Math.round(d.to)));return(o.canCheck?'miser ':'relancer à ')+fm(to)+(to>=o.maxTo?' (tapis)':'')}
 
-/* ---------- aide à la décision ---------- */
-function pkAidCalc(){const H=PK.H,i=H.heroI,p=H.ps[i];if(PK.cfg.mode==='off'){PK.aid=null;PK.lastAdv=null;return}
-  const d=pkDecide(H,i,PK.cfg.aid,{trials:900});PK.lastAdv=d;const o=pkOpts(H,i),pot=o.pot,cls=pkCls(p.hole[0],p.hole[1]);
-  const A={d,o,cls,pos:p.pos};
-  if(H.street>0){const e=pkHeroEq(H,i,2500);A.eq=e.eq;A.nOpp=e.n;A.made=pkEval7(p.hole,H.board);A.outs=pkOuts(p.hole,H.board);A.dr=pkDraws(p.hole,H.board);A.tx=pkTexture(H.board);
-    const vsRand=pkEquity([p.hole,...H.ps.filter((q,j)=>j!==i&&!q.fold).map(()=>null)],H.board,1500);A.eqR=vsRand.eq[0]}
-  A.need=o.toCall?o.toCall/(pot+o.toCall):0;A.spr=Math.min(p.st,...H.ps.filter((q,j)=>j!==i&&!q.fold).map(q=>q.st))/Math.max(1,pot);PK.aid=A}
-function pkAidHTML(){const H=PK.H;if(!H)return'<p class="note">Asseyez-vous à la table : l’aide détaille chaque décision (équité, cote du pot, outs, conseil de la stratégie choisie).</p>';
-  if(H.done||H.toAct!==H.heroI){const me=H.ps[H.heroI];return`<p class="note">${H.done?'Main terminée.':'Les adversaires parlent…'}</p>${me&&me.hole?`<p>Votre main : <b>${PKCL[pkCls(me.hole[0],me.hole[1])].lab}</b></p>`:''}${PK.fb?`<div class="fb">${PK.fb}</div>`:''}`}
-  const A=PK.aid;if(!A)return'<p class="note">Aide désactivée.</p>';const k=PKCL[A.cls],hide=PK.cfg.mode==='hide',S=PSTRAT[PK.cfg.aid];let s='';
-  s+=`<div class="kpis">${kpi('Position',A.pos)}${kpi('Main',k.lab)}${kpi('Pot',fm(A.o.pot))}${A.o.toCall?kpi('À payer',fm(A.o.toCall)):''}</div>`;
-  if(H.street===0){const top=pkTopPctOf(A.cls);s+=`<p>${k.lab} fait partie du <b>top ${pkPct(top)}</b> des mains de départ (groupe de Sklansky ${PKSKL[A.cls]<9?PKSKL[A.cls]:'hors groupes'}).</p>`;
-    const ch=pkAidChart(H,A);if(ch)s+=`<p class="note">${ch.t}</p>${pkGrid(ch.col,{hl:A.cls,small:true})}${ch.leg||''}`}
-  else{s+=`<p><b>${esc(pkName(A.made))}</b>${A.dr.fd?' · tirage couleur':''}${A.dr.oe?' · tirage quinte par les deux bouts':A.dr.gut?' · tirage quinte ventral':''} · board ${A.tx.lab}</p>`;
-    s+=bar('Équité vs ranges estimées',A.eq,pkPct(A.eq),'#e8c55e')+bar(`Équité vs ${A.nOpp>1?A.nOpp+' mains':'une main'} au hasard`,A.eqR,pkPct(A.eqR));
-    if(A.o.toCall)s+=bar('Équité nécessaire (cote du pot)',A.need,pkPct(A.need),'#c7363a');
-    if(A.outs&&A.outs.n){const unseen=52-2-H.board.length,c1=pkHitP(A.outs.n,unseen,1),c2=H.street===1?pkHitP(A.outs.n,unseen,2):null;
-      s+=`<p class="note">${A.outs.n} out${A.outs.n>1?'s':''} pour améliorer (${Object.entries(A.outs.by).map(([c,l])=>`${l.length} pour ${PKCATP[c]}`).join(', ')}). Prochaine carte : ${pkPct(c1)} (règle du 2 : ≈ ${A.outs.n*2} %)${c2!=null?` · d’ici la river : ${pkPct(c2)} (règle du 4 : ≈ ${Math.min(100,A.outs.n*4)} %)`:''}.</p>`}
-    s+=`<p class="note">SPR (tapis / pot) : ${fm(A.spr,1)}${A.spr<3?' → main « engagée » : avec une bonne paire, on va à tapis':A.spr>10?' → tapis profonds : prudence avec une seule paire':''}.</p>`}
-  if(hide)s+=`<div class="sugg">Conseil masqué : décidez, puis comparez avec la stratégie ${esc(S.n)}.</div>`;
-  else s+=`<div class="sugg">Conseil (${esc(S.n)}) : <b>${pkActTxt(A.d,H)}</b><br><span class="note">${esc(A.d.why||'')}</span></div>`;
-  if(PK.fb)s+=`<div class="fb">${PK.fb}</div>`;return s}
+/* ---------- tableaux préflop de la situation ---------- */
 function pkAidChart(H,A){const p=H.ps[H.heroI],pos=p.pos,nR=H.nR;
   if(nR===0&&H.limp===0&&pos!=='BB'){const w=pkChart(PK_RFI[pos]||PK_RFI.BTN);return{t:`Range d’ouverture ${pos} du TAG (${pkPct(pkRangePct(w))} des mains) : votre main est encadrée.`,col:pkWCol(w,'#2c9a50')}}
   if(nR===1&&H.agg>=0){const op=H.ps[H.agg],grp=['UTG','HJ'].includes(op.pos)?'E':'L',rel=pos==='BB'?'BB':pos==='SB'?'SB':'IP',V=PK_VS[grp][rel];
@@ -4008,8 +4090,9 @@ function pkAidChart(H,A){const p=H.ps[H.heroI],pos=p.pos,nR=H.nR;
 /* ---------- rendu de la table ---------- */
 function pkMsg(h){const e=$('#pkMsg');if(e)e.innerHTML=h}
 function pkRender(){if(!$('#pkTableW'))return;const T=PK.T,H=PK.H,c=PK.cfg;
-  $('#pkSetup').hidden=!!T;$('#pkPlay').hidden=!T;$('#pkBankI').textContent=`Capital ${fm(G.bank)}`;
-  if(!T){$('#pkFelt').innerHTML=`<div class="pkcenter"><p>Table de Texas Hold’em No-Limit.<br>Choisissez vos réglages puis asseyez-vous.</p></div>`;$('#pkAid').innerHTML=pkAidHTML();$('#pkActs').hidden=true;pkStatsR();return}
+  $('#pkSetup').hidden=!!T;$('#pkPlay').hidden=!T;
+  $('#pkTableW').classList.toggle('vide',!T);
+  if(!T){$('#pkFelt').innerHTML=`<div class="pkcenter"><p>Table de Texas Hold’em No-Limit.<br>Choisissez vos réglages puis asseyez-vous.</p></div>`;coRender();$('#pkActs').hidden=true;$('#pkBar').hidden=true;pkStatsR();return}
   const nb=T.seats.length-1,slots=[0,...PKSLOTS[nb]];let s='';
   T.seats.forEach((seat,k)=>{const p=H?H.ps.find(q=>q.s===seat):null,slot=slots[k],turn=H&&!H.done&&p&&H.ps.indexOf(p)===H.toAct;
     const show=p&&(seat.hero||(H.done&&H.shown&&!p.fold));const st=seat.hero?null:pkStatOf(T,{s:seat,name:seat.name});
@@ -4022,24 +4105,23 @@ function pkRender(){if(!$('#pkTableW'))return;const T=PK.T,H=PK.H,c=PK.cfg;
       ${!seat.hero&&(c.show||st)?`<div class="pkty">${c.show?esc(PSTRAT[seat.strat].n):'lu : '+pkTypeOf(st)}</div>`:''}
       ${p&&p.acts[H.street]&&p.acts[H.street].length&&!H.done?`<div class="pkla">${pkLastTxt(p,H)}</div>`:''}
       ${p&&H.done&&p.won>0?`<div class="pkla win">+${fm(p.won)}</div>`:''}
-      ${p&&p.bet>0&&!H.done?`<div class="pkbet">${fm(p.bet)}</div>`:''}</div>`});
+      ${p&&p.bet>0&&!H.done?`<div class="pkbet"><i></i>${fm(p.bet)}</div>`:''}</div>`});
   const pot=H?pkPot(H):0;
-  s+=`<div class="pkcenter"><div class="pkboard">${H?pkCardsH(H.board):''}${H?'<div class="card ghost"></div>'.repeat(5-H.board.length):''}</div><div class="pkpot">${H?`Pot ${fm(pot)}`:''}${H&&H.done&&H.pots?(n=>n>1?` · ${n} pots (pot principal + annexe${n>2?'s':''})`:'')(new Set(H.pots.map(q=>q.sig).filter(Boolean)).size):''}</div></div>`;
+  s+=`<div class="pkcenter"><div class="pkboard">${H?pkCardsH(H.board):''}${H?'<div class="card ghost"></div>'.repeat(5-H.board.length):''}</div><div class="pkpot">${H?`<i class="pkch"></i>Pot <b>${fm(pot)}</b>`:''}${H&&H.done&&H.pots?(n=>n>1?` · ${n} pots (pot principal + annexe${n>2?'s':''})`:'')(new Set(H.pots.map(q=>q.sig).filter(Boolean)).size):''}</div></div>`;
   $('#pkFelt').innerHTML=s;
   /* barre d'actions */
-  const my=H&&!H.done&&H.toAct===H.heroI&&!PK.busy;$('#pkActs').hidden=false;
-  ['#pkFold','#pkCall','#pkRaise','#pkAmt','#pkAmtN'].forEach(x=>$(x).disabled=!my);$$('#pkPre button').forEach(b=>b.disabled=!my);
+  const my=H&&!H.done&&H.toAct===H.heroI&&!PK.busy,lk=my&&coLocked();$('#pkActs').hidden=!my;$('#pkBar').hidden=false;$('#pkLk').hidden=!lk;if(lk)$('#pkLk').textContent=`Répondez d’abord au coach : ${PK.K.Q.length-PK.K.i} question${PK.K.Q.length-PK.K.i>1?'s':''}`;
+  ['#pkFold','#pkCall','#pkRaise','#pkAmt','#pkAmtN'].forEach(x=>$(x).disabled=!my||lk);
   $('#pkNextB').hidden=!(H&&H.done)&&!!H;$('#pkLeaveB').disabled=!!(H&&!H.done);$('#pkRebuyB').disabled=!!(H&&!H.done);
   if(my){const o=pkOpts(H,H.heroI);$('#pkCall').textContent=o.canCheck?'Checker':o.toCall>=H.ps[H.heroI].st?`Suivre à tapis (${fm(o.toCall)})`:`Suivre ${fm(o.toCall)}`;
-    $('#pkFold').textContent=o.canCheck?'Se coucher (inutile : checkez)':'Se coucher';$('#pkRaise').hidden=!o.canR;$('#pkAmtW').hidden=!o.canR;
+    $('#pkFold').hidden=o.canCheck;$('#pkRaise').hidden=!o.canR;$('#pkAmtW').hidden=!o.canR;
     const a=$('#pkAmt');a.min=o.minTo;a.max=o.maxTo;a.step=1;if(!(+a.value>=o.minTo&&+a.value<=o.maxTo)||PK.amtFor!==H.hist.length){a.value=pkDefaultSize(H,o);PK.amtFor=H.hist.length}
     $('#pkAmtN').value=a.value;pkRaiseLbl();
-    const cl=v=>Math.round(Math.max(o.minTo,Math.min(o.maxTo,v)));$('#pkPre').innerHTML=(H.street===0?[['2,5 BB',2.5*H.bb+H.limp*H.bb],['3 BB',3*H.bb+H.limp*H.bb],['3 × la relance',H.cur*3]].filter((x,k)=>H.nR===0?k<2:k===2):[['⅓ pot',1/3],['½ pot',.5],['⅔ pot',2/3],['Pot',1]].map(([l,f])=>[l,H.cur+f*(o.pot+o.toCall)])).map(([l,v])=>`<button class="sm" data-v="${cl(v)}">${l}</button>`).join('')+`<button class="sm" data-v="${o.maxTo}">Tapis</button>`}
-  else{$('#pkCall').textContent='Checker / suivre';$('#pkRaise').hidden=false}
-  $('#pkAid').innerHTML=pkAidHTML();$('#pkLog').innerHTML=H?H.log.slice(-14).map(l=>`<div>${esc(l)}</div>`).join(''):'';pkStatsR()}
+    const cl=v=>Math.round(Math.max(o.minTo,Math.min(o.maxTo,v)));$('#pkPre').innerHTML=(H.street===0?[['2,5 BB',2.5*H.bb+H.limp*H.bb],['3 BB',3*H.bb+H.limp*H.bb],['3 × la relance',H.cur*3]].filter((x,k)=>H.nR===0?k<2:k===2):[['⅓ pot',1/3],['½ pot',.5],['⅔ pot',2/3],['Pot',1]].map(([l,f])=>[l,H.cur+f*(o.pot+o.toCall)])).map(([l,v])=>`<button class="sm" data-v="${cl(v)}"${lk?' disabled':''}>${l}</button>`).join('')+`<button class="sm" data-v="${o.maxTo}"${lk?' disabled':''}>Tapis</button>`}
+  coRender();$('#pkLog').innerHTML=H?H.log.slice(-14).map(l=>`<div>${esc(l)}</div>`).join(''):'';pkStatsR()}
 function pkLastTxt(p,H){const a=p.acts[H.street].slice(-1)[0];return a==='f'?'Couché':a==='k'?'Check':a==='c'?(p.allin?'Suit (tapis)':'Suit'):a==='b'?(p.allin?'Tapis':'Mise'):p.allin?'Tapis':'Relance'}
 function pkDefaultSize(H,o){if(H.street===0)return Math.round(Math.max(o.minTo,Math.min(o.maxTo,H.nR===0?2.5*H.bb+H.limp*H.bb:H.cur*3)));return Math.round(Math.max(o.minTo,Math.min(o.maxTo,o.canCheck?o.pot*.66:H.cur*3)))}
-function pkRaiseLbl(){const H=PK.H;if(!H||H.done)return;const o=pkOpts(H,H.heroI),v=+$('#pkAmt').value;$('#pkRaise').textContent=(o.canCheck?'Miser ':'Relancer à ')+fm(v)+(v>=o.maxTo?' (tapis)':'')}
+function pkRaiseLbl(){const H=PK.H;if(!H||H.done)return;const o=pkOpts(H,H.heroI),v=+$('#pkAmt').value;coSize(v);$('#pkRaise').textContent=(o.canCheck?'Miser ':'Relancer à ')+fm(v)+(v>=o.maxTo?' (tapis)':'')}
 function pkStatsR(){const s=PK.st,el=$('#pkStats');if(!el)return;const {bb}=pkBlinds();
   el.innerHTML=`<div class="kpis">${kpi('Mains jouées',s.hands)}${kpi('Résultat',sg(s.net),cls(s.net))}${kpi('BB / 100 mains',s.hands?sg(s.bbnet/s.hands*100,1):'—',cls(s.bbnet))}${kpi('VPIP / PFR',s.hands?pc(s.vpip/s.hands,0)+' / '+pc(s.pfr/s.hands,0):'—')}${kpi('Décisions conformes',s.dec?pc(s.ok/s.dec,0):'—')}</div>
    ${s.hands>=20?`<p class="note">VPIP = part des mains où vous mettez de l’argent volontairement ; PFR = part des mains relancées préflop. Un TAG est vers 20-25 % / 16-20 %.${s.vpip/s.hands>.35?' <b>Vous jouez beaucoup de mains</b> : c’est la première fuite des débutants.':''}</p>`:''}
@@ -4122,7 +4204,7 @@ function pkSetupR(){const c=PK.cfg,el=$('#pkSetupF');if(!el)return;const opt=(v,
    <p class="note">Cave : ${fm(c.buy*pkBlinds().bb)} prélevés sur votre capital (${fm(G.bank)}).</p>`;
   $('#pkCBl').onchange=e=>{c.bl=+e.target.value;pkSave();pkSetupR()};$('#pkCBuy').onchange=e=>{c.buy=+e.target.value;pkSave();pkSetupR()};$('#pkCNb').onchange=e=>{c.nb=+e.target.value;pkSave()};
   $('#pkCF').onchange=e=>{c.field=e.target.value;pkSave();pkSetupR()};$$('#pkCCust select').forEach(s=>s.onchange=()=>{c.custom[+s.dataset.k]=s.value;pkSave()});
-  $('#pkAidS').innerHTML=PKAIDS.map(s=>opt(s,PSTRAT[s].n,c.aid)).join('');$('#pkAidM').value=c.mode;$('#pkShowS').checked=c.show;$('#pkAutoN').checked=!!c.autoNext;$('#pkSpeed').value=c.speed}
+  $('#pkShowS').checked=c.show;$('#pkAutoN').checked=!!c.autoNext;$('#pkSpeed').value=c.speed}
 function initPoker(){pkCfgLoad();
   $('#pkTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;PK.view=b.dataset.t;pkShow()};
   $('#pkToolT').onclick=e=>{const b=e.target.closest('button');if(!b)return;PK.tool=b.dataset.t;pkTools()};
@@ -4130,8 +4212,7 @@ function initPoker(){pkCfgLoad();
   $('#pkFold').onclick=()=>pkHero('f');$('#pkCall').onclick=()=>{const o=pkOpts(PK.H,PK.H.heroI);pkHero(o.canCheck?'k':'c')};$('#pkRaise').onclick=()=>pkHero('r',+$('#pkAmt').value);
   $('#pkAmt').oninput=()=>{$('#pkAmtN').value=$('#pkAmt').value;pkRaiseLbl()};$('#pkAmtN').onchange=()=>{$('#pkAmt').value=$('#pkAmtN').value;$('#pkAmtN').value=$('#pkAmt').value;pkRaiseLbl()};
   $('#pkPre').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#pkAmt').value=b.dataset.v;$('#pkAmtN').value=b.dataset.v;pkRaiseLbl()};
-  $('#pkAidS').onchange=e=>{PK.cfg.aid=e.target.value;pkSave();if(PK.H&&!PK.H.done&&PK.H.toAct===PK.H.heroI){pkAidCalc();pkRender()}};
-  $('#pkAidM').onchange=e=>{PK.cfg.mode=e.target.value;pkSave();if(PK.H&&!PK.H.done&&PK.H.toAct===PK.H.heroI){pkAidCalc();pkRender()}};
+  coInit();
   $('#pkShowS').onchange=e=>{PK.cfg.show=e.target.checked;pkSave();pkRender()};$('#pkAutoN').onchange=e=>{PK.cfg.autoNext=e.target.checked;pkSave()};$('#pkSpeed').onchange=e=>{PK.cfg.speed=+e.target.value;pkSave()};
   document.addEventListener('keydown',e=>{if(location.hash!=='#poker'||e.target.matches('input,select,textarea'))return;const k=e.key.toLowerCase(),H=PK.H;
     if(H&&!H.done&&H.toAct===H.heroI&&!PK.busy){if(k==='f')$('#pkFold').click();else if(k==='c'||k==='k')$('#pkCall').click();else if(k==='r'&&!$('#pkRaise').hidden)$('#pkRaise').click()}
@@ -4159,6 +4240,183 @@ function initPkLab(){if(!$('#lPk'))return;lpRender();
   $('#lpList').onchange=e=>{const c=e.target.closest('input');if(!c)return;c.checked?LP.sel.add(c.dataset.id):LP.sel.delete(c.dataset.id)};
   $('#lpField').onchange=e=>LP.field=e.target.value;$('#lpHands').onchange=e=>LP.hands=Math.max(500,Math.min(100000,+e.target.value||10000));$('#lpTrials').onchange=e=>LP.trials=+e.target.value;$('#lpSeed').onchange=e=>LP.seed=+e.target.value||1;
   $('#lpRun').onclick=lpRun;$('#lpStop').onclick=()=>{LP.run++;$('#lpStatus').textContent='Arrêté.'}}
+
+/* ===================================================================
+   POKER : coach de table (2/2) — catalogue des aides, quiz en direct, interface
+   Chaque aide : ok(X) = utile ici ? ; r(X) = {v: résultat, s: résumé, h: calcul détaillé, t: raccourci « à la table »} ; q(X) = question du quiz
+   =================================================================== */
+const cn=x=>fm(x,Math.abs(x)<20&&x%1?1:0),coC=l=>l.map(pkCardTxt).map(kc).join(' '),coL=pkActTxt;
+const coName=r=>r.p.s.hero?'Vous':esc(r.p.name);
+const coGauge=(e,n)=>`<div class="cog" role="img" aria-label="${cp(e)} de chances pour un prix de ${cp(n)}"><i style="width:${Math.min(100,e*100)}%" class="${e>=n?'up':'dn'}"></i><u style="left:${Math.min(100,n*100)}%"></u><small style="left:${Math.min(88,Math.max(12,n*100))}%">prix ${cp(n)}</small></div>`;
+const coBarS=l=>`<div class="cos">${l.filter(x=>x[1]>.004).map(([n,p,c])=>`<i style="width:${p*100}%;background:${c}" title="${n}"></i>`).join('')}</div><div class="colg">${l.map(([n,p,c])=>`<span><i style="background:${c}"></i>${n} <b>${cp(p)}</b></span>`).join('')}</div>`;
+const coPacks=X=>{const L=X.R.L,o=[[0,.35],[.35,.65],[.65,1.01]].map(([a,b])=>{let n=0,s=0,k=0;for(const x of L)if(x.e>=a&&x.e<b){n+=x.w;s+=x.w*x.e;k+=x.w}return{p:X.R.tot?n/X.R.tot:0,e:n?s/n:0,k}});return o};
+const coPV=X=>X.st===3?[0,50,100]:X.st===2?[10,50,90]:[20,50,80],coPA=X=>{const v=coPV(X);return coPacks(X).reduce((s,z,k)=>s+z.p*v[k]/100,0)};
+const coCats=X=>{const c=[0,0,0,0];for(const x of X.R.L)c[x.lv>=2.5?0:x.lv>=2?1:x.lv>=.8?2:3]+=x.w;return c};
+const COCAT=[['Double paire ou mieux','#e8c55e'],['Belle paire ou gros tirage','#79c0ff'],['Petite paire ou tirage','#7ddc9a'],['Rien pour l’instant','#5d7468']];
+/* main adverse la plus fréquente de la range, exemple concret */
+const coTyp=X=>X.typ||(X.typ=(()=>{const m={};for(const x of X.R.L){const g=m[x.i]=m[x.i]||{n:0,e:0,l:[]};g.n+=x.w;g.e+=x.w*x.e;g.l.push(x)}const a=Object.values(m),mx=Math.max(...a.map(g=>g.n)),g=a.filter(g=>g.n>=mx*.7).sort((p,q)=>Math.abs(p.e/p.n-X.eqHU)-Math.abs(q.e/q.n-X.eqHU))[0],x=g.l.slice().sort((p,q)=>q.w-p.w)[0];
+  return{h:x.h,lab:PKCL[x.i].lab,e:X.st?pkEquity([X.hole,x.h],X.b,1).eq[0]:x.e}})());
+/* classe de mains dont les bloqueurs changent le compte */
+const coCombo=X=>X.cmb||(X.cmb=(()=>{const seen=[...X.hole,...X.b],rk=new Set(seen.map(c=>c>>2)),m={};for(const x of X.R.L)m[x.i]=(m[x.i]||0)+x.w;let best=null;for(const i in m){const k=PKCL[i],s=(rk.has(k.hi)?1:0)+(rk.has(k.lo)?1:0)+(k.t==='p'?1.4:k.t==='o'?.8:.2)+(k.hi>=9?.8:0)+(X.hole.some(c=>c>>2===k.hi||c>>2===k.lo)?.6:0);if(!best||s>best.s)best={s,k}}
+  const k=best.k,n=r=>4-seen.filter(c=>c>>2===r).length,a=n(k.hi),b=n(k.lo),sv=k.t==='p'?0:[0,1,2,3].filter(s=>!seen.includes(k.hi*4+s)&&!seen.includes(k.lo*4+s)).length;
+  return{k,a,b,sv,all:k.t==='p'?a*(a-1)/2:a*b,full:k.t==='p'?6:16,nm:k.t==='p'?k.lab:k.lab.slice(0,2)}})());
+const coPf=X=>{const H=X.H,pos=X.pos,c=X.cls;if(X.st)return null;if(H.nR===0&&H.limp===0&&pos!=='BB'){const w=pkChart(PK_RFI[pos]||PK_RFI.BTN);return{a:w[c]?'r':'f',w}}
+  if(H.nR===1&&H.agg>=0){const op=H.ps[H.agg],V=PK_VS[['UTG','HJ'].includes(op.pos)?'E':'L'][pos==='BB'?'BB':pos==='SB'?'SB':'IP'],z=k=>pkChart(V[k]||'')[c];return{a:z(0)||z(1)?'r':z(2)?'c':'f',bl:!z(0)&&z(1)}}
+  if(H.nR===2){const z=k=>pkChart(PK_VS3[k])[c];return{a:z(0)||z(1)?'r':z(2)?'c':'f',bl:!z(0)&&z(1)}}return null};
+const COACT={f:'Se coucher',c:'Suivre',r:'Relancer'};
+const coS=X=>X.S||(X.S=pkDefaultSize(X.H,X.o));const coB=X=>X.B&&X.B.k===coS(X)?X.B:(X.B=Object.assign(coBet(X,coS(X)),{k:coS(X)}));
+const coVerb=X=>X.o.canCheck?'miser':'relancer à';
+const coDrawN=X=>X.dr.fd&&(X.dr.oe||X.dr.gut)?'Couleur et quinte à la fois':X.dr.fd?'Tirage couleur':X.dr.oe?'Quinte par les deux bouts':X.dr.gut?'Quinte ventrale':'Aucun vrai tirage';
+const coEffN=X=>X.st===0&&X.C&&!X.allin;
+const coOpts=(c,gap,lo=2,hi=98)=>xS(kOpts(Math.round(c*100),lo,hi,gap)).map(v=>({v:String(v),l:v+' %'}));
+const coInvN=X=>{let r,why;if(X.st===0){let d=0;const k=PKCL[X.cls];for(const x of X.R.L){const q=PKCL[x.i];if(x.e<.36&&(q.hi===k.hi||q.hi===k.lo||q.lo===k.hi||q.lo===k.lo))d+=x.w}r=X.R.tot?d/X.R.tot:0;
+    why=k.t==='p'?'Une paire est rarement dominée par une carte commune : votre risque vient surtout des paires plus hautes.':`Dans ${cp(r)} de sa range, il a la même carte que vous avec un meilleur kicker, ou la paire du même rang. Si vous touchez cette carte, vous perdez un gros pot.`;return{r,why,k:r<.1?0:r<.2?1:2}}
+  if(X.draw){r=X.outs.risk;why=`Quand une de vos bonnes cartes tombe, il garde quand même une meilleure main dans ${cp(r)} des cas.${X.outs.dirty.length?` Outs sales : ${coC(X.outs.dirty)}.`:''}${X.outs.fake.length?` Cartes trompeuses (elles vous améliorent mais ne suffisent pas) : ${coC(X.outs.fake)}.`:''}`;return{r,why,k:r<.12?0:r<.28?1:2}}
+  r=X.behind;why=`Vous avez ${pkName(X.made).toLowerCase()} et vous êtes déjà battu par ${cp(r)} de sa range. Avec ${fm(X.spr,1)} fois le pot derrière, ce sont ces mains-là qui mettront le plus d’argent.`;return{r,why,k:r<.2?0:r<.45?1:2}};
+const CORISK=['Faible','Moyen','Élevé'];
+const coMult=o=>(46-o)/o;
+
+const COGRP=['Lire la situation','Compter','Décider de payer','Décider de miser','Conseil'];
+const COAIDS=[
+{id:'pf',g:0,n:'Range de départ',d:'Votre main est-elle dans le tableau de votre position ?',c:'k10',ok:X=>!!coPf(X),
+ r:X=>{const f=coPf(X),ch=pkAidChart(X.H,{});return{v:COACT[f.a],s:`${PKCL[X.cls].lab} au ${X.pos}, top ${cp(pkTopPctOf(X.cls))} des mains`,h:`<p>${ch.t}</p>${pkGrid(ch.col,{hl:X.cls})}${f.bl?'<p>Votre main est ici une relance de bluff : elle tient un as ou se joue bien si on vous suit.</p>':''}`,t:'Ne calculez rien avant le flop : apprenez un tableau par position. Repères d’ouverture : début de table 17 %, cutoff 28 %, bouton près de la moitié des mains.'}},
+ q:X=>{const f=coPf(X);return{q:`Vous avez <b>${PKCL[X.cls].lab}</b> au <b>${X.pos}</b>. ${X.H.nR===0?'Personne n’a ouvert.':X.H.nR===1?`${esc(X.H.ps[X.H.agg].name)} (${X.H.ps[X.H.agg].pos}) a relancé.`:'Il y a eu une sur-relance.'} Que dit le tableau ?`,kind:'choice',choices:(X.H.nR?['f','c','r']:['f','r']).map(v=>({v,l:COACT[v]})),ans:f.a}}},
+{id:'pos',g:0,n:'Position et profondeur (SPR)',d:'Qui parle en dernier, combien de fois le pot reste-t-il derrière ?',c:'k01',ok:X=>true,
+ r:X=>{const ip=X.opps.every(r=>pkPosRel(X.H,X.i,r.j));return{v:X.st?`SPR ${fm(X.spr,1)}`:X.pos,s:`${ip?'Vous parlez en dernier après le flop':'Un adversaire parle après vous'}`,h:`<p>Position : <b>${X.pos}</b>, ${PKPOSN[X.pos]}.</p>${X.st?`${kSt([`Tapis effectif (le plus petit des deux) : ${cn(X.spr*Math.max(1,X.P))}.`,`Pot : ${cn(X.P)}.`,`SPR = tapis ÷ pot = <b>${fm(X.spr,1)}</b>.`])}<p>${X.spr<3?'Moins de 3 : avec une bonne paire, vous êtes prêt à mettre tout le tapis.':X.spr>8?'Plus de 8 : une seule paire ne suffit pas pour jouer tout le tapis.':'Entre 3 et 8 : belle paire pour un ou deux tours de mise, prudence au-delà.'}</p>`:`<p>${X.n} adversaire${X.n>1?'s':''} encore en jeu.</p>`}`,t:'Demandez-vous « combien de pots me reste-t-il ? ». Un tapis de 90 pour un pot de 30, c’est 3 : le chiffre exact n’apporte rien de plus.'}},
+ q:X=>X.st?{q:`Tapis effectif <b>${cn(X.spr*Math.max(1,X.P))}</b>, pot <b>${cn(X.P)}</b>. Quel est le SPR ?`,kind:'num',ans:X.spr,tol:Math.max(.4,X.spr*.12),txt:fm(X.spr,1)}:null},
+{id:'main',g:0,n:'Votre main et le board',d:'Combinaison actuelle, tirage, danger du tableau',c:'k03',ok:X=>X.st>0,
+ r:X=>({v:esc(pkName(X.made)),s:`${X.st<3?coDrawN(X)+', ':''}board ${X.tx.lab}`,h:`<p>Main faite : <b>${esc(pkName(X.made))}</b>.${X.st<3?` Tirage : <b>${coDrawN(X).toLowerCase()}</b>.`:''}</p><p>Board ${X.tx.lab} : ${X.tx.wet>=2?'beaucoup de tirages possibles. Les belles mains misent plus cher, et une seule paire vieillit mal.':'peu de tirages possibles. Une petite mise suffit et votre main change peu d’ici la fin.'}</p>`,t:'Trois questions dans l’ordre : ai-je une paire ou mieux ? ai-je un tirage ? le board aide-t-il plutôt sa range ou la mienne ?'}),
+ q:X=>X.st<3?{q:'Quel tirage avez-vous ?',kind:'choice',choices:['Aucun vrai tirage','Quinte ventrale','Quinte par les deux bouts','Tirage couleur','Couleur et quinte à la fois'].map(l=>({v:l,l})),ans:coDrawN(X)}:{q:'Quelle est votre main finale ?',kind:'choice',choices:PKCAT.slice(0,7).map((l,k)=>({v:String(k),l})),ans:String(Math.min(6,X.made>>20))}},
+{id:'adv',g:0,n:'Range adverse',d:'Les mains qu’il peut avoir, d’après ses actions',c:'k10',ok:X=>true,
+ r:X=>{const R=X.R,c=coCats(X),m=new Float32Array(169);for(const x of R.L)m[x.i]+=x.w;const pre=R.p.acts[0],st=R.st;
+  const why=pre.some(a=>a==='r'||a==='b')?'a relancé avant le flop':pre.includes('c')?'a suivi avant le flop':'n’a montré aucune force avant le flop';
+  return{v:cp(R.pct),s:`${coName(R)} ${why}`,h:`<p>${coName(R)} (${R.p.pos}) ${why} : on part de <b>${cp(R.pct)}</b> des mains${st?`, d’après ses ${st.h} mains observées (${pkTypeOf(st)})`:', une valeur moyenne faute d’assez de mains observées'}.</p>${R.a?`<p>Après le flop, il a ${R.a.need>=2?'relancé':R.a.need>=1?'misé':'suivi'} : on garde ses mains solides et seulement ${cp(R.a.bl)} des autres, pour les bluffs.</p>`:''}${pkGrid(i=>{const f=m[i]/PKCOMBOS[i].length;return f>.01?{bg:`color-mix(in srgb,#dc3b3b ${Math.round(25+75*Math.min(1,f))}%,#1b2a21)`,fg:'#fff'}:{}})}${X.st?coBarS(COCAT.map(([n,col],k)=>[n,c[k]/R.tot,col])):''}`,
+  t:'Classez-le en trois tailles : serré (15 %, grosses cartes et paires), normal (25 à 30 %), large (50 %). Puis à chaque mise, retirez ce qui n’aurait pas misé.'}},
+ q:X=>{const x=X.R.pct,B=[[0,.09],[.09,.2],[.2,.35],[.35,1.01]],L=['Très serrée : moins de 9 %','Serrée : 9 à 20 %','Moyenne : 20 à 35 %','Large : plus de 35 %'],k=B.findIndex(([a,b])=>x>=a&&x<b);return{q:`Avec quelle part des mains <b>${coName(X.R)}</b> (${X.R.p.pos}) est-il entré dans ce coup ?`,kind:'choice',choices:L.map((l,k)=>({v:String(k),l})),ans:String(k),acc:B.map((z,j)=>j).filter(j=>x>=B[j][0]-.025&&x<=B[j][1]+.025).map(String)}}},
+{id:'outs',g:1,n:'Outs',d:'Les cartes qui vous font passer devant',c:'k03',ok:X=>(X.st===1||X.st===2)&&X.behind>=.3,
+ r:X=>{const o=X.outs;return{v:`${cn(o.adj)} out${o.adj>=2?'s':''}`,s:o.adj?`${o.clean.length} propre${o.clean.length>1?'s':''}${o.dirty.length?`, ${o.dirty.length} sale${o.dirty.length>1?'s':''} (compté${o.dirty.length>1?'s':''} pour moitié)`:''}`:'aucune carte ne suffit à elle seule',
+  h:`<p>On regarde les mains adverses qui vous battent (${cp(X.behind)} de sa range) et on cherche les cartes qui renversent la situation.</p>${o.clean.length?`<p><b>Propres</b> (vous passez devant au moins 8 fois sur 10) : ${coC(o.clean)}</p>`:''}${o.dirty.length?`<p><b>Sales</b> (environ une fois sur deux) : ${coC(o.dirty)}</p>`:''}${o.fake.length?`<p><b>Trompeuses</b> (votre main s’améliore, mais reste derrière) : ${coC(o.fake)}</p>`:''}<p>Total : ${o.clean.length} + ${o.dirty.length} ÷ 2 = <b>${cn(o.adj)}</b>.</p>`,
+  t:'Retenez les totaux : couleur 9, deux bouts 8, ventrale 4, deux cartes hautes 6 (comptez-en 3 ou 4). Retirez-en 1 ou 2 si le board est dangereux.'}},
+ q:X=>{const o=X.outs;return{q:'Combien d’outs avez-vous ? Comptez un out sale pour un demi.',kind:'num',ans:o.adj,tol:1.5,acc:[o.clean.length,o.clean.length+o.dirty.length],txt:cn(o.adj)}}},
+{id:'proba',g:1,n:'Probabilité de toucher (×2 / ×4)',d:'Transformer les outs en pourcentage',c:'k04',ok:X=>(X.st===1||X.st===2)&&X.behind>=.3&&X.outs.adj>=1,
+ r:X=>{const a=X.outs.adj,two=X.allin&&X.st===1,U=X.unseen;return{v:cp(X.pT),s:two?'à tapis : turn et river comptent':'pour la prochaine carte seulement',h:kSt([`Cartes inconnues : 52 − ${52-U} = ${U}.`,`Prochaine carte : ${cn(a)} ÷ ${U} = <b>${cp(X.p1,1)}</b>. Règle du 2 : ${cn(a*2)} %.`,...(X.st===1?[`Turn et river : <b>${cp(X.p2,1)}</b>. Règle du 4 : ${cn(a*4)} %${a>8?`, corrigée ${cn(a*4-(a-8))} %`:''}.`]:[]),two?'Vous êtes à tapis : vous verrez les deux cartes, utilisez le deuxième chiffre.':'Il reste des mises à jouer : utilisez le premier chiffre.']),t:`${cn(a)} × ${two?4:2} = <b>${cn(a*(two?4:2))} %</b>. Une carte à voir : ×2. Tapis au flop : ×4.`}},
+ q:X=>{const two=X.allin&&X.st===1;return{q:`Avec <b>${cn(X.outs.adj)} outs</b>, quelle chance de toucher ${two?'d’ici la river, puisque vous seriez à tapis':'à la prochaine carte'} ?`,kind:'num',ans:X.pT*100,tol:3,txt:cp(X.pT,1),u:'%'}}},
+{id:'combi',g:1,n:'Combinatoire et bloqueurs',d:'Combien de façons d’avoir telle main ?',c:'k11',ok:X=>X.R.L.length>0,
+ r:X=>{const c=coCombo(X),k=c.k,R=X.R,red=R.raw?1-R.tot/R.raw:0;return{v:`${c.all} × ${c.nm}`,s:`${c.full} au départ, ${c.full-c.all} bloquée${c.full-c.all>1?'s':''} par les cartes visibles`,h:`${kSt(k.t==='p'?[`Cartes encore inconnues de ce rang : ${c.a}.`,`Paires possibles : ${c.a} × ${c.a-1} ÷ 2 = <b>${c.all}</b> (6 sans aucune carte visible).`]:[`${PKR[k.hi]} inconnus : ${c.a}. ${PKR[k.lo]} inconnus : ${c.b}.`,`${c.a} × ${c.b} = <b>${c.all}</b> combinaisons, dont ${c.sv} assortie${c.sv>1?'s':''} (16 sans aucune carte visible).`])}<p>Vos deux cartes retirent à elles seules ${cp(red)} de sa range${X.hole.some(x=>x>>2===12)?'. Votre as est le bloqueur le plus utile : il a moins souvent AA et AK':''}.</p>`,t:'Paire : 6, puis 3 dès qu’une carte est visible, puis 1. Deux cartes différentes : 16, puis 12, puis 9 ou 8.'}},
+ q:X=>{const c=coCombo(X);return{q:`Combien de combinaisons de <b>${c.nm}</b>${c.k.t==='p'?'':' (assorties et dépareillées)'} peut-il encore avoir, avec les cartes que vous voyez ?`,kind:'num',ans:c.all,tol:0,txt:String(c.all)}}},
+{id:'equite',g:1,n:'Équité contre une main',d:'Votre part du pot face à une main précise',c:'k09',ok:X=>X.R.L.length>0,
+ r:X=>{const t=coTyp(X);return{v:cp(t.e),s:`s’il a ${coC(t.h)}, une main fréquente chez lui`,h:`<p>Face à ${coC(t.h)}, vous gagnez <b>${cp(t.e,1)}</b> du temps${X.st===3?'':X.st?' (toutes les fins possibles sont comptées)':''}. Sur un pot de ${cn(X.P)}, votre part vaut donc ${cn(t.e*X.P)}.</p><p>Face à une main tirée au hasard, vous seriez à ${cp(X.eqRnd)}.</p>`,t:X.st?'Vous êtes derrière : outs × 4 au flop, × 2 au turn. Vous êtes devant : 100 % moins ses outs à lui.':'Avant le flop, cinq repères suffisent : paire contre deux cartes plus hautes 55, paire contre paire plus basse 80, carte commune avec meilleur kicker 70 à 75, deux hautes contre deux basses 60 à 65, paire contre une carte plus haute 70.'}},
+ q:X=>{const t=coTyp(X);return{q:`S’il a exactement ${coC(t.h)}, quelle est votre équité ?`,kind:'choice',choices:coOpts(t.e,10,0,100),ans:String(Math.round(t.e*100))}}},
+{id:'eqr',g:1,n:'Équité contre sa range',d:'La moyenne contre toutes ses mains possibles',c:'k12',ok:X=>X.R.L.length>0,
+ r:X=>{const P=coPacks(X),V=coPV(X),ap=coPA(X);return{v:cp(X.eq),s:X.n>1?`contre ${X.n} joueurs (${cp(X.eqHU)} contre ${coName(X.R)} seul)`:`contre la range de ${coName(X.R)}`,
+  h:`${coBarS([['Il domine',P[0].p,'#ff8a80'],['Serré',P[1].p,'#e8c55e'],['Vous dominez',P[2].p,'#7ddc9a']])}${kSt([...P.map((z,k)=>z.p>.004?`${['Il domine','Serré','Vous dominez'][k]} : ${cp(z.p)} de sa range, où vous gagnez ${cp(z.e)} du temps.`:null).filter(Boolean),`Moyenne pondérée : <b>${cp(X.eqHU)}</b>.`,...(X.n>1?[`À ${X.n+1} joueurs, il faut battre tout le monde : <b>${cp(X.eq)}</b>.`]:[]),...(coEffN(X)?[`Il reste trois tours de mise : avec cette main et cette position, vous encaissez environ ${cp(X.real)} de cette part, soit <b>${cp(X.eqU)}</b>.`]:[])])}`,
+  t:`${X.st===3?'À la river, une main gagne ou perd : comptez seulement la part que vous battez. Ici':`Trois paquets, valeurs rondes ${V[0]}, 50 et ${V[2]} % ${X.st===2?'au turn':X.st?'au flop':'avant le flop'} : ici`} ${cp(P[0].p)} × ${V[0]} + ${cp(P[1].p)} × 50 + ${cp(P[2].p)} × ${V[2]} ≈ <b>${cp(ap)}</b>, pour ${cp(X.eqHU)} au calcul exact.`}},
+ q:X=>{const P=coPacks(X);return{q:`Sa range en trois paquets : il vous domine dans <b>${cp(P[0].p)}</b> des cas, c’est serré dans <b>${cp(P[1].p)}</b>, vous dominez dans <b>${cp(P[2].p)}</b>. Votre équité contre ${coName(X.R)} ?`,kind:'num',ans:X.eqHU*100,tol:Math.max(5,Math.abs(coPA(X)-X.eqHU)*100+3),txt:cp(X.eqHU),u:'%'}}},
+{id:'cote',g:2,n:'Cotes du pot',d:'Le prix à payer, en équité nécessaire',c:'k02',ok:X=>X.C>0,
+ r:X=>{const k=X.P/X.C;return{v:cp(X.need),s:`payer ${cn(X.C)} pour gagner ${cn(X.P)}`,h:kSt([`À payer : ${cn(X.C)}.`,`Pot si vous payez : ${cn(X.P)} + ${cn(X.C)} = ${cn(X.F)}.`,`Prix = ${cn(X.C)} ÷ ${cn(X.F)} = <b>${cp(X.need,1)}</b>, soit ${fm(k,1)} contre 1.`]),t:`Le milieu contient ${fm(k,1)} fois ce que vous payez : il faut gagner 1 fois sur ${fm(k+1,1)}. Mise d’un demi-pot 25 %, deux tiers 29 %, pot 33 %.`}},
+ q:X=>({q:`Le pot contient <b>${cn(X.P)}</b>, mise adverse comprise. Vous devez payer <b>${cn(X.C)}</b>. Quelle équité faut-il ?`,kind:'num',ans:X.need*100,tol:2.5,txt:cp(X.need,1),u:'%'})},
+{id:'comp',g:2,n:'Comparaison',d:'Vos chances contre le prix : payer ou non ?',c:'k05',ok:X=>X.C>0&&(X.st>0||X.H.nR>0),
+ r:X=>{const m=X.mar,w=Math.abs(m)<.03;return{v:w?'Serré':m>0?'Rentable':'Trop cher',vc:w?'':m>0?'pos':'neg',s:`${cp(X.eqU)} de chances, prix ${cp(X.need)}`,g:coGauge(X.eqU,X.need),h:`${kSt([`Vos chances : ${cp(X.eqU)}${coEffN(X)?' (équité réellement encaissée)':' (équité contre '+(X.n>1?'leurs ranges':'sa range')+')'}.`,`Le prix : ${cp(X.need)}.`,`Marge : <b>${sg(m*100,0)} points</b>. ${w?'Moins de 3 points d’écart : la décision est serrée, le profil adverse et les mises à venir tranchent.':m>0?'Payer est rentable.':'Payer coûte de l’argent, sauf gains futurs importants.'}`])}${X.draw&&!X.allin&&X.st===1?`<p>Vous êtes sur un tirage et il reste des mises : si vous ne deviez voir que la prochaine carte, vos chances de toucher seraient de ${cp(X.p1)}. C’est la version prudente de la comparaison.</p>`:''}${X.st===0&&!X.allin?'<p>Avant le flop, ce calcul est un indice. En cas de désaccord, suivez le tableau de votre position.</p>':''}`,t:'Le seul calcul indispensable : deux nombres à dix points près. Au-dessus du prix, on continue. En dessous, on lâche.'}},
+ q:X=>({q:`Vos chances : <b>${cp(X.eqU)}</b>. Le prix : <b>${cp(X.need)}</b>. Sans compter les gains futurs, payer est…`,kind:'choice',choices:[{v:'p',l:'Rentable'},{v:'s',l:'Serré (moins de 3 points)'},{v:'n',l:'Trop cher'}],ans:Math.abs(X.mar)<.03?'s':X.mar>0?'p':'n',acc:Math.abs(Math.abs(X.mar)-.03)<.006?['s',X.mar>0?'p':'n']:null})},
+{id:'ev',g:2,n:'Espérance de payer',d:'Ce que rapporte un paiement en moyenne',c:'k17',ok:X=>X.C>0&&(X.st>0||X.H.nR>0),
+ r:X=>({v:sg(X.ev,1),vc:cls(X.ev),s:`jetons en moyenne à chaque paiement, ${sg(X.ev/X.bb,1)} BB`,h:kSt([`Vous gagnez ${cp(X.eqU)} du temps : + ${cn(X.P)}, soit ${fm(X.eqU*X.P,1)} en moyenne.`,`Vous perdez ${cp(1-X.eqU)} du temps : − ${cn(X.C)}, soit ${fm((1-X.eqU)*X.C,1)}.`,`Espérance = ${fm(X.eqU*X.P,1)} − ${fm((1-X.eqU)*X.C,1)} = <b>${sg(X.ev,1)}</b>. Se coucher vaut 0.`]),t:`Marge × pot final : ${sg(X.mar*100,0)} points × ${cn(X.F)} ≈ <b>${sg(Math.round(X.mar*100)/100*X.F,0)}</b>. Même résultat que la formule complète, en une seule multiplication.`}),
+ q:X=>({q:`Chances <b>${cp(X.eqU)}</b>, prix <b>${cp(X.need)}</b>, pot final <b>${cn(X.F)}</b> si vous payez. Espérance de payer, en jetons ?`,kind:'num',ans:X.ev,tol:Math.max(1,X.F*.03),txt:sg(X.ev,1)})},
+{id:'impl',g:2,n:'Cotes implicites',d:'Ce qu’il faut gagner en plus quand vous touchez',c:'k07',ok:X=>X.C>0&&(X.st===1||X.st===2)&&X.draw&&!X.allin,
+ r:X=>{const p=X.p1,N=Math.max(0,(1-p)*X.C/p-X.P),E=X.effR;return{v:N?`${cn(Math.round(N))} de plus`:'Inutile',s:N?`il reste ${cn(E)} à gagner derrière`:'le prix direct suffit déjà',h:`${kSt([`Chance de toucher à la prochaine carte : ${cp(p,1)}.`,`Il faut gagner ${fm((1-p)/p,1)} fois votre mise quand vous touchez : ${fm((1-p)/p,1)} × ${cn(X.C)} = ${cn(Math.round((1-p)/p*X.C))}.`,`Déjà au milieu : ${cn(X.P)}.`,N?`Il manque <b>${cn(Math.round(N))}</b>.`:'Il ne manque rien.'])}<p>${!N?'Tout ce que vous gagnerez ensuite est du bonus.':N<=E*.35?`Il reste ${cn(E)} derrière : gagner ${cn(Math.round(N))} de plus est réaliste.`:N<=E?`Il reste ${cn(E)} derrière : il faudrait en gagner une grande partie, c’est optimiste.`:`Il ne reste que ${cn(E)} derrière : c’est impossible.`}</p>`,t:`Un multiplicateur par tirage : couleur ×4, deux bouts ×5, ventrale ×11, gros tirage ×2 ou ×3. Multipliez ce que vous payez, retirez le pot.`}},
+ q:X=>{const p=X.p1,N=Math.max(0,(1-p)*X.C/p-X.P);return{q:`Vous touchez <b>${cp(p)}</b> du temps, vous payez <b>${cn(X.C)}</b>, le pot contient <b>${cn(X.P)}</b>. Combien gagner en plus quand vous touchez ? (0 si rien)`,kind:'num',ans:N,tol:Math.max(2,X.C*.5),txt:cn(Math.round(N))}}},
+{id:'inv',g:2,n:'Cotes inversées',d:'Le risque de perdre plus quand vous touchez',c:'k07',ok:X=>X.st<3&&(X.st>0?X.draw||X.made>>20===1:X.H.nR>0),
+ r:X=>{const z=coInvN(X);return{v:CORISK[z.k],vc:z.k===2?'neg':z.k===0?'pos':'',s:'risque de toucher et de perdre quand même',h:`<p>${z.why}</p><p>${z.k===2?'Gardez les pots petits, ou renoncez quand le prix est à peine correct.':z.k===1?'Exigez quelques points de marge en plus avant de payer.':'Vous pouvez jouer un gros pot quand vous touchez.'}</p>`,t:'Une seule question : « si ma carte tombe et qu’il relance, suis-je content ? ». Si la réponse est non, les cotes sont inversées.'}},
+ q:X=>{const z=coInvN(X);return{q:X.st===0?'Avec cette main contre cette range, quel est le risque de toucher votre carte et de perdre quand même ?':X.draw?'Quand vous toucherez un out, quel est le risque d’être quand même battu ?':'Avec votre paire, quel est le risque d’être déjà battu et de payer cher ?',kind:'choice',choices:CORISK.map((l,k)=>({v:String(k),l})),ans:String(z.k)}}},
+{id:'mdf',g:2,n:'Défense minimale (MDF)',d:'Combien de mains garder pour ne pas se faire voler',c:'k14',ok:X=>X.st>0&&X.n===1&&!!X.mdf,
+ r:X=>({v:cp(X.mdf),s:`de votre range à défendre contre ${cn(X.agR)} dans ${cn(X.agP)}`,h:`${kSt([`Il risque ${cn(X.agR)} pour prendre ${cn(X.agP)}.`,`Son bluff est rentable si vous abandonnez plus de ${cn(X.agR)} ÷ ${cn(X.agR+X.agP)} = ${cp(1-X.mdf)} du temps.`,`Il faut donc garder au moins <b>${cp(X.mdf)}</b> de vos mains.`])}<p>${X.R.st&&coAdj(X.R.st)<0?'Il est passif : il bluffe peu, vous pouvez abandonner davantage.':'C’est un garde-fou contre un joueur qui bluffe. Contre quelqu’un qui ne bluffe jamais, couchez-vous plus.'}</p>`,t:'Mise d’un demi-pot : gardez 2 mains sur 3. Mise du pot : gardez-en 1 sur 2.'}),
+ q:X=>({q:`Il risque <b>${cn(X.agR)}</b> pour un pot de <b>${cn(X.agP)}</b>. Quelle part de vos mains faut-il défendre ?`,kind:'num',ans:X.mdf*100,tol:4,txt:cp(X.mdf),u:'%'})},
+{id:'bluff',g:3,live:1,n:'Seuil d’un bluff',d:'Abandons nécessaires pour une mise sans aucune équité',c:'k08',ok:X=>X.canBet,
+ r:X=>{const B=coB(X);return{v:cp(B.be),s:`d’abandons nécessaires pour ${coVerb(X)} ${cn(B.to)}`,h:kSt([`Vous risquez ${cn(B.risk)} pour gagner ${cn(X.P)}.`,`Seuil = ${cn(B.risk)} ÷ (${cn(B.risk)} + ${cn(X.P)}) = <b>${cp(B.be,1)}</b>.`,`Abandons estimés ici : ${cp(B.f)}. Un bluff pur ${B.f>B.be?'serait rentable':'perdrait de l’argent'} : ${sg(B.f*X.P-(1-B.f)*B.risk,1)} en moyenne.`]),t:'Demi-pot : 1 fois sur 3. Deux tiers : 2 fois sur 5. Pot : 1 fois sur 2.'}},
+ q:X=>{const B=coB(X);return{q:`Vous voulez ${coVerb(X)} <b>${cn(B.to)}</b>, donc risquer ${cn(B.risk)} pour un pot de <b>${cn(X.P)}</b>. Combien d’abandons faut-il pour qu’un bluff pur soit rentable ?`,kind:'num',ans:B.be*100,tol:3,txt:cp(B.be,1),u:'%'}}},
+{id:'fe',g:3,live:1,n:'Fold equity',d:'Combien de fois va-t-on se coucher ?',c:'k08',ok:X=>X.canBet,
+ r:X=>{const B=coB(X),t=X.R.st?pkTypeOf(X.R.st):null;return{v:cp(B.f),s:`d’abandons estimés face à ${cn(B.to)}`,h:`<p>${X.st?`On parcourt ses mains possibles : celles qui n’ont rien abandonnent souvent, les petites paires parfois, les belles mains presque jamais. ${X.n>1?`À ${X.n} adversaires, tous doivent se coucher : les probabilités se multiplient.`:''}`:'On estime, joueur par joueur, la part de mains qui continue face à cette relance, puis on multiplie les abandons.'}</p><p>${t?`${coName(X.R)} est lu comme « ${t} » après ${X.R.st.h} mains.`:'Profil encore inconnu : on utilise un joueur moyen.'} Les seuils sont calés sur le comportement réel des bots de cette table, qui se couchent rarement après le flop.</p>`,t:'Partez d’une fois sur deux quand il n’a rien, presque jamais quand il a une paire. Un joueur qui suit tout : oubliez les bluffs. Deux adversaires ou plus : pareil.'}},
+ q:X=>{const f=coB(X).f,E=[0,.12,.3,.5,1.01],L=['Presque jamais (moins de 12 %)','Parfois (12 à 30 %)','Souvent (30 à 50 %)','Plus d’une fois sur deux'],k=E.findIndex((e,j)=>f>=e&&f<E[j+1]);return{q:`Si vous ${X.o.canCheck?'misez':'relancez à'} <b>${cn(coB(X).to)}</b>, ${X.n>1?'à quelle fréquence se couchent-ils tous':`à quelle fréquence ${coName(X.R)} se couche-t-il`} ?`,kind:'choice',choices:L.map((l,k)=>({v:String(k),l})),ans:String(k),acc:L.map((l,j)=>j).filter(j=>f>=E[j]-.05&&f<=E[j+1]+.05).map(String)}}},
+{id:'semi',g:3,live:1,n:'Espérance de miser (semi-bluff)',d:'Abandons et équité réunis',c:'k08',ok:X=>X.canBet&&X.st<3,
+ r:X=>{const B=coB(X);return{v:sg(B.ev,1),vc:cls(B.ev),s:`pour ${coVerb(X)} ${cn(B.to)}`,h:`${kSt([`Il se couche ${cp(B.f)} du temps : vous prenez ${cn(X.P)}, soit ${fm(B.f*X.P,1)} en moyenne.`,`Il paie ${cp(1-B.f)} du temps : le pot monte à ${cn(B.pot)} et votre équité contre les mains qui paient est de ${cp(B.eC)}.`,`Quand il paie : ${cp(B.eC)} × ${cn(B.pot)} − ${cn(B.risk)} = ${sg(B.called,1)}.`,`Total : ${fm(B.f*X.P,1)} ${B.called<0?'−':'+'} ${fm(Math.abs((1-B.f)*B.called),1)} = <b>${sg(B.ev,1)}</b>.`])}<p>${B.seuil>0?`Sans abandon, cette mise perd. Il faut ${cp(B.seuil)} d’abandons pour être à l’équilibre.`:'Même payée, cette mise ne perd pas : les abandons sont du bonus.'} Calcul simplifié : il ne relance pas et les tours suivants ne comptent pas.</p>`,t:'Mise du pot avec 1/3 d’équité : payé, vous êtes déjà à l’équilibre. Demi-pot avec 1/4 d’équité : pareil. Au-delà, chaque abandon est un gain net.'}},
+ q:X=>{const B=coB(X);return{q:`Pot <b>${cn(X.P)}</b>. Vous risquez <b>${cn(B.risk)}</b>. Il se couche <b>${cp(B.f)}</b> du temps. S’il paie, le pot vaut <b>${cn(B.pot)}</b> et vous avez <b>${cp(B.eC)}</b> d’équité. Espérance de la mise ?`,kind:'num',ans:B.ev,tol:Math.max(1,B.pot*.04),txt:sg(B.ev,1)}}},
+{id:'mise',g:3,n:'Comparer les tailles de mise',d:'Quelle mise rapporte le plus ?',c:'k15',ok:X=>X.canBet&&X.st>0,
+ r:X=>{const T=coSizes(X),b=T.reduce((a,z)=>z.B.ev>a.B.ev?z:a),ck=X.o.canCheck?X.eq*X.P:null;return{v:`${b.l}`,s:`meilleure espérance : ${sg(b.B.ev,1)}`,h:`<div class="tblw"><table class="tbl cotb"><thead><tr><th>Mise</th><th>Abandons</th><th>Équité payée</th><th>Espérance</th></tr></thead><tbody>${ck!=null?`<tr><td>Checker</td><td>–</td><td>${cp(X.eq)}</td><td>${sg(ck,1)}</td></tr>`:''}${T.map(z=>`<tr${z===b?' class="best"':''}><td>${z.l} (${cn(z.B.to)})</td><td>${cp(z.B.f)}</td><td>${cp(z.B.eC)}</td><td>${sg(z.B.ev,1)}</td></tr>`).join('')}</tbody></table></div><p>${ck!=null?'« Checker » suppose que plus personne ne mise jusqu’à l’abattage. ':''}Un seul tour est compté, sans relance adverse : fiez-vous aux gros écarts, pas aux petits.</p>`,t:'Belle main contre quelqu’un qui paie tout : misez gros. Main moyenne : petite mise ou check. Rien du tout contre quelqu’un qui paie : check.'}},
+ q:X=>{const T=coSizes(X),b=T.reduce((a,z)=>z.B.ev>a.B.ev?z:a);if(T.length<2)return null;return{q:'Parmi ces mises, laquelle a la meilleure espérance sur ce tour ?',kind:'choice',choices:T.map((z,k)=>({v:String(k),l:`${z.l} (${cn(z.B.to)})`})),ans:String(T.indexOf(b)),acc:T.map((z,k)=>k).filter(k=>b.B.ev-T[k].B.ev<=Math.max(.5,X.P*.03)).map(String)}}},
+{id:'conseil',g:4,n:'Conseil d’une stratégie',d:'Ce que jouerait la stratégie de référence',c:'k16',ok:X=>true,
+ r:X=>{const d=PK.lastAdv;return{v:coL(d,X.H).replace(/^./,c=>c.toUpperCase()),s:esc(PSTRAT[PK.cfg.aid].n),h:`<p>${esc((d.why||'').replace(/^./,c=>c.toUpperCase()))}.</p>`,t:'Le conseil vient après votre propre décision. Prenez l’habitude de vous engager avant de le lire.'}},q:null}
+];
+const coSizes=X=>X.szs||(X.szs=(()=>{const o=[];for(const [l,f] of [['⅓ du pot',1/3],['½ pot',.5],['⅔ du pot',2/3],['Pot',1],['1,5 pot',1.5]]){const t=coTo(X,f);if(!o.some(z=>z.B.k===t))o.push({l,B:Object.assign(coBet(X,t),{k:t})})}return o})());
+const COPRE=[['base','L’essentiel','Prix, outs, probabilité, comparaison',['cote','outs','proba','comp','conseil']],['tir','Tirages','Suivre ou semi-bluffer un tirage',['main','outs','proba','cote','comp','impl','inv','semi']],['rng','Ranges et équité','Lire l’adversaire',['pf','adv','combi','equite','eqr']],['mis','Miser et bluffer','Taille, abandons, espérance',['fe','bluff','semi','mise','mdf']],['tout','Tout',`Les ${COAIDS.length} aides`,COAIDS.map(a=>a.id)]];
+const CO=id=>COAIDS.find(a=>a.id===id);
+
+/* ---------- état ---------- */
+function coCfg(){const c=PK.cfg;if(!Array.isArray(c.co))c.co=[...COPRE[0][3]];if(!c.coM)c.coM={show:'show',hide:'quiz',off:'off'}[c.mode]||'show';if(c.lock==null)c.lock=true;if(c.chr==null)c.chr=0;c.mode={show:'show',quiz:'hide',off:'off'}[c.coM];return c}
+const coLocked=()=>{const c=coCfg(),K=PK.K;return c.coM==='quiz'&&c.lock&&K&&K.X.H===PK.H&&K.i<K.Q.length};
+const coStat=()=>PK.kst||(PK.kst=store.get('pkcoq',{}));
+/* nouvelle décision : contexte, conseil, questions */
+function coNew(){const c=coCfg(),H=PK.H;clearInterval(PK.kt);PK.K=null;PK.lastAdv=null;if(c.coM==='off')return;const X=coCtx(H,PK.oppSel);
+  PK.lastAdv=pkDecide(H,H.heroI,c.aid,{trials:900,eq:H.street?X.eq:undefined});PK.K={X,Q:[],i:0};
+  if(c.coM==='quiz')coQuizBuild();coLog()}
+function coLog(){const K=PK.K;PK.hand=PK.hand&&PK.hand.H===K.X.H?PK.hand:{H:K.X.H,l:[]};K.rec={X:K.X,Q:K.Q,adv:PK.lastAdv,aTxt:'',ok:null};PK.hand.l.push(K.rec)}
+function coQuizBuild(){const K=PK.K,X=K.X;K.Q=COAIDS.filter(a=>PK.cfg.co.includes(a.id)&&a.q&&a.ok(X)).map(a=>{const q=a.q(X);return q&&{a,q}}).filter(Boolean);K.i=0;K.t0=0}
+const coOk=(q,v)=>(q.acc&&q.acc.some(a=>q.kind==='num'?Math.abs(a-v)<1e-9:a===v))||(q.kind==='num'?Math.abs(v-q.ans)<=q.tol+1e-9:v===q.ans);
+function coAnswer(v,late){const K=PK.K,z=K&&K.Q[K.i];if(!z||z.done)return;clearInterval(PK.kt);z.done=true;z.val=v;z.late=late;z.ok=v!=null&&coOk(z.q,v);z.dt=(Date.now()-K.t0)/1000;
+  const S=coStat(),s=S[z.a.id]=S[z.a.id]||{n:0,ok:0,t:0};s.n++;if(z.ok)s.ok++;s.t+=Math.min(120,z.dt);store.set('pkcoq',S);coRender();$('#coNext')?.focus({preventScroll:true})}
+function coStep(n){const K=PK.K;if(!K)return;clearInterval(PK.kt);K.i=n;K.t0=0;pkRender()}
+
+/* ---------- interface ---------- */
+const coOpen=()=>PK.kop||(PK.kop=new Set());
+function coCard(a,X,z){const r=a.r(X),all=PK.cfg.coAll,op=all||coOpen().has(a.id);return`<details class="coc" data-a="${a.id}"${op?' open':''}><summary><span class="con">${a.n}${z?`<em class="${z.ok?'pos':'neg'}">${z.ok?'Trouvé':'À revoir'}</em>`:''}</span><b class="cov ${r.vc||''}">${r.v}</b><span class="cosm">${r.s}</span>${r.g||''}</summary><div class="cod">${r.h}<div class="cot"><b>À la table</b>${r.t}</div><button class="sm colk" data-go="kmath:${a.c}">Voir le cours</button></div></details>`}
+function coCards(X,Q){const on=COAIDS.filter(a=>PK.cfg.co.includes(a.id)),ok=on.filter(a=>a.ok(X)),no=on.filter(a=>!a.ok(X));if(!on.length)return'<p class="coe">Aucune aide choisie. Appuyez sur « Choisir mes aides ».</p>';
+  return COGRP.map((g,k)=>{const l=ok.filter(a=>a.g===k&&!(PK.cfg.coM==='quiz'&&a.id==='conseil'));return l.length?`<section class="cogr"><h4>${g}</h4>${l.map(a=>coCard(a,X,Q&&Q.find(z=>z.a===a))).join('')}</section>`:''}).join('')+(no.length?`<p class="coe">Sans objet pour cette décision : ${no.map(a=>a.n.toLowerCase()).join(', ')}.</p>`:'')}
+function coQuestion(K){const z=K.Q[K.i],q=z.q,n=K.Q.length,X=K.X,ch=PK.cfg.chr;let s=`<div class="coq"><div class="coqh"><span>Question ${K.i+1} sur ${n}</span><b>${z.a.n}</b></div><div class="codots">${K.Q.map((y,k)=>`<i class="${y.done?(y.ok?'ok':'ko'):k===K.i?'cur':''}"></i>`).join('')}</div>`;
+  if(ch&&!z.done)s+='<div class="cotm"><i id="coTm"></i></div>';
+  s+=`<p class="coqt">${q.q}</p>`;
+  if(!z.done){s+=q.kind==='num'?`<div class="coin"><input id="coIn" inputmode="text" autocomplete="off" aria-label="Votre réponse" placeholder="Votre réponse">${q.u?`<span>${q.u}</span>`:''}<button class="pri" id="coGo">Valider</button></div><p class="cer neg" id="coEr" role="alert"></p>`:`<div class="coch">${q.choices.map(c=>`<button data-v="${c.v}">${c.l}</button>`).join('')}</div>`;
+    s+='<div class="cosk"><button class="sm" id="coDk">Je ne sais pas, montrer le calcul</button><button class="sm" id="coSkip">Passer les questions</button></div>'}
+  else{const r=z.a.r(X),lab=q.kind==='choice'?v=>(q.choices.find(c=>c.v===v)||{}).l:v=>fm(v,1)+(q.u?' '+q.u:'');
+    s+=`<div class="cofb ${z.ok?'ok':'ko'}" role="status"><b>${z.ok?'Exact':z.late?'Temps écoulé':z.val==null?'Voici le calcul':'Pas encore'}</b><span>${z.val!=null&&!z.ok?`Vous : ${lab(z.val)}. `:''}Réponse : <b>${q.kind==='num'?q.txt+(q.u&&!q.txt.includes('%')?' '+q.u:''):lab(q.ans)}</b>${z.val!=null&&!z.late?`, en ${fm(z.dt,0)} s`:''}</span></div><div class="cod">${r.h}<div class="cot"><b>À la table</b>${r.t}</div></div><div class="cosk"><button class="pri" id="coNext">${K.i+1<n?'Question suivante':'À vous de jouer'}</button><button class="sm" data-go="kmath:${z.a.c}">Voir le cours</button></div>`}
+  return s+'</div>'}
+function coPick(){const c=PK.cfg;return`<div class="copk" id="coPk"><div class="copr">${COPRE.map(([id,n,d,l])=>`<button data-pre="${id}" class="${l.length===c.co.length&&l.every(x=>c.co.includes(x))?'on':''}"><b>${n}</b><small>${d}</small></button>`).join('')}</div>
+  ${COGRP.map((g,k)=>`<fieldset><legend>${g}</legend>${COAIDS.filter(a=>a.g===k).map(a=>`<label class="coo"><input type="checkbox" data-aid="${a.id}"${c.co.includes(a.id)?' checked':''}><span><b>${a.n}</b><small>${a.d}</small></span></label>`).join('')}</fieldset>`).join('')}
+  <fieldset><legend>Quiz</legend><label class="coo"><input type="checkbox" id="coLk"${c.lock?' checked':''}><span><b>Répondre avant de jouer</b><small>Les boutons restent bloqués tant qu’il reste des questions</small></span></label>
+  <label class="cosel">Temps par question<select id="coCh">${[[0,'Libre'],[60,'60 secondes'],[30,'30 secondes'],[15,'15 secondes']].map(([v,l])=>`<option value="${v}"${v===c.chr?' selected':''}>${l}</option>`).join('')}</select></label></fieldset>
+  <fieldset><legend>Affichage</legend><label class="coo"><input type="checkbox" id="coAl"${c.coAll?' checked':''}><span><b>Déplier tous les calculs</b><small>Sinon, appuyez sur une aide pour voir son détail</small></span></label><label class="cosel">Stratégie du conseil<select id="coSt">${PKAIDS.map(s=>`<option value="${s}"${s===c.aid?' selected':''}>${PSTRAT[s].n}</option>`).join('')}</select></label></fieldset></div>`}
+function coScore(){const S=coStat(),l=COAIDS.filter(a=>S[a.id]&&S[a.id].n).map(a=>({a,...S[a.id]}));if(!l.length)return'';const w=l.filter(x=>x.n>=3&&x.ok/x.n<.7).sort((x,y)=>x.ok/x.n-y.ok/y.n).slice(0,3);
+  return`<details class="cosc"><summary>Vos résultats par calcul</summary>${l.sort((x,y)=>x.ok/x.n-y.ok/y.n).map(x=>`<div class="cosr"><span>${x.a.n}</span><div class="tr"><i style="width:${x.ok/x.n*100}%"></i></div><b>${x.ok}/${x.n}</b><small>${fm(x.t/x.n,0)} s</small></div>`).join('')}<div class="cosk">${w.length?`<button class="sm" id="coWk">Travailler mes ${w.length>1?w.length+' ':''}point${w.length>1?'s':''} faible${w.length>1?'s':''}</button>`:''}<button class="sm" id="coRz">Remettre à zéro</button></div></details>`}
+function coRecap(){const h=PK.hand;if(!h||!h.l.length||h.H!==PK.H)return'';let q=0,k=0;h.l.forEach(r=>r.Q.forEach(z=>{if(z.done){q++;if(z.ok)k++}}));
+  return`<section class="cogr"><h4>Bilan de la main</h4>${q?`<p class="coe">${k} bonne${k>1?'s':''} réponse${k>1?'s':''} sur ${q}.</p>`:''}<ol class="corc">${h.l.filter(r=>r.aTxt).map(r=>{const X=r.X;return`<li><div><b>${PKSTREET[X.st]}</b> <span>${esc(r.aTxt)}</span></div><small>${X.C&&(X.st||X.H.nR)&&PK.cfg.co.some(a=>['comp','ev','cote','eqr'].includes(a))?`Chances ${cp(X.eqU)}, prix ${cp(X.need)}, payer valait ${sg(X.ev,1)}. `:X.st?`Équité ${cp(X.eq)}. `:''}${r.ok==null?'':r.ok?'<span class="pos">Conforme au conseil.</span>':`<span class="neg">Conseil : ${esc(r.advTxt)}.</span>`}</small></li>`}).join('')}</ol></section>`}
+function coHead(){const c=PK.cfg;return`<div class="cohd"><h3>Coach</h3><div class="seg" id="coMd" role="group" aria-label="Mode du coach">${[['show','Afficher'],['quiz','M’interroger'],['off','Couper']].map(([v,l])=>`<button data-m="${v}" class="${c.coM===v?'on':''}" aria-pressed="${c.coM===v}">${l}</button>`).join('')}</div></div>
+  ${c.coM==='off'?'':`<button class="cobt" id="coPb" aria-expanded="${!!PK.pick}"><span>Choisir mes aides</span><b>${c.co.length} sur ${COAIDS.length}</b></button>${PK.pick?coPick():''}`}`}
+function coOppSel(X){return X.n<2?'':`<div class="coop" role="group" aria-label="Adversaire analysé"><span>Adversaire analysé</span>${X.opps.map(r=>`<button class="sm${r===X.R?' on':''}" data-opp="${r.j}">${coName(r)}</button>`).join('')}</div>`}
+function coRender(){const el=$('#pkCo');if(!el)return;const c=coCfg(),H=PK.H,K=PK.K,my=H&&!H.done&&H.toAct===H.heroI&&!PK.busy;clearInterval(PK.kt);let s=coHead();
+  if(c.coM==='off')s+='<p class="coe">Coach coupé : vous jouez sans aide.</p>';
+  else if(!H)s+='<p class="coe">Asseyez-vous à la table. À chaque décision, le coach fait les calculs choisis, ou vous les fait faire.</p>';
+  else if(my&&K){const X=K.X;if(K.i<K.Q.length)s+=coQuestion(K);else s+=(c.coM==='quiz'?`<p class="coe">${K.Q.length?'Questions terminées. Jouez, puis comparez avec le conseil.':'Aucune question pour cette décision. Jouez.'}</p>`:'')+coOppSel(X)+coCards(X,K.Q)}
+  else{s+=PK.fb?`<div class="cofb nt">${PK.fb}</div>`:'';s+=H.done?coRecap()||'<p class="coe">Main terminée sans décision de votre part.</p>':'<p class="coe">Les adversaires parlent.</p>'}
+  if(c.coM==='quiz')s+=coScore();s+='<button class="cobt" data-go="kmath:k16"><span>Faire ces calculs de tête</span><b>Le cours</b></button>';el.innerHTML=s;
+  if(my&&K&&K.i<K.Q.length&&!K.Q[K.i].done){if(!K.t0)K.t0=Date.now();const i=$('#coIn');if(i&&innerWidth>980&&!PK.pick)i.focus({preventScroll:true});
+    if(c.chr){const f=()=>{const t=(Date.now()-K.t0)/1000/c.chr,b=$('#coTm');if(!b||PK.K!==K||location.hash!=='#poker'){clearInterval(PK.kt);return}b.style.width=Math.max(0,100-t*100)+'%';if(t>=1)coAnswer(null,true)};PK.kt=setInterval(f,200);f()}}}
+/* change un réglage pendant votre tour : les questions sont refaites, le contexte reste */
+function coRefresh(){pkSave();const K=PK.K,H=PK.H,my=H&&!H.done&&H.toAct===H.heroI&&!PK.busy;if(my){if(!K){coNew()}else if(PK.cfg.coM==='quiz'){const old=K.Q;coQuizBuild();K.Q=K.Q.map(z=>old.find(y=>y.a===z.a&&y.done)||z).sort((a,b)=>(b.done?1:0)-(a.done?1:0));K.i=K.Q.filter(z=>z.done).length;K.rec.Q=K.Q}else{K.Q=[];K.i=0}}pkRender()}
+function coInit(){const el=$('#pkCo');
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.go){if(!kNav(b.dataset.go))location.hash=b.dataset.go;return}
+    if(b.dataset.m){PK.cfg.coM=b.dataset.m;if(b.dataset.m==='off'){PK.K=null;PK.lastAdv=null}coCfg();coRefresh()}
+    else if(b.id==='coPb'){PK.pick=!PK.pick;coRender()}
+    else if(b.dataset.pre){PK.cfg.co=[...COPRE.find(p=>p[0]===b.dataset.pre)[3]];coRefresh()}
+    else if(b.dataset.opp){PK.oppSel=+b.dataset.opp;const K=PK.K,o=K.X,X=coCtx(o.H,PK.oppSel);X.S=o.S;K.X=K.rec.X=X;coRender()}
+    else if(b.dataset.v!=null)coAnswer(b.dataset.v);else if(b.id==='coGo')coSubmit();else if(b.id==='coDk')coAnswer(null);
+    else if(b.id==='coSkip')coStep(PK.K.Q.length);else if(b.id==='coNext')coStep(PK.K.i+1);
+    else if(b.id==='coRz'){PK.kst={};store.set('pkcoq',{});coRender()}
+    else if(b.id==='coWk'){const S=coStat();PK.cfg.co=COAIDS.filter(a=>S[a.id]&&S[a.id].n>=3&&S[a.id].ok/S[a.id].n<.7).sort((x,y)=>S[x.id].ok/S[x.id].n-S[y.id].ok/S[y.id].n).slice(0,3).map(a=>a.id);coRefresh()}});
+  el.addEventListener('keydown',e=>{if(e.target.id==='coIn'&&e.key==='Enter'){e.preventDefault();coSubmit()}});
+  el.addEventListener('change',e=>{const t=e.target,c=PK.cfg;if(t.dataset.aid){c.co=COAIDS.map(a=>a.id).filter(id=>id===t.dataset.aid?t.checked:c.co.includes(id));coRefresh();$(`#pkCo [data-aid="${t.dataset.aid}"]`)?.focus({preventScroll:true})}
+    else if(t.id==='coLk'){c.lock=t.checked;coRefresh()}else if(t.id==='coCh'){c.chr=+t.value;if(PK.K)PK.K.t0=0;coRefresh()}else if(t.id==='coAl'){c.coAll=t.checked;coRefresh()}
+    else if(t.id==='coSt'){c.aid=t.value;pkSave();const K=PK.K,H=PK.H;if(K&&H&&!H.done&&H.toAct===H.heroI){PK.lastAdv=pkDecide(H,H.heroI,c.aid,{trials:900,eq:H.street?K.X.eq:undefined});K.rec.adv=PK.lastAdv}coRender()}});
+  el.addEventListener('toggle',e=>{const a=e.target.dataset&&e.target.dataset.a;if(a&&!PK.cfg.coAll)e.target.open?coOpen().add(a):coOpen().delete(a)},true)}
+function coSubmit(){const v=mParse($('#coIn').value);if(!Number.isFinite(v)){$('#coEr').textContent='Écrivez un nombre, par exemple 25 ou 1/4.';return}const z=PK.K.Q[PK.K.i];coAnswer(z.q.u==='%'&&/\//.test($('#coIn').value)?v*100:v)}
+/* la taille choisie avec le curseur met à jour les aides de mise */
+function coSize(v){const K=PK.K;if(!K||PK.cfg.coM==='off'||K.i<K.Q.length||!K.X.canBet)return;K.X.S=v;for(const a of COAIDS)if(a.live&&PK.cfg.co.includes(a.id)){const d=$(`#pkCo details[data-a="${a.id}"]`);if(d&&a.ok(K.X)){const t=document.createElement('div');t.innerHTML=coCard(a,K.X,K.Q.find(z=>z.a===a));const n=t.firstChild;n.open=d.open;d.replaceWith(n)}}}
 
 /* ===================================================================
    MATHS & CALCUL : cours de probabilités, calcul mental, entraînement
@@ -6512,6 +6770,118 @@ ${kSit({t:'Main 6 · flop à trois joueurs',h:'Ah 5h',b:'Kh 9h 2c',ctx:`${kPot([
  quiz:['kx_full','kx_full','kx_valuesize','kx_full'],go:[['Jouer à la table de poker','#poker']]}
 ]});
 
+/* ================= MATHS DU POKER : niveau 5, passer du calcul au réflexe de table ================= */
+const kNeedF=(s,e)=>{const L=s-e*(1+2*s);return L>0?L/(1+L):0};
+KCOURS.push(
+{n:'Niveau 5 · À la table',d:'Ce qu’on calcule vraiment pendant une main, ce qu’on arrondit, et ce qu’on laisse pour après la partie.',L:[
+{id:'k16',t:'Que calcule-t-on vraiment pendant une main ?',min:12,body:()=>{kN=0;return`
+<p>Personne ne calcule une espérance complète en dix secondes, même chez les très bons joueurs. Ils ont fait ces calculs chez eux, des centaines de fois, et en ont gardé des <b>réflexes</b>. À la table, il ne reste que deux nombres à trouver et une comparaison à faire.</p>
+<h3>Trois tiroirs</h3>
+${pTab(['Pendant la main','À la louche','Chez soi, après'],[
+['Le prix à payer','Les gains futurs (cotes implicites)','L’espérance exacte'],
+['Vos chances (outs × 2 ou × 4)','La part d’abandons (fold equity)','Les combinaisons une par une'],
+['La comparaison des deux','L’équité contre une range, en trois paquets','La taille de mise idéale']])}
+<p>Le premier tiroir suffit pour la plupart des décisions. Le deuxième sert quand la comparaison est serrée. Le troisième sert à construire les réflexes des deux autres.</p>
+<h3>Pourquoi des nombres approximatifs suffisent</h3>
+<p>Prenez un prix de 25 % et des chances de 38 %. Si vous vous trompez de 5 points et trouvez 33 %, la décision ne change pas : vous payez. Une erreur ne coûte cher que si les deux nombres sont proches. Or, quand ils sont proches, payer et se coucher rapportent presque la même chose. <b>Les cas où la précision manque sont aussi ceux où elle compte le moins.</b></p>
+<h3>La routine en quatre questions</h3>
+${kSt(['<b>Quel est le prix ?</b> Combien de fois le milieu contient-il ce que je paie ? 3 fois → 1 chance sur 4 → 25 %.','<b>Quelles sont mes chances ?</b> Je suis derrière : outs × 2 (ou × 4 à tapis au flop). J’ai déjà une main : trois paquets, 20, 50 et 80 % (chapitre 4 de ce niveau).','<b>Lequel est le plus grand ?</b> Plus de 5 points d’écart : c’est décidé.','<b>C’est serré ?</b> Je regarde ce qui penche : position, tapis restants, adversaire qui paie trop ou qui ne bluffe jamais.'])}
+${kSit({t:'La routine au turn',h:'Ah 6h',b:'Kh 9h 4c 2s',ctx:kPot([['Pot','60'],['Mise adverse','30'],['À payer','30'],['Tapis restants','150']]),q:'Payer ou se coucher ?',s:['Prix : il y a 90 au milieu, soit 3 fois 30. Une chance sur 4 → <b>25 %</b>.','Chances : 9 cœurs × 2 = <b>18 %</b> (calcul exact : 19,6 %).','Le prix est plus grand de 7 points. Sur ce seul critère, on se couche.','Ajustement : la couleur à l’as gagne presque toujours, et il reste 150 derrière. Couleur : × 4. Il faut gagner 4 × 30 = 120, il y a déjà 90. Il manque <b>30</b>.'],c:'<b>Payer</b> : gagner 30 de plus sur un tapis de 150, avec la meilleure couleur, est réaliste.'})}
+${kSit({t:'Même prix, autre main',h:'Jd Td',b:'Ks Qh 4c 2s',ctx:kPot([['Pot','60'],['Mise adverse','60'],['À payer','60'],['Tapis restants','70']]),q:'Payer ou se coucher ?',s:['Prix : 120 au milieu, soit 2 fois 60. Une chance sur 3 → <b>33 %</b>.','Chances : 8 outs × 2 = <b>16 %</b>.','Ajustement : deux bouts, × 5. Il faut gagner 300, il y a 120. Il manque 180, et il ne reste que 70 derrière.'],c:'<b>Se coucher</b>. Trois secondes ont suffi : 33 contre 16, l’écart est énorme.'})}
+<div class="keybox"><h3>Et avant le flop ?</h3><p>Aucun calcul : on apprend un tableau de mains par position. C’est du travail de mémoire, fait chez soi, qui libère votre attention pour le reste de la main.</p></div>
+`},keys:['À la table : le prix, les chances, la comparaison.','Un écart de plus de 5 points : la décision est prise.','Quand c’est serré, l’erreur coûte peu.','L’espérance exacte se travaille chez soi.'],
+ quiz:['kx_fprice','kx_fgo','kx_fprice'],go:[['Jouer avec les quatre aides essentielles','pkcoach:base:show'],['Me faire interroger pendant la partie','pkcoach:base:quiz']]},
+
+{id:'k17',t:'L’espérance de tête : une seule multiplication',min:12,body:()=>{kN=0;return`
+<p>La formule complète demande quatre nombres et trois opérations :</p>
+<p class="cobig">Espérance = chances de gagner × gain − chances de perdre × mise</p>
+<p>Impossible sous pression. Mais elle se simplifie, et le résultat est <b>exactement le même</b>.</p>
+<h3>Le raccourci : marge × pot final</h3>
+<p class="cobig">Espérance de payer = (vos chances − le prix) × pot final</p>
+<p><b>Pourquoi ça marche.</b> Imaginez que payer, c’est acheter une part du pot final. Avec 40 % de chances sur un pot final de 200, votre part vaut 80. Vous avez payé 50, soit 25 % de ce même pot. Vous avez donc acheté 40 % d’un gâteau pour le prix de 25 %. La différence, 15 % de 200, vous revient : <b>+30</b>.</p>
+${kSt(['Vérification avec la formule longue : 0,40 × 150 − 0,60 × 50.','= 60 − 30 = <b>+30</b>. C’est bien le même nombre.'])}
+<h3>Le faire en deux secondes</h3>
+<p>Vous connaissez déjà le prix et vos chances. Il reste à prendre un pourcentage du pot final. Le plus simple : <b>10 % du pot final</b>, puis on ajuste. Marge de 5 points : la moitié. Marge de 20 points : le double.</p>
+${kSit({t:'L’espérance en deux secondes',h:'As Ks',b:'Qs 7s 2d',ctx:`${kPot([['Pot','80'],['Tapis adverse','60'],['À payer','60']])}Il est à tapis. Vous pensez qu’il a une paire de dames.`,q:'Que vaut votre paiement ?',s:['Prix : 140 ÷ 60, un peu plus de 2 fois. Environ 1 chance sur 3,3 → <b>30 %</b>.','Chances : 9 piques + 6 cartes hautes = 15 outs, à tapis : 15 × 4 = 60, moins 7 = <b>53 %</b>.','Marge : 23 points. Pot final : 80 + 60 + 60 = 200.','10 % de 200 = 20, donc 23 points ≈ <b>+46</b>.'],c:'<b>Payer</b>, pour environ 46 jetons gagnés en moyenne.'})}
+${kSit({t:'Une petite erreur coûte peu',ctx:kPot([['Pot','50'],['Mise adverse','25'],['À payer','25']])+'Vos chances sont de 23 %.',q:'Combien coûte un paiement ici ?',s:['Prix : 25 ÷ 100 = 25 %.','Marge : −2 points.','Pot final : 100. Espérance : <b>−2</b>.'],c:'Une erreur de 2 jetons. À la table, ne perdez pas une minute sur ce genre de décision.'})}
+<h3>À quoi sert le signe</h3>
+<p>Pendant la main, vous n’avez besoin que du <b>signe</b> : chances au-dessus du prix, l’espérance est positive. Le montant sert ensuite, quand vous revoyez vos mains, à repérer les erreurs qui coûtent vraiment cher : celles où la marge est grande <b>et</b> le pot est gros.</p>
+`},keys:['EV de payer = marge × pot final.','Le signe de la marge suffit pour décider.','Prenez 10 % du pot final, puis ajustez.','Une erreur coûte cher si la marge et le pot sont grands.'],
+ quiz:['kx_fmarge','kx_fprice','kx_fmarge'],go:[['Calculer l’espérance pendant une partie','pkcoach:base:quiz'],['Revoir l’espérance complète','kmath:k06']]},
+
+{id:'k18',t:'L’aide-mémoire : trois petites tables à savoir par cœur',min:12,body:()=>{kN=0;return`
+<p>Une vingtaine de nombres remplacent presque tous les calculs. Apprenez une table à la fois, puis passez à la suivante quand elle sort sans réfléchir.</p>
+<h3>1. Le prix, selon la mise adverse</h3>
+${pTab(['Il mise','Le milieu contient','Il vous faut'],[[.25,'¼ du pot'],[1/3,'⅓ du pot'],[.5,'½ pot'],[2/3,'⅔ du pot'],[1,'le pot'],[2,'2 fois le pot']].map(([b,l])=>[l,`${kf((1+b)/b,1)} fois votre paiement`,`<b>${kPc(b/(1+2*b),0)}</b>`]))}
+<p>Méthode de secours pour n’importe quelle mise : comptez combien de fois le milieu contient ce que vous payez, ajoutez 1, et prenez « 1 chance sur ce nombre ». Trois fois → 1 sur 4.</p>
+<h3>2. Les chances, selon le tirage</h3>
+${pTab(['Tirage','Outs','1 carte','2 cartes, à tapis'],[['Ventrale',4],['Deux cartes hautes',6],['Deux bouts',8],['Couleur',9],['Couleur + ventrale',12],['Couleur + deux bouts',15]].map(([l,o])=>[l,o,`<b>${kPc(o/46,0)}</b>`,kPc(kP2(o),0)]))}
+<h3>3. Le multiplicateur des gains futurs</h3>
+<p>Quand le prix direct est trop élevé, demandez-vous combien il faut ramasser au total quand la bonne carte tombe. C’est un simple multiple de ce que vous payez.</p>
+${pTab(['Tirage','Il faut ramasser','Si vous payez 20'],[['Ventrale, 4 outs',4,'11'],['Deux bouts, 8 outs',8,'5'],['Couleur, 9 outs',9,'4'],['Couleur + ventrale, 12 outs',12,'3'],['Couleur + deux bouts, 15 outs',15,'2']].map(([l,o,m])=>[l,`<b>${m} fois</b> votre paiement`,`${m*20}`]))}
+<p>Retirez ensuite ce qui est déjà au milieu. Le reste, c’est ce qu’il doit encore vous donner.</p>
+<p><b>D’où vient ce multiple ?</b> Avec 9 outs sur 46 cartes, vous ratez 37 fois et réussissez 9 fois. Chaque réussite doit rembourser 37 ÷ 9, soit environ 4 échecs.</p>
+${kSit({t:'Le multiplicateur en action',h:'8c 7c',b:'9d 6s Kh 2c',ctx:kPot([['Pot','40'],['Mise adverse','20'],['À payer','20'],['Tapis restants','200']]),q:'Le prix direct est trop cher. Les gains futurs suffisent-ils ?',s:['Prix : 60 ÷ 20 = 3 fois → 25 %. Chances : 8 × 2 = 16 %. Trop cher de 9 points.','Deux bouts : × 5. Il faut ramasser 5 × 20 = 100.','Au milieu : 60. Il manque <b>40</b>.','Il reste 200 derrière et votre quinte est bien cachée.'],c:'<b>Payer</b> contre quelqu’un qui paie volontiers à la river. <b>Se coucher</b> contre un joueur qui abandonne dès qu’une carte dangereuse tombe.'})}
+<h3>Comment les apprendre</h3>
+${pWu(['Jour 1 et 2 : la table des prix. Entraînez-vous avec les exercices « Réflexes de table ».','Jour 3 et 4 : les tirages. Annoncez le tirage et ses outs à chaque flop, même quand vous êtes couché.','Jour 5 et 6 : les multiplicateurs.','Ensuite : dix minutes de quiz pendant la partie, avec 15 secondes par question.'])}
+`},keys:['½ pot 25 %, ⅔ 29 %, pot 33 %.','Ventrale 4, deux bouts 8, couleur 9 outs.','Couleur × 4, deux bouts × 5, ventrale × 11.','Une table à la fois.'],
+ quiz:['kx_fprice','kx_fmult','kx_drawtype'],go:[['M’entraîner aux tirages pendant la partie','pkcoach:tir:quiz'],['Revoir les cotes implicites','kmath:k07']]},
+
+{id:'k19',t:'L’équité contre une range en dix secondes',min:14,body:()=>{kN=0;return`
+<p>Le calcul exact compare votre main à des dizaines de combinaisons. À la table, rangez ses mains possibles en <b>trois paquets</b> et donnez à chacun une valeur ronde.</p>
+${pTab(['Paquet','Exemples si vous avez une bonne paire','Votre équité'],[['Il me domine','Double paire, brelan, paire plus haute','<b>20 %</b>'],['C’est serré','Gros tirage, main proche de la vôtre','<b>50 %</b>'],['Je le domine','Paire plus basse, petit tirage, bluff','<b>80 %</b>']])}
+<p>On estime la taille de chaque paquet, puis on fait la moyenne. Pour aller vite, partez de <b>50 %</b> et ajustez : chaque dixième de sa range qui vous domine enlève 3 points, chaque dixième que vous dominez en ajoute 3.</p>
+<p><b>Pourquoi 3 points ?</b> Entre 50 et 80, il y a 30 points d’écart. Un dixième de 30, c’est 3. Même chose entre 50 et 20.</p>
+${kSit({t:'Trois paquets',h:'Ad Qc',b:'Qh 8s 5s',ctx:`${kPot([['Pot','40'],['Mise adverse','40'],['À payer','40']])}Il peut avoir un brelan ou une double paire (2 fois sur 10), un gros tirage (3 fois sur 10), une dame plus faible, une petite paire ou un bluff (5 fois sur 10).`,q:'Quelle est votre équité, et payez-vous ?',s:['Départ : 50 %.','Il domine dans 2 dixièmes : −6.','Vous dominez dans 5 dixièmes : +15.','Total : <b>59 %</b>. Avec la formule : 0,2 × 20 + 0,3 × 50 + 0,5 × 80 = 4 + 15 + 40 = 59.','Prix : le pot → 33 %.'],c:'<b>Payer</b>, avec une grande marge.'})}
+<h3>Les valeurs changent à chaque carte</h3>
+<p>Plus il reste de cartes à venir, plus la main dominée peut se sauver. Au turn, elle n’a plus qu’une chance : les paquets s’écartent.</p>
+${pTab(['Moment','Il me domine','Serré','Je le domine','Par dixième'],[['Flop','20 %','50 %','80 %','<b>3 points</b>'],['Turn','10 %','50 %','90 %','<b>4 points</b>'],['River','0 %','50 %','100 %','<b>5 points</b>']])}
+<p>3, 4, 5 : un point de plus à chaque carte. Ces valeurs ont été vérifiées sur des centaines de situations de l’application. L’estimation tombe en général à 3 ou 4 points du calcul exact, parfois à 15 dans un cas particulier.</p>
+<h3>À la river, encore plus simple</h3>
+<p>Il n’y a plus de carte à venir : soit vous gagnez, soit vous perdez. Avec une main moyenne, vous ne battez que ses bluffs. La question devient : <b>« bluffe-t-il plus souvent que le prix ? »</b></p>
+${kSit({t:'Attraper un bluff',h:'Jc Js',b:'Kd 8h 4s 3c 2d',ctx:kPot([['Pot','100'],['Mise adverse','50'],['À payer','50']])+'Vous pensez qu’il a un roi ou mieux, ou rien.',q:'Combien de fois doit-il bluffer pour que vous payiez ?',s:['Prix d’un demi-pot : <b>25 %</b>.','Vous gagnez exactement quand il bluffe.','Il faut donc un bluff au moins <b>1 fois sur 4</b>.'],c:'Payez contre un joueur agressif, couchez-vous contre un joueur qui ne bluffe jamais. Aucun autre calcul n’est utile.'})}
+<h3>Où l’estimation se trompe</h3>
+${pWu(['On oublie des mains : après chaque mise adverse, demandez-vous ce qu’il aurait checké.','On compte le paquet « il me domine » trop petit parce qu’on aime sa main.','À plusieurs adversaires, la moyenne ne marche plus : il faut battre tout le monde. Enlevez au moins 10 à 15 points par joueur en plus.'])}
+`},keys:['Trois paquets au flop : 20, 50 et 80 %.','Départ 50, puis 3 points par dixième au flop, 4 au turn, 5 à la river.','À la river : bluffe-t-il plus souvent que le prix ?','Joueurs en plus : enlevez 10 à 15 points chacun.'],
+ quiz:['kx_f3pack','kx_f3pack','kx_fprice'],go:[['M’entraîner aux ranges pendant la partie','pkcoach:rng:quiz'],['Revoir l’équité contre une range','kmath:k12']]},
+
+{id:'k20',t:'Miser et bluffer sans calculatrice',min:13,body:()=>{kN=0;return`
+<p>Quand c’est à vous de miser, une seule question : <b>« combien de fois doit-il se coucher ? »</b> La réponse dépend de la taille de la mise et de vos chances quand il paie.</p>
+<h3>Abandons nécessaires</h3>
+${pTab(['Votre mise','Rien en main','Ventrale (9 %)','Couleur (20 %)','Gros tirage (33 %)'],[[.5,'½ pot'],[2/3,'⅔ du pot'],[1,'Pot']].map(([s,l])=>[l,...[0,.09,.2,.33].map(e=>`<b>${kPc(kNeedF(s,e),0)}</b>`)]))}
+<p>Regardez la colonne « Couleur ». Une mise d’un demi-pot n’a besoin que d’un abandon sur onze environ. Voilà pourquoi on bluffe d’abord <b>avec ses tirages</b>, et rarement avec rien. Le calcul suppose une seule carte à venir et aucune autre mise ensuite.</p>
+<h3>Estimer s’il va se coucher</h3>
+${pTab(['Il a probablement…','Il se couche'],[['Rien du tout','Souvent, plus d’une fois sur deux'],['Une petite paire','Parfois, selon la taille de la mise'],['Une belle paire ou mieux','Presque jamais']])}
+<p>Puis corrigez selon la personne. Un joueur qui paie tout : pas de bluff. Deux adversaires ou plus : les abandons se multiplient. Si chacun se couche une fois sur deux, les deux ne se couchent ensemble qu’une fois sur quatre.</p>
+${kSit({t:'Semi-bluff au turn',h:'Qs Js',b:'As 8s 4d 3h',ctx:kPot([['Pot','60'],['Votre mise envisagée','30']])+'Il a checké deux fois. Vous pensez qu’il lâche environ une fois sur trois.',q:'Faut-il miser ?',s:['Demi-pot avec un tirage couleur : il faut environ <b>9 %</b> d’abandons.','Vous en attendez 33 %.'],c:'<b>Miser</b>. Aucun calcul d’espérance n’était nécessaire : 33 est très au-dessus de 9.'})}
+${kSit({t:'Bluff à la river',h:'Qs Js',b:'As 8s 4d 3h 2c',ctx:kPot([['Pot','120'],['Votre mise envisagée','80']])+'Le tirage est raté. Contre ce joueur, vous estimez 25 % d’abandons.',q:'Faut-il bluffer ?',s:['⅔ du pot, sans aucune chance de gagner si on vous paie : il faut <b>40 %</b>.','Vous en attendez 25 %.'],c:'<b>Checker</b>, et perdre le minimum.'})}
+<h3>Miser une bonne main</h3>
+<p>Quand vous êtes presque sûr d’être devant, comparez simplement <b>taille × fréquence de paiement</b>. 50 payé 6 fois sur 10 vaut 30. 100 payé 4 fois sur 10 vaut 40. Contre quelqu’un qui paie facilement, la grosse mise l’emporte presque toujours.</p>
+<p>Les bots de l’application se couchent rarement après le flop, comme beaucoup de joueurs amateurs. Contre eux : peu de bluffs purs, et des mises plus grosses avec vos bonnes mains.</p>
+`},keys:['Bluff pur : ½ pot 33 %, ⅔ 40 %, pot 50 %.','Un tirage couleur divise ce besoin presque par deux, ou plus.','Un joueur qui paie tout : zéro bluff.','Bonne main : taille × fréquence de paiement.'],
+ quiz:['kx_ffold','kx_ffold','kx_valuesize'],go:[['M’entraîner à miser pendant la partie','pkcoach:mis:quiz'],['Revoir l’EV d’un bluff','kmath:k08']]},
+
+{id:'k21',t:'Une main complète en temps réel, et votre programme',min:15,body:()=>{kN=0;return`
+<p>Une seule main, du début à la fin, avec ce qu’on se dit vraiment dans sa tête. Essayez de répondre avant d’ouvrir chaque solution, en moins de quinze secondes.</p>
+<p>Blindes 1/2, tapis de 200. Le cutoff relance à 6. Vous êtes au bouton avec ${kc('Js Ts')}.</p>
+${kSit({t:'Avant le flop',h:'Js Ts',ctx:'Le cutoff relance à 6, personne d’autre n’est entré.',q:'Que faites-vous, et quel calcul faites-vous ?',s:['« J-10 assortis, au bouton, contre une ouverture de fin de parole : c’est dans mon tableau. »','Aucun calcul.'],c:'<b>Suivre</b>. Les blindes se couchent, le pot est de 15.'})}
+${kSit({t:'Flop',h:'Js Ts',b:'9s 8d 2s',ctx:kPot([['Pot','15'],['Mise adverse','10'],['À payer','10']]),q:'Le prix, vos chances, votre décision ?',s:['« 25 au milieu, je paie 10 : 2,5 fois. 1 sur 3,5, un peu moins de <b>30 %</b>. »','« Couleur et deux bouts : 15 outs. Une carte : <b>30 %</b>. »','« À égalité sur une seule carte, et j’en verrai souvent deux, en position. »'],c:'<b>Continuer</b>. Suivre et relancer sont tous les deux bons. Ici vous suivez, le pot passe à 35.'})}
+${kSit({t:'Turn',h:'Js Ts',b:'9s 8d 2s 3h',ctx:kPot([['Pot','35'],['Mise adverse','25'],['À payer','25'],['Tapis après paiement','159']]),q:'Rien n’est tombé. Payez-vous encore ?',s:['« 60 au milieu, je paie 25 : 2,4 fois. <b>29 %</b>. »','« 15 outs × 2 : <b>30 %</b>. » (exact : 32,6 %)','« C’est payé tout juste, et il reste 159 derrière : tout ce que je gagne après est du bonus. »'],c:'<b>Payer</b>. Le pot passe à 85.'})}
+${kSit({t:'River',h:'Js Ts',b:'9s 8d 2s 3h Qc',ctx:kPot([['Pot','85'],['Tapis restants','159']])+'Vous avez la quinte, la meilleure main possible. Il checke. Vous pensez qu’il paie 40 six fois sur dix, 85 quatre fois sur dix, 159 deux fois sur dix.',q:'Combien misez-vous ?',s:['« 40 × 6 dixièmes = 24. »','« 85 × 4 dixièmes = <b>34</b>. »','« 159 × 2 dixièmes ≈ 32. »'],c:'<b>Miser le pot</b>. Contre un joueur qui paie tout, vous iriez à tapis.'})}
+<div class="keybox"><h3>Le compte</h3><p>Quatre décisions, une dizaine de petits calculs, jamais une formule complète.</p></div>
+<h3>Votre programme</h3>
+${pTab(['Étape','Ce que vous faites','Vous passez à la suite quand…'],[
+['1. Observer','Une vingtaine de mains, l’essentiel affiché. Lisez la ligne « À la table » de chaque aide.','Vous savez d’où vient chaque nombre'],
+['2. Répondre','Le coach vous interroge sur l’essentiel, sans limite de temps.','8 bonnes réponses sur 10'],
+['3. Accélérer','Même quiz, 30 secondes par question, puis 15.','8 sur 10 en 15 secondes'],
+['4. Élargir','Tirages, puis ranges, puis mises. Un groupe à la fois.','8 sur 10 dans chaque groupe'],
+['5. Voler seul','Coach coupé pendant une partie. Puis rejouez avec les aides et comparez.','Vos décisions ne changent plus'],])}
+<p>Dans « Choisir mes aides », vous réglez le temps par question. « Vos résultats par calcul » montre ce qui résiste, et un bouton relance le quiz sur ces seuls points.</p>
+<p class="note">Dans la plupart des clubs et sur les sites en ligne, l’aide d’un logiciel pendant une vraie partie est interdite. Ce coach sert à s’entraîner ici, pour ne plus en avoir besoin ailleurs.</p>
+`},keys:['Avant le flop : la mémoire. Après : prix, chances, comparaison.','Observer, répondre, accélérer, élargir, jouer seul.','Un groupe de calculs à la fois.','8 bonnes réponses sur 10 avant d’avancer.'],
+ quiz:['kx_fgo','kx_fprice','kx_fmarge'],go:[['Étape 1 : observer','pkcoach:base:show'],['Étape 2 : me faire interroger','pkcoach:base:quiz'],['Étape 5 : jouer sans coach','pkcoach:base:off']]}
+]});
+
 /* ================= MATHS DU POKER : situations aléatoires, quiz, calculateurs, navigation ================= */
 const kq=(q,ans,tol,exp,txt)=>({q,kind:'num',ans,tol,exp,ansTxt:txt});
 const kqc=(q,ch,ans,exp)=>({q,kind:'choice',choices:xS(ch).map(c=>({v:String(c[0]),l:c[1]})),ans:String(ans),exp});
@@ -6684,6 +7054,16 @@ kx_full(){const t=rint(0,2);
  const V=rint(10,28),Bl=rint(3,14),P=kRndPot(),B=kRound(P*pick(kSizes)[0]),e=Bl/(V+Bl),need=B/(P+2*B),nb=V*need/(1-need),ok=e>=need;
  return kqc(kp(`River. Pot ${P}, mise adverse ${B}. Vous comptez ${V} combinaisons de value et ${Bl} de bluff dans sa range. Avec un bluff-catcher, et en sachant qu’il vous faut au moins ${kf(nb,1)} bluffs pour payer…`),[['c','Payer'],['f','Se coucher']],ok?'c':'f',kSt([`Prix : ${kPc(need)} ; équité : ${Bl} ÷ ${V+Bl} = ${kPc(e)}.`,`Bluffs nécessaires : ${V} × ${kf(need,3)} ÷ ${kf(1-need,3)} = ${kf(nb,1)} ; il en a ${Bl}.`,`<b>${ok?'Payer':'Se coucher'}</b>${Math.abs(Bl-nb)<2?' — décision serrée : la solidité de votre lecture compte plus que le calcul.':'.'}`]))}
 };
+/* ----- niveau 5 : réflexes de table ----- */
+const kFX={
+kx_fprice(){const P=kRndPot(),[b]=pick(kSizes),B=kRound(P*b),M=P+B,n=B/(M+B),k=M/B;return kqp(kp(`Il y a <b>${M}</b> au milieu, mise adverse comprise. Vous devez payer <b>${B}</b>. De tête : quelle équité faut-il (en %, à 3 points près) ?`),n,kSt([`Le milieu contient ${kf(k,1)} fois votre paiement.`,`Une chance sur ${kf(k+1,1)} → <b>${kPc(n,0)}</b>.`]),3,0)},
+kx_fmarge(){const F=pick([80,100,120,150,200,240,300,400]),n=pick([20,25,29,33]),m=pick([-12,-8,-5,-3,4,6,9,12,16,20]),e=n+m,v=m/100*F;return kq(kp(`Vos chances : <b>${e} %</b>. Le prix : <b>${n} %</b>. Pot final si vous payez : <b>${F}</b>. Quelle est l’espérance du paiement ?`),v,Math.max(1,F*.012),kSt([`Marge : ${e} − ${n} = ${sg(m,0)} points.`,`10 % du pot final : ${kn(F/10)}.`,`${sg(m,0)} % de ${F} = <b>${sg(v,1)}</b>.`]),sg(v,1))},
+kx_fmult(){const [o,m,l]=pick([[4,11,'une quinte ventrale (4 outs)'],[8,5,'une quinte par les deux bouts (8 outs)'],[9,4,'une couleur (9 outs)'],[12,3,'une couleur et une ventrale (12 outs)'],[15,2,'une couleur et une quinte par les deux bouts (15 outs)']]),C=pick([10,15,20,25,30,40]),M=Math.round(C*(m-pick([.5,1,1.5,2].filter(x=>m-x>=1.4)))),x=(46-o)/o*C-M,ap=m*C-M;return kq(kp(`Au turn, vous tirez à <b>${l}</b>. Il y a <b>${M}</b> au milieu, vous payez <b>${C}</b>. Combien devez-vous encore gagner à la river quand vous touchez ?`),ap,Math.max(5,C*.6),kSt([`Multiplicateur : × ${m}.`,`À ramasser : ${m} × ${C} = ${m*C}.`,`Moins ce qui est au milieu : ${m*C} − ${M} = <b>${ap}</b> (calcul exact : ${kf(Math.max(0,x),0)}).`]),String(ap))},
+kx_ffold(){const [s,l]=pick([[.5,'un demi-pot'],[2/3,'deux tiers du pot'],[1,'le pot']]),[e,d]=pick([[0,'rien, aucune chance si on vous paie'],[0,'un tirage raté à la river'],[.2,'un tirage couleur, 20 % de chances si on vous paie'],[.09,'une ventrale, 9 % de chances si on vous paie']]),n=kNeedF(s,e),L=s-e*(1+2*s);return kqp(kp(`Vous misez <b>${l}</b> avec ${d}. Il ne reste plus de mise ensuite. À quelle fréquence doit-il se coucher (en %, à 4 points près) ?`),n,kSt(e?[`Prenons un pot de 100. Mise ${kf(s*100,0)}, pot final si payé : ${kf((1+2*s)*100,0)}.`,`Payé, vous récupérez ${kPc(e,0)} de ce pot, soit ${kf(e*(1+2*s)*100,0)}, pour ${kf(s*100,0)} mis : perte moyenne ${kf(L*100,0)}.`,`Il faut ${kf(L*100,0)} ÷ (100 + ${kf(L*100,0)}) = <b>${kPc(n,0)}</b> d’abandons.`]:[`Risque ÷ (risque + pot) = ${kf(s*100,0)} ÷ ${kf(s*100+100,0)} = <b>${kPc(n,0)}</b>.`]),4,0)},
+kx_f3pack(){const a=rint(1,6),c=rint(1,9-a),b=10-a-c,[st,g]=pick([['Flop',3],['Turn',4],['River',5]]),e=(500+(c-a)*g*10)/1000,[s,l]=pick([[.5,'un demi-pot'],[1,'le pot'],[2/3,'deux tiers du pot']]),n=s/(1+2*s);return kqp(kp(`<b>${st}</b>. Sur 10 mains qu’il peut avoir, <b>${a}</b> vous domine${a>1?'nt':''}, <b>${b}</b> ${b>1?'sont':'est'} à égalité et vous en dominez <b>${c}</b>. Votre équité approchée (en %) ?`),e,kSt([`${st} : ${g} points par dixième de sa range. Départ : 50.`,`− ${g} × ${a} = −${g*a}, puis + ${g} × ${c} = +${g*c}.`,`Total : <b>${kPc(e,0)}</b>.`,`S’il mise ${l}, le prix est de ${kPc(n,0)} : ${e>n?'vous payez':'vous vous couchez'}.`]),2,0)},
+kx_fgo(){let P,b,B,o,l,n,e;do{P=kRndPot();[b]=pick(kSizes);B=kRound(P*b);[o,l]=pick([[4,'une quinte ventrale'],[8,'une quinte par les deux bouts'],[9,'un tirage couleur'],[12,'une couleur et une ventrale'],[15,'une couleur et une quinte par les deux bouts']]);n=B/(P+2*B);e=o/46}while(Math.abs(n-e)<.04);return kqc(kp(`Turn. Il y a <b>${P+B}</b> au milieu, vous devez payer <b>${B}</b>, qui est tout ce qu’il lui restait. Vous avez <b>${l}</b>. En cinq secondes ?`),[['c','Payer'],['f','Se coucher']],e>n?'c':'f',kSt([`Prix : ${kf((P+B)/B,1)} fois votre paiement → ${kPc(n,0)}.`,`Chances : ${o} × 2 = ${2*o} % (exact : ${kPc(e)}).`,`Il est à tapis : aucun gain futur. <b>${e>n?'Payer':'Se coucher'}</b>.`]))}
+};
+Object.assign(KX,kFX);
 Object.assign(MG,KX);
 
 /* ---------- quiz sans répétition : 2 échauffements, 5 approfondissements, 1 défi ---------- */
@@ -6694,14 +7074,16 @@ const KQX={k01:{n:['kx_conv','kx_pot','kx_potcote'],d:['kx_pot']},k02:{n:['kx_ne
  k09:{n:['kx_eqpre','kx_eqflop','kx_outsvs'],d:['kx_eqflop']},k10:{n:['kx_rangecount','kx_rangepct','kx_narrow'],d:['kx_narrow','kx_rangecount']},
  k11:{n:['kx_combo','kx_combo2','kx_vbratio'],d:['kx_combo2']},k12:{n:['kx_wavg','kx_eqrange','kx_bc'],d:['kx_eqrange']},
  k13:{n:['kx_bc','kx_bcneed','kx_eqrange','kx_full'],d:['kx_full']},k14:{n:['kx_mdf','kx_bluffratio','kx_exploit'],d:['kx_bluffratio','kx_bcneed']},
- k15:{n:['kx_full','kx_valuesize','kx_decide2','kx_semi','kx_bc','kx_impl'],d:['kx_full']}};
+ k15:{n:['kx_full','kx_valuesize','kx_decide2','kx_semi','kx_bc','kx_impl'],d:['kx_full']},
+ k16:{n:['kx_fprice','kx_fgo','kx_fmarge'],d:['kx_decide2']},k17:{n:['kx_fmarge','kx_fprice','kx_ev'],d:['kx_decide2']},k18:{n:['kx_fmult','kx_fprice','kx_fgo','kx_drawtype'],d:['kx_impl']},
+ k19:{n:['kx_f3pack','kx_bcneed','kx_fprice'],d:['kx_eqrange']},k20:{n:['kx_ffold','kx_valuesize','kx_bluff'],d:['kx_semi']},k21:{n:Object.keys(kFX),d:['kx_full']}};
 function kQuizBuild(x){const seen=new Set(store.get('kqSeen',[])),added=[];
  const mk=(k,lvl)=>{let q;for(let t=0;t<20;t++){q=mGen(k);if(!seen.has(pFP(q)))break}const fp=pFP(q);seen.add(fp);added.push(fp);return Object.assign({},q,{lvl})};
  const take=(pool,n)=>{const out=[];let bag=[];while(out.length<n&&pool.length){if(!bag.length)bag=xS(pool);out.push(bag.pop())}return out};
  const B=KQX[x.id]||{n:x.quiz,d:x.quiz};const warm=take([...new Set(x.quiz)],2);
  const list=[...warm.map(k=>mk(k,'Échauffement')),...take(B.n,5).map(k=>mk(k,'Approfondissement')),mk(pick(B.d),'Défi')];
  store.set('kqSeen',[...seen].slice(-600));return list}
-MDRILLS.splice(MDRILLS.length-1,0,{id:'kpoker',n:'Situations de poker',d:'Cotes du pot, outs, EV, équité, ranges, bluffs : des situations toujours nouvelles, corrigées pas à pas.',g:Object.keys(KX)});
+MDRILLS.splice(MDRILLS.length-1,0,{id:'kpoker',n:'Situations de poker',d:'Cotes du pot, outs, EV, équité, ranges, bluffs : des situations toujours nouvelles, corrigées pas à pas.',g:Object.keys(KX)},{id:'kflash',n:'Réflexes de table',d:'Prix, marge, multiplicateurs, abandons, trois paquets : à répondre de tête, comme pendant une main.',g:Object.keys(kFX)});
 
 /* ---------- calculateurs intégrés aux cours ---------- */
 const kNum=id=>{const v=+($('#'+id)||{}).value;return Number.isFinite(v)?Math.max(0,v):0};
@@ -6720,6 +7102,7 @@ function kCalcEV(){kBind(['kEvP','kEvB','kEvE'],()=>{const P=kNum('kEvP'),B=kNum
 /* ---------- navigation : ouvrir un chapitre ou un outil ---------- */
 function kNav(h){
  if(h.startsWith('kmath:')){const id=h.slice(6);mSwitch('poker');const lv=KCOURS.findIndex(l=>l.L.some(x=>x.id===id));if(lv>=0){MM.lv=lv;MM.cur=id}if(location.hash==='#maths')mShow();else location.hash='#maths';scrollTo(0,0);return true}
+ if(h.startsWith('pkcoach:')){const [,k,m]=h.split(':'),P=COPRE.find(p=>p[0]===k);if(!PK.cfg)pkCfgLoad();coCfg();if(P)PK.cfg.co=[...P[3]];PK.cfg.coM=m||'quiz';coCfg();pkSave();PK.view='table';if(PK.T&&PK.H&&!PK.H.done)coRefresh();if(location.hash==='#poker')pkShow();else location.hash='#poker';scrollTo(0,0);return true}
  if(h.startsWith('pktool:')){if(!PK.cfg)pkCfgLoad();PK.view='tools';PK.tool=h.slice(7);if(location.hash==='#poker')pkShow();else location.hash='#poker';scrollTo(0,0);return true}
  return false}
 /* liens depuis les leçons de poker existantes */

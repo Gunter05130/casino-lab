@@ -323,7 +323,7 @@ function pkTutoHTML(t){const E=PKEV[t.ev]||PKEV.tool;
 function pkGo(b){const [k,v]=b.dataset.pkgo.split(':');
   if(k==='labo'){L0.game='p';LP.sel=new Set(v==='pktag'?['pktag','pkabc','pklag','pkfish']:['pktag',v]);location.hash='#labo';labRenderList();return}
   if(!PK.cfg)pkCfgLoad();
-  if(k==='table'){if(v&&PKAIDS.includes(v)){PK.cfg.aid=v;PK.cfg.mode='show'}else if(v&&!PK.T){PK.cfg.field='custom';PK.cfg.custom=[v,v,'pktag','pkrock','pklag'];PK.cfg.nb=Math.max(PK.cfg.nb,2)}pkSave();PK.view='table'}
+  if(k==='table'){if(v&&PKAIDS.includes(v)){PK.cfg.aid=v;PK.cfg.coM='show';coCfg();if(!PK.cfg.co.includes('conseil'))PK.cfg.co.push('conseil')}else if(v&&!PK.T){PK.cfg.field='custom';PK.cfg.custom=[v,v,'pktag','pkrock','pklag'];PK.cfg.nb=Math.max(PK.cfg.nb,2)}pkSave();PK.view='table'}
   if(k==='tool'){PK.view='tools';PK.tool=v}
   if(location.hash==='#poker')pkShow();else location.hash='#poker'}
 

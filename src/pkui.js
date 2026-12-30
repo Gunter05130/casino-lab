@@ -46,16 +46,17 @@ async function pkNext(){const T=PK.T;if(!T||PK.busy)return;clearTimeout(PK.auto)
   /* les bots à court de jetons recavent */
   const {bb}=pkBlinds();T.seats.forEach(s=>{if(!s.hero&&s.stack<bb*30){s.stack=Math.round(bb*(PSTRAT[s.strat].buy||100));s.rebuy=true}});
   T.btn=(T.btn+1)%T.seats.length;pkPersist();
-  PK.H=pkNewHand(T);PK.H.heroI=PK.H.ps.findIndex(p=>p.s.hero);PK.lastAdv=null;PK.fb='';pkMsg(`Main n° ${PK.st.hands+1} · blindes ${T.sb}/${T.bb} · vous êtes <b>${PK.H.ps[PK.H.heroI].pos}</b> (${PKPOSN[PK.H.ps[PK.H.heroI].pos]||''}).`);sfxPk('deal');pkRender();await pkRun()}
+  PK.H=pkNewHand(T);PK.H.heroI=PK.H.ps.findIndex(p=>p.s.hero);PK.lastAdv=null;PK.K=null;PK.hand=null;PK.oppSel=null;PK.fb='';pkMsg(`Main n° ${PK.st.hands+1} · blindes ${T.sb}/${T.bb} · vous êtes <b>${PK.H.ps[PK.H.heroI].pos}</b> (${PKPOSN[PK.H.ps[PK.H.heroI].pos]||''}).`);sfxPk('deal');pkRender();await pkRun()}
 async function pkRun(){const H=PK.H;PK.busy=true;try{
   while(!H.done&&H.toAct!==H.heroI){await sleep(pkDelay());if(PK.H!==H)return;const j=H.toAct,s=H.ps[j].s,st=H.street,d=pkDecide(H,j,s.strat,{trials:T3trials()});pkApply(H,j,d.a,d.to);sfxPk(d.a);H.ps[j].why=d.why;pkRender();if(H.street!==st&&!H.done){await sleep(pkDelay()*.6);sfxPk('deal')}}
   }finally{PK.busy=false}
-  if(H.done)pkEnd();else{pkAidCalc();pkRender()}}
+  if(H.done)pkEnd();else{coNew();pkRender()}}
 const T3trials=()=>220;
-function pkHero(a,to){const H=PK.H;if(!H||H.done||H.toAct!==H.heroI||PK.busy)return;const adv=PK.lastAdv;
-  if(adv&&PK.cfg.mode!=='off'){const o0=pkOpts(H,H.heroI),norm=x=>x==='b'?'r':(x==='k'||x==='c')&&o0.canCheck?'k':x;PK.st.dec++;const ok=norm(a)===norm(adv.a);if(ok)PK.st.ok++;
-    PK.fb=(H.street?['','Au flop','Au turn','À la river'][H.street]:'Préflop')+' : '+(ok?`<span class="pos"><b>conforme</b></span> à la stratégie ${esc(PSTRAT[PK.cfg.aid].n)}.`:`<span class="neg"><b>écart</b></span> : la stratégie ${esc(PSTRAT[PK.cfg.aid].n)} conseillait « ${pkActTxt(adv,H)} » (${esc(adv.why)}).`);pkSave()}
-  const st=H.street;pkApply(H,H.heroI,a,to);sfxPk(a);H.ps[H.heroI].why='';PK.aid=null;pkRender();pkRun()}
+function pkHero(a,to){const H=PK.H;if(!H||H.done||H.toAct!==H.heroI||PK.busy||coLocked())return;const adv=PK.lastAdv,rec=PK.K&&PK.K.rec;clearInterval(PK.kt);PK.fb='';
+  if(rec)rec.aTxt=pkActTxt({a,to},H);
+  if(adv&&PK.cfg.mode!=='off'){const o0=pkOpts(H,H.heroI),norm=x=>x==='b'?'r':(x==='k'||x==='c')&&o0.canCheck?'k':x;PK.st.dec++;const ok=norm(a)===norm(adv.a);if(ok)PK.st.ok++;const see=PK.cfg.co.includes('conseil');if(rec&&see){rec.ok=ok;rec.advTxt=pkActTxt(adv,H)}
+    if(see)PK.fb=(H.street?['','Au flop','Au turn','À la river'][H.street]:'Préflop')+' : '+(ok?`<span class="pos"><b>conforme</b></span> à la stratégie ${esc(PSTRAT[PK.cfg.aid].n)}.`:`<span class="neg"><b>écart</b></span> : la stratégie ${esc(PSTRAT[PK.cfg.aid].n)} conseillait « ${pkActTxt(adv,H)} » (${esc(adv.why)}).`);pkSave()}
+  const st=H.street;pkApply(H,H.heroI,a,to);sfxPk(a);H.ps[H.heroI].why='';PK.K=null;pkRender();pkRun()}
 function pkEnd(){const H=PK.H,me=H.ps[H.heroI],{bb}=pkBlinds();PK.st.hands++;PK.st.net+=me.net;PK.st.bbnet+=me.net/bb;
   const pre=me.acts[0];if(pre.some(a=>a==='c'||a==='r'||a==='b')&&!(me.pos==='BB'&&pre.every(a=>a==='k')))PK.st.vpip++;if(pre.some(a=>a==='r'||a==='b'))PK.st.pfr++;
   if(me.net>0)PK.st.won++;if(H.shown&&!me.fold)PK.st.sd++;PK.st.curve.push(Math.round(PK.st.bbnet*10)/10);if(PK.st.curve.length>2000)PK.st.curve.splice(0,PK.st.curve.length-2000);
@@ -67,28 +68,7 @@ function sfxPk(k){try{if(typeof sfx==='undefined')return;if(k==='deal')sfx.card(
 function pkActTxt(d,H){const o=pkOpts(H,H.toAct>=0?H.toAct:H.heroI);if(d.a==='f')return'se coucher';if(d.a==='k')return'checker';if(d.a==='c')return o.toCall>=PK.hero.stack&&o.toCall>0?'suivre à tapis':`suivre ${fm(o.toCall)}`;
   const to=Math.max(o.minTo,Math.min(o.maxTo,Math.round(d.to)));return(o.canCheck?'miser ':'relancer à ')+fm(to)+(to>=o.maxTo?' (tapis)':'')}
 
-/* ---------- aide à la décision ---------- */
-function pkAidCalc(){const H=PK.H,i=H.heroI,p=H.ps[i];if(PK.cfg.mode==='off'){PK.aid=null;PK.lastAdv=null;return}
-  const d=pkDecide(H,i,PK.cfg.aid,{trials:900});PK.lastAdv=d;const o=pkOpts(H,i),pot=o.pot,cls=pkCls(p.hole[0],p.hole[1]);
-  const A={d,o,cls,pos:p.pos};
-  if(H.street>0){const e=pkHeroEq(H,i,2500);A.eq=e.eq;A.nOpp=e.n;A.made=pkEval7(p.hole,H.board);A.outs=pkOuts(p.hole,H.board);A.dr=pkDraws(p.hole,H.board);A.tx=pkTexture(H.board);
-    const vsRand=pkEquity([p.hole,...H.ps.filter((q,j)=>j!==i&&!q.fold).map(()=>null)],H.board,1500);A.eqR=vsRand.eq[0]}
-  A.need=o.toCall?o.toCall/(pot+o.toCall):0;A.spr=Math.min(p.st,...H.ps.filter((q,j)=>j!==i&&!q.fold).map(q=>q.st))/Math.max(1,pot);PK.aid=A}
-function pkAidHTML(){const H=PK.H;if(!H)return'<p class="note">Asseyez-vous à la table : l’aide détaille chaque décision (équité, cote du pot, outs, conseil de la stratégie choisie).</p>';
-  if(H.done||H.toAct!==H.heroI){const me=H.ps[H.heroI];return`<p class="note">${H.done?'Main terminée.':'Les adversaires parlent…'}</p>${me&&me.hole?`<p>Votre main : <b>${PKCL[pkCls(me.hole[0],me.hole[1])].lab}</b></p>`:''}${PK.fb?`<div class="fb">${PK.fb}</div>`:''}`}
-  const A=PK.aid;if(!A)return'<p class="note">Aide désactivée.</p>';const k=PKCL[A.cls],hide=PK.cfg.mode==='hide',S=PSTRAT[PK.cfg.aid];let s='';
-  s+=`<div class="kpis">${kpi('Position',A.pos)}${kpi('Main',k.lab)}${kpi('Pot',fm(A.o.pot))}${A.o.toCall?kpi('À payer',fm(A.o.toCall)):''}</div>`;
-  if(H.street===0){const top=pkTopPctOf(A.cls);s+=`<p>${k.lab} fait partie du <b>top ${pkPct(top)}</b> des mains de départ (groupe de Sklansky ${PKSKL[A.cls]<9?PKSKL[A.cls]:'hors groupes'}).</p>`;
-    const ch=pkAidChart(H,A);if(ch)s+=`<p class="note">${ch.t}</p>${pkGrid(ch.col,{hl:A.cls,small:true})}${ch.leg||''}`}
-  else{s+=`<p><b>${esc(pkName(A.made))}</b>${A.dr.fd?' · tirage couleur':''}${A.dr.oe?' · tirage quinte par les deux bouts':A.dr.gut?' · tirage quinte ventral':''} · board ${A.tx.lab}</p>`;
-    s+=bar('Équité vs ranges estimées',A.eq,pkPct(A.eq),'#e8c55e')+bar(`Équité vs ${A.nOpp>1?A.nOpp+' mains':'une main'} au hasard`,A.eqR,pkPct(A.eqR));
-    if(A.o.toCall)s+=bar('Équité nécessaire (cote du pot)',A.need,pkPct(A.need),'#c7363a');
-    if(A.outs&&A.outs.n){const unseen=52-2-H.board.length,c1=pkHitP(A.outs.n,unseen,1),c2=H.street===1?pkHitP(A.outs.n,unseen,2):null;
-      s+=`<p class="note">${A.outs.n} out${A.outs.n>1?'s':''} pour améliorer (${Object.entries(A.outs.by).map(([c,l])=>`${l.length} pour ${PKCATP[c]}`).join(', ')}). Prochaine carte : ${pkPct(c1)} (règle du 2 : ≈ ${A.outs.n*2} %)${c2!=null?` · d’ici la river : ${pkPct(c2)} (règle du 4 : ≈ ${Math.min(100,A.outs.n*4)} %)`:''}.</p>`}
-    s+=`<p class="note">SPR (tapis / pot) : ${fm(A.spr,1)}${A.spr<3?' → main « engagée » : avec une bonne paire, on va à tapis':A.spr>10?' → tapis profonds : prudence avec une seule paire':''}.</p>`}
-  if(hide)s+=`<div class="sugg">Conseil masqué : décidez, puis comparez avec la stratégie ${esc(S.n)}.</div>`;
-  else s+=`<div class="sugg">Conseil (${esc(S.n)}) : <b>${pkActTxt(A.d,H)}</b><br><span class="note">${esc(A.d.why||'')}</span></div>`;
-  if(PK.fb)s+=`<div class="fb">${PK.fb}</div>`;return s}
+/* ---------- tableaux préflop de la situation ---------- */
 function pkAidChart(H,A){const p=H.ps[H.heroI],pos=p.pos,nR=H.nR;
   if(nR===0&&H.limp===0&&pos!=='BB'){const w=pkChart(PK_RFI[pos]||PK_RFI.BTN);return{t:`Range d’ouverture ${pos} du TAG (${pkPct(pkRangePct(w))} des mains) : votre main est encadrée.`,col:pkWCol(w,'#2c9a50')}}
   if(nR===1&&H.agg>=0){const op=H.ps[H.agg],grp=['UTG','HJ'].includes(op.pos)?'E':'L',rel=pos==='BB'?'BB':pos==='SB'?'SB':'IP',V=PK_VS[grp][rel];
@@ -99,8 +79,9 @@ function pkAidChart(H,A){const p=H.ps[H.heroI],pos=p.pos,nR=H.nR;
 /* ---------- rendu de la table ---------- */
 function pkMsg(h){const e=$('#pkMsg');if(e)e.innerHTML=h}
 function pkRender(){if(!$('#pkTableW'))return;const T=PK.T,H=PK.H,c=PK.cfg;
-  $('#pkSetup').hidden=!!T;$('#pkPlay').hidden=!T;$('#pkBankI').textContent=`Capital ${fm(G.bank)}`;
-  if(!T){$('#pkFelt').innerHTML=`<div class="pkcenter"><p>Table de Texas Hold’em No-Limit.<br>Choisissez vos réglages puis asseyez-vous.</p></div>`;$('#pkAid').innerHTML=pkAidHTML();$('#pkActs').hidden=true;pkStatsR();return}
+  $('#pkSetup').hidden=!!T;$('#pkPlay').hidden=!T;
+  $('#pkTableW').classList.toggle('vide',!T);
+  if(!T){$('#pkFelt').innerHTML=`<div class="pkcenter"><p>Table de Texas Hold’em No-Limit.<br>Choisissez vos réglages puis asseyez-vous.</p></div>`;coRender();$('#pkActs').hidden=true;$('#pkBar').hidden=true;pkStatsR();return}
   const nb=T.seats.length-1,slots=[0,...PKSLOTS[nb]];let s='';
   T.seats.forEach((seat,k)=>{const p=H?H.ps.find(q=>q.s===seat):null,slot=slots[k],turn=H&&!H.done&&p&&H.ps.indexOf(p)===H.toAct;
     const show=p&&(seat.hero||(H.done&&H.shown&&!p.fold));const st=seat.hero?null:pkStatOf(T,{s:seat,name:seat.name});
@@ -113,24 +94,23 @@ function pkRender(){if(!$('#pkTableW'))return;const T=PK.T,H=PK.H,c=PK.cfg;
       ${!seat.hero&&(c.show||st)?`<div class="pkty">${c.show?esc(PSTRAT[seat.strat].n):'lu : '+pkTypeOf(st)}</div>`:''}
       ${p&&p.acts[H.street]&&p.acts[H.street].length&&!H.done?`<div class="pkla">${pkLastTxt(p,H)}</div>`:''}
       ${p&&H.done&&p.won>0?`<div class="pkla win">+${fm(p.won)}</div>`:''}
-      ${p&&p.bet>0&&!H.done?`<div class="pkbet">${fm(p.bet)}</div>`:''}</div>`});
+      ${p&&p.bet>0&&!H.done?`<div class="pkbet"><i></i>${fm(p.bet)}</div>`:''}</div>`});
   const pot=H?pkPot(H):0;
-  s+=`<div class="pkcenter"><div class="pkboard">${H?pkCardsH(H.board):''}${H?'<div class="card ghost"></div>'.repeat(5-H.board.length):''}</div><div class="pkpot">${H?`Pot ${fm(pot)}`:''}${H&&H.done&&H.pots?(n=>n>1?` · ${n} pots (pot principal + annexe${n>2?'s':''})`:'')(new Set(H.pots.map(q=>q.sig).filter(Boolean)).size):''}</div></div>`;
+  s+=`<div class="pkcenter"><div class="pkboard">${H?pkCardsH(H.board):''}${H?'<div class="card ghost"></div>'.repeat(5-H.board.length):''}</div><div class="pkpot">${H?`<i class="pkch"></i>Pot <b>${fm(pot)}</b>`:''}${H&&H.done&&H.pots?(n=>n>1?` · ${n} pots (pot principal + annexe${n>2?'s':''})`:'')(new Set(H.pots.map(q=>q.sig).filter(Boolean)).size):''}</div></div>`;
   $('#pkFelt').innerHTML=s;
   /* barre d'actions */
-  const my=H&&!H.done&&H.toAct===H.heroI&&!PK.busy;$('#pkActs').hidden=false;
-  ['#pkFold','#pkCall','#pkRaise','#pkAmt','#pkAmtN'].forEach(x=>$(x).disabled=!my);$$('#pkPre button').forEach(b=>b.disabled=!my);
+  const my=H&&!H.done&&H.toAct===H.heroI&&!PK.busy,lk=my&&coLocked();$('#pkActs').hidden=!my;$('#pkBar').hidden=false;$('#pkLk').hidden=!lk;if(lk)$('#pkLk').textContent=`Répondez d’abord au coach : ${PK.K.Q.length-PK.K.i} question${PK.K.Q.length-PK.K.i>1?'s':''}`;
+  ['#pkFold','#pkCall','#pkRaise','#pkAmt','#pkAmtN'].forEach(x=>$(x).disabled=!my||lk);
   $('#pkNextB').hidden=!(H&&H.done)&&!!H;$('#pkLeaveB').disabled=!!(H&&!H.done);$('#pkRebuyB').disabled=!!(H&&!H.done);
   if(my){const o=pkOpts(H,H.heroI);$('#pkCall').textContent=o.canCheck?'Checker':o.toCall>=H.ps[H.heroI].st?`Suivre à tapis (${fm(o.toCall)})`:`Suivre ${fm(o.toCall)}`;
-    $('#pkFold').textContent=o.canCheck?'Se coucher (inutile : checkez)':'Se coucher';$('#pkRaise').hidden=!o.canR;$('#pkAmtW').hidden=!o.canR;
+    $('#pkFold').hidden=o.canCheck;$('#pkRaise').hidden=!o.canR;$('#pkAmtW').hidden=!o.canR;
     const a=$('#pkAmt');a.min=o.minTo;a.max=o.maxTo;a.step=1;if(!(+a.value>=o.minTo&&+a.value<=o.maxTo)||PK.amtFor!==H.hist.length){a.value=pkDefaultSize(H,o);PK.amtFor=H.hist.length}
     $('#pkAmtN').value=a.value;pkRaiseLbl();
-    const cl=v=>Math.round(Math.max(o.minTo,Math.min(o.maxTo,v)));$('#pkPre').innerHTML=(H.street===0?[['2,5 BB',2.5*H.bb+H.limp*H.bb],['3 BB',3*H.bb+H.limp*H.bb],['3 × la relance',H.cur*3]].filter((x,k)=>H.nR===0?k<2:k===2):[['⅓ pot',1/3],['½ pot',.5],['⅔ pot',2/3],['Pot',1]].map(([l,f])=>[l,H.cur+f*(o.pot+o.toCall)])).map(([l,v])=>`<button class="sm" data-v="${cl(v)}">${l}</button>`).join('')+`<button class="sm" data-v="${o.maxTo}">Tapis</button>`}
-  else{$('#pkCall').textContent='Checker / suivre';$('#pkRaise').hidden=false}
-  $('#pkAid').innerHTML=pkAidHTML();$('#pkLog').innerHTML=H?H.log.slice(-14).map(l=>`<div>${esc(l)}</div>`).join(''):'';pkStatsR()}
+    const cl=v=>Math.round(Math.max(o.minTo,Math.min(o.maxTo,v)));$('#pkPre').innerHTML=(H.street===0?[['2,5 BB',2.5*H.bb+H.limp*H.bb],['3 BB',3*H.bb+H.limp*H.bb],['3 × la relance',H.cur*3]].filter((x,k)=>H.nR===0?k<2:k===2):[['⅓ pot',1/3],['½ pot',.5],['⅔ pot',2/3],['Pot',1]].map(([l,f])=>[l,H.cur+f*(o.pot+o.toCall)])).map(([l,v])=>`<button class="sm" data-v="${cl(v)}"${lk?' disabled':''}>${l}</button>`).join('')+`<button class="sm" data-v="${o.maxTo}"${lk?' disabled':''}>Tapis</button>`}
+  coRender();$('#pkLog').innerHTML=H?H.log.slice(-14).map(l=>`<div>${esc(l)}</div>`).join(''):'';pkStatsR()}
 function pkLastTxt(p,H){const a=p.acts[H.street].slice(-1)[0];return a==='f'?'Couché':a==='k'?'Check':a==='c'?(p.allin?'Suit (tapis)':'Suit'):a==='b'?(p.allin?'Tapis':'Mise'):p.allin?'Tapis':'Relance'}
 function pkDefaultSize(H,o){if(H.street===0)return Math.round(Math.max(o.minTo,Math.min(o.maxTo,H.nR===0?2.5*H.bb+H.limp*H.bb:H.cur*3)));return Math.round(Math.max(o.minTo,Math.min(o.maxTo,o.canCheck?o.pot*.66:H.cur*3)))}
-function pkRaiseLbl(){const H=PK.H;if(!H||H.done)return;const o=pkOpts(H,H.heroI),v=+$('#pkAmt').value;$('#pkRaise').textContent=(o.canCheck?'Miser ':'Relancer à ')+fm(v)+(v>=o.maxTo?' (tapis)':'')}
+function pkRaiseLbl(){const H=PK.H;if(!H||H.done)return;const o=pkOpts(H,H.heroI),v=+$('#pkAmt').value;coSize(v);$('#pkRaise').textContent=(o.canCheck?'Miser ':'Relancer à ')+fm(v)+(v>=o.maxTo?' (tapis)':'')}
 function pkStatsR(){const s=PK.st,el=$('#pkStats');if(!el)return;const {bb}=pkBlinds();
   el.innerHTML=`<div class="kpis">${kpi('Mains jouées',s.hands)}${kpi('Résultat',sg(s.net),cls(s.net))}${kpi('BB / 100 mains',s.hands?sg(s.bbnet/s.hands*100,1):'—',cls(s.bbnet))}${kpi('VPIP / PFR',s.hands?pc(s.vpip/s.hands,0)+' / '+pc(s.pfr/s.hands,0):'—')}${kpi('Décisions conformes',s.dec?pc(s.ok/s.dec,0):'—')}</div>
    ${s.hands>=20?`<p class="note">VPIP = part des mains où vous mettez de l’argent volontairement ; PFR = part des mains relancées préflop. Un TAG est vers 20-25 % / 16-20 %.${s.vpip/s.hands>.35?' <b>Vous jouez beaucoup de mains</b> : c’est la première fuite des débutants.':''}</p>`:''}
@@ -213,7 +193,7 @@ function pkSetupR(){const c=PK.cfg,el=$('#pkSetupF');if(!el)return;const opt=(v,
    <p class="note">Cave : ${fm(c.buy*pkBlinds().bb)} prélevés sur votre capital (${fm(G.bank)}).</p>`;
   $('#pkCBl').onchange=e=>{c.bl=+e.target.value;pkSave();pkSetupR()};$('#pkCBuy').onchange=e=>{c.buy=+e.target.value;pkSave();pkSetupR()};$('#pkCNb').onchange=e=>{c.nb=+e.target.value;pkSave()};
   $('#pkCF').onchange=e=>{c.field=e.target.value;pkSave();pkSetupR()};$$('#pkCCust select').forEach(s=>s.onchange=()=>{c.custom[+s.dataset.k]=s.value;pkSave()});
-  $('#pkAidS').innerHTML=PKAIDS.map(s=>opt(s,PSTRAT[s].n,c.aid)).join('');$('#pkAidM').value=c.mode;$('#pkShowS').checked=c.show;$('#pkAutoN').checked=!!c.autoNext;$('#pkSpeed').value=c.speed}
+  $('#pkShowS').checked=c.show;$('#pkAutoN').checked=!!c.autoNext;$('#pkSpeed').value=c.speed}
 function initPoker(){pkCfgLoad();
   $('#pkTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;PK.view=b.dataset.t;pkShow()};
   $('#pkToolT').onclick=e=>{const b=e.target.closest('button');if(!b)return;PK.tool=b.dataset.t;pkTools()};
@@ -221,8 +201,7 @@ function initPoker(){pkCfgLoad();
   $('#pkFold').onclick=()=>pkHero('f');$('#pkCall').onclick=()=>{const o=pkOpts(PK.H,PK.H.heroI);pkHero(o.canCheck?'k':'c')};$('#pkRaise').onclick=()=>pkHero('r',+$('#pkAmt').value);
   $('#pkAmt').oninput=()=>{$('#pkAmtN').value=$('#pkAmt').value;pkRaiseLbl()};$('#pkAmtN').onchange=()=>{$('#pkAmt').value=$('#pkAmtN').value;$('#pkAmtN').value=$('#pkAmt').value;pkRaiseLbl()};
   $('#pkPre').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#pkAmt').value=b.dataset.v;$('#pkAmtN').value=b.dataset.v;pkRaiseLbl()};
-  $('#pkAidS').onchange=e=>{PK.cfg.aid=e.target.value;pkSave();if(PK.H&&!PK.H.done&&PK.H.toAct===PK.H.heroI){pkAidCalc();pkRender()}};
-  $('#pkAidM').onchange=e=>{PK.cfg.mode=e.target.value;pkSave();if(PK.H&&!PK.H.done&&PK.H.toAct===PK.H.heroI){pkAidCalc();pkRender()}};
+  coInit();
   $('#pkShowS').onchange=e=>{PK.cfg.show=e.target.checked;pkSave();pkRender()};$('#pkAutoN').onchange=e=>{PK.cfg.autoNext=e.target.checked;pkSave()};$('#pkSpeed').onchange=e=>{PK.cfg.speed=+e.target.value;pkSave()};
   document.addEventListener('keydown',e=>{if(location.hash!=='#poker'||e.target.matches('input,select,textarea'))return;const k=e.key.toLowerCase(),H=PK.H;
     if(H&&!H.done&&H.toAct===H.heroI&&!PK.busy){if(k==='f')$('#pkFold').click();else if(k==='c'||k==='k')$('#pkCall').click();else if(k==='r'&&!$('#pkRaise').hidden)$('#pkRaise').click()}

@@ -43,7 +43,9 @@ function pkNeeds(H,p){return pkCanAct(p)&&(!p.acted||p.bet<H.cur)}
 function pkNextFrom(H,i,incl){const n=H.n;for(let k=incl?0:1;k<=n;k++){const j=(i+k)%n;if(pkNeeds(H,H.ps[j]))return j}return-1}
 /* options légales */
 function pkOpts(H,i){const p=H.ps[i],toCall=Math.min(H.cur-p.bet,p.st),others=H.ps.filter((q,j)=>j!==i&&pkCanAct(q)).length;
-  const canR=p.ra&&p.st>toCall&&others>0,minTo=Math.min(H.cur+H.minR,p.bet+p.st),maxTo=p.bet+p.st;return{toCall,canCheck:toCall===0,canR,minTo,maxTo,pot:pkPot(H)}}
+  const canR=p.ra&&p.st>toCall&&others>0,minTo=Math.min(H.cur+H.minR,p.bet+p.st),maxTo=p.bet+p.st;
+  /* pot que ce joueur peut réellement gagner : à tapis pour moins, le surplus adverse ne compte pas */
+  const pot=toCall>0&&toCall===p.st?H.ps.reduce((s,q)=>s+Math.min(q.tot,p.tot+toCall),0):pkPot(H);return{toCall,canCheck:toCall===0,canR,minTo,maxTo,pot}}
 const PKACTN={f:'se couche',k:'checke',c:'suit',r:'relance',b:'mise'};
 /* applique une action : a = 'f' | 'k' | 'c' | 'r' (to = montant total misé sur ce tour) */
 function pkApply(H,i,a,to){const p=H.ps[i],o=pkOpts(H,i);let txt='';
@@ -107,11 +109,12 @@ function pkLevel(h,b){if(b.length<3)return 1;const v=pkEval7(h,b),c=v>>20,bc=pkE
   if(c===1&&bc===0){const pr=(v>>16)&15,top=Math.max(...b.map(x=>x>>2));return pr>=top?2:1}
   const d=pkDraws(h,b);if(d.fd&&(d.oe||d.gut))return 2;if(d.fd||d.oe)return 1.5;if(d.gut)return .8;return 0}
 /* fonctions d'acceptation pour rétrécir la range selon les mises postflop */
-function pkAcceptFor(H,j,rnd){const p=H.ps[j];let need=0;for(let st=1;st<=H.street;st++)for(const a of p.acts[st]){if(a==='b')need=Math.max(need,1);if(a==='r')need=Math.max(need,2);if(a==='c'&&st<H.street)need=Math.max(need,.8)}
+function pkNeedOf(H,j){const p=H.ps[j];let need=0;for(let st=1;st<=H.street;st++)for(const a of p.acts[st]){if(a==='b')need=Math.max(need,1);if(a==='r')need=Math.max(need,2);if(a==='c'&&st<H.street)need=Math.max(need,.8)}
   if(!need)return null;const st=pkStatOf(H.T,p);let bl=need>=2?.12:.25;
   /* un adversaire très agressif bluffe plus souvent : sa range de mise est moins forte */
   if(st){const k=Math.max(0,Math.min(1,(st.af-2)/5+(st.pfr-.2)));bl=Math.min(.65,bl+k*.45)}
-  return(h,b)=>rnd()<bl||pkLevel(h,b)>=need}
+  return{need,bl}}
+function pkAcceptFor(H,j,rnd){const a=pkNeedOf(H,j);return a&&((h,b)=>rnd()<a.bl||pkLevel(h,b)>=a.need)}
 /* équité du joueur i contre les ranges estimées des adversaires encore en jeu */
 function pkHeroEq(H,i,trials,rnd=Math.random){const opp=[],acc=[];H.ps.forEach((p,j)=>{if(j===i||p.fold)return;opp.push({w:pkOppRange(H,j)});acc.push(pkAcceptFor(H,j,rnd))});
   const r=pkEquity([H.ps[i].hole,...opp],H.board,trials,rnd,[null,...acc]);return{eq:r.eq[0],n:opp.length}}
@@ -175,7 +178,7 @@ function pkPost(H,i,S,o,rnd,opt){const p=H.ps[i],P={...S.P},trials=opt.trials||(
     else if(ty==='roc (très serré)'){P.cbet=.92;P.bluff*=1.6;P.callAdj-=.08;note=` (contre ${tg.name}, très serré : il se couche souvent)`}
     else if(ty==='maniaque'){P.callAdj+=.08;P.trap=.35;P.bluff*=.5;note=` (contre ${tg.name}, maniaque : on le laisse bluffer)`}
     if(st.fcb!=null&&st.fcb>.6){P.cbet=1;note+=note?'':` (${tg.name} abandonne ${fm(st.fcb*100,0)} % des c-bets)`}}}
-  const {eq}=pkHeroEq(H,i,trials,rnd),r=Math.pow(Math.max(eq,1e-4),1/Math.max(1,n)),lvl=pkLevel(p.hole,b),d=pkDraws(p.hole,b),draw=(d.fd||d.oe)&&street<3;
+  const {eq}=opt.eq!=null?opt:pkHeroEq(H,i,trials,rnd),r=Math.pow(Math.max(eq,1e-4),1/Math.max(1,n)),lvl=pkLevel(p.hole,b),d=pkDraws(p.hole,b),draw=(d.fd||d.oe)&&street<3;
   const tx=pkTexture(b),ip=opp.every(q=>pkPosRel(H,i,H.ps.indexOf(q)));const pf=x=>fm(x*100,0)+' %';
   const betTo=f=>Math.max(o.minTo,Math.min(o.maxTo,Math.round(f*pot)));
   const info={eq,r,lvl};
