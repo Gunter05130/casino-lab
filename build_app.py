@@ -22,6 +22,7 @@ p,n=re.subn(r'<link rel="preconnect"[^\n]*\n<link href="https://fonts\.googleapi
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Casino Lab">
 <script>if(location.protocol.startsWith('http')){for(const [r,h] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icone-180.png'],['icon','icone-192.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.append(l)}
+if('serviceWorker'in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='version'&&e.ports[0])e.ports[0].postMessage('__BUILD__')});
 if('serviceWorker'in navigator)addEventListener('load',()=>{const S=navigator.serviceWorker,old=!!S.controller,t0=Date.now();let reg,used=false,last=0,seen=false;
 for(const e of ['pointerdown','keydown'])addEventListener(e,()=>{used=true},{once:true,capture:true});
 /* nouvelle version prête : rechargée d'elle-même au démarrage, proposée par un bandeau si l'on joue déjà */
@@ -33,20 +34,27 @@ S.register('sw.js',{updateViaCache:'none'}).then(r=>{reg=r;last=Date.now()}).cat
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)look().catch(()=>{})});addEventListener('focus',()=>look().catch(()=>{}));setInterval(()=>look().catch(()=>{}),1800000);
 const v=document.getElementById('appVer'),b=document.createElement('button');b.className='sm';b.textContent='Vérifier les mises à jour';b.style.marginLeft='10px';const m=document.createElement('span');m.setAttribute('role','status');m.style.marginLeft='10px';
 b.onclick=()=>{m.textContent='Vérification…';look(true).then(()=>{m.textContent=reg&&(reg.installing||reg.waiting)?'Nouvelle version trouvée, installation…':seen?'Nouvelle version prête.':'Vous avez la dernière version.'}).catch(()=>{m.textContent='Impossible de vérifier : pas de connexion.'})};if(v)v.append(b,m);
-navigator.storage?.persist?.().catch(()=>{})})}</script>
+navigator.storage?.persist?.().catch(()=>{})})}
+else addEventListener('DOMContentLoaded',()=>{const v=document.getElementById('appVer');if(v)v.insertAdjacentHTML('beforeend','. Ce fichier ne se met pas à jour tout seul : <a href="https://gunter05130.github.io/casino-lab/">ouvrir la version toujours à jour</a>.')})</script>
 <style>'''+css+'</style>\n',p);assert n==1
 p=re.sub(r'<meta name="claude:search"[^\n]*\n','',p)
 J='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/'
 for u,f in ((J+'katex.min.js','katex.min.js'),(J+'contrib/auto-render.min.js','contrib/auto-render.min.js')):
     js=rd(K+f);assert '</script' not in js;sub(f'<script src="{u}"></script>','<script>'+js+'</script>')
+v=hashlib.sha256(p.encode()).hexdigest()[:10];p=p.replace('__BUILD__',v);assert v in p
 open(O+'index.html','w',encoding='utf-8').write(p)
 json.dump({'name':'Casino Lab','short_name':'Casino Lab','description':'Entraînement roulette, blackjack et poker avec des jetons virtuels','lang':'fr','start_url':'./','scope':'./','id':'./','display':'standalone','background_color':'#0b231b','theme_color':'#0b231b',
  'icons':[{'src':f'icone-{s}.png','sizes':f'{s}x{s}','type':'image/png','purpose':u} for s in (192,512) for u in ('any','maskable')]},open(O+'manifest.webmanifest','w'),ensure_ascii=False,indent=1)
-v=hashlib.sha256(p.encode()).hexdigest()[:10]
 open(O+'sw.js','w').write('''/* version '''+v+''' : ouverture immédiate depuis le cache, la page se recharge ou propose la mise à jour */
-const C='casinolab-'''+v+'''',F=['./','manifest.webmanifest','icone-180.png','icone-192.png','icone-512.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('casinolab-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+const C='casinolab-'''+v+'''',V='''+repr(v)+''',F=['manifest.webmanifest','icone-180.png','icone-192.png','icone-512.png'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(async c=>{
+ /* la page livrée doit être celle de cette version ; sinon l'installation échoue et sera retentée */
+ let ok=false;for(const u of ['./?v='+V,'./']){const r=await fetch(u,{cache:'reload'});if(r.ok&&(await r.clone().text()).includes(V)){await c.put('./',new Response(await r.blob(),{headers:{'content-type':'text/html; charset=utf-8'}}));ok=true;break}}
+ if(!ok){await caches.delete(C);throw Error('page pas encore à jour')}
+ await c.addAll(F.map(u=>new Request(u,{cache:'reload'})))}).then(()=>self.skipWaiting())));
+/* une fenêtre restée sur une ancienne copie, qui ne répond pas, est rechargée */
+const vieux=async()=>{for(const w of await self.clients.matchAll({type:'window'})){const m=new MessageChannel();const t=setTimeout(()=>w.navigate(w.url).catch(()=>{}),2500);m.port1.onmessage=()=>clearTimeout(t);w.postMessage('version',[m.port2])}};
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('casinolab-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()).then(()=>{vieux()})));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
  e.respondWith(caches.open(C).then(c=>c.match(e.request.mode==='navigate'?'./':e.request,{ignoreSearch:true})).then(r=>r||fetch(e.request)))});
 ''')
