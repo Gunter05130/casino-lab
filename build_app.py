@@ -22,7 +22,18 @@ p,n=re.subn(r'<link rel="preconnect"[^\n]*\n<link href="https://fonts\.googleapi
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Casino Lab">
 <script>if(location.protocol.startsWith('http')){for(const [r,h] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icone-180.png'],['icon','icone-192.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.append(l)}
-if('serviceWorker'in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{})})}</script>
+if('serviceWorker'in navigator)addEventListener('load',()=>{const S=navigator.serviceWorker,old=!!S.controller,t0=Date.now();let reg,used=false,last=0,seen=false;
+for(const e of ['pointerdown','keydown'])addEventListener(e,()=>{used=true},{once:true,capture:true});
+/* nouvelle version prête : rechargée d'elle-même au démarrage, proposée par un bandeau si l'on joue déjà */
+S.addEventListener('controllerchange',()=>{if(!old||seen)return;seen=true;if(!used&&Date.now()-t0<15000)return location.reload();
+const d=document.createElement('div');d.className='majbar';d.setAttribute('role','status');d.innerHTML='<span>Une nouvelle version est prête.</span><button class="pri">Mettre à jour</button><button class="sm">Plus tard</button>';
+const [a,b]=d.querySelectorAll('button');a.onclick=()=>location.reload();b.onclick=()=>d.remove();document.body.append(d)});
+const look=f=>{if(!reg||!f&&Date.now()-last<60000)return Promise.resolve();last=Date.now();return reg.update()};
+S.register('sw.js',{updateViaCache:'none'}).then(r=>{reg=r;last=Date.now()}).catch(()=>{});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)look().catch(()=>{})});addEventListener('focus',()=>look().catch(()=>{}));setInterval(()=>look().catch(()=>{}),1800000);
+const v=document.getElementById('appVer'),b=document.createElement('button');b.className='sm';b.textContent='Vérifier les mises à jour';b.style.marginLeft='10px';const m=document.createElement('span');m.setAttribute('role','status');m.style.marginLeft='10px';
+b.onclick=()=>{m.textContent='Vérification…';look(true).then(()=>{m.textContent=reg&&(reg.installing||reg.waiting)?'Nouvelle version trouvée, installation…':seen?'Nouvelle version prête.':'Vous avez la dernière version.'}).catch(()=>{m.textContent='Impossible de vérifier : pas de connexion.'})};if(v)v.append(b,m);
+navigator.storage?.persist?.().catch(()=>{})})}</script>
 <style>'''+css+'</style>\n',p);assert n==1
 p=re.sub(r'<meta name="claude:search"[^\n]*\n','',p)
 J='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/'
@@ -32,7 +43,7 @@ open(O+'index.html','w',encoding='utf-8').write(p)
 json.dump({'name':'Casino Lab','short_name':'Casino Lab','description':'Entraînement roulette, blackjack et poker avec des jetons virtuels','lang':'fr','start_url':'./','scope':'./','id':'./','display':'standalone','background_color':'#0b231b','theme_color':'#0b231b',
  'icons':[{'src':f'icone-{s}.png','sizes':f'{s}x{s}','type':'image/png','purpose':u} for s in (192,512) for u in ('any','maskable')]},open(O+'manifest.webmanifest','w'),ensure_ascii=False,indent=1)
 v=hashlib.sha256(p.encode()).hexdigest()[:10]
-open(O+'sw.js','w').write('''/* version '''+v+''' : ouverture immédiate depuis le cache, mise à jour prise au lancement suivant */
+open(O+'sw.js','w').write('''/* version '''+v+''' : ouverture immédiate depuis le cache, la page se recharge ou propose la mise à jour */
 const C='casinolab-'''+v+'''',F=['./','manifest.webmanifest','icone-180.png','icone-192.png','icone-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('casinolab-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));

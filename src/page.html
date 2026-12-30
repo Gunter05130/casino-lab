@@ -257,6 +257,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px}
 .pklog{max-height:200px;overflow:auto;font-size:14px;color:var(--mut);line-height:1.6}
 .cobig{background:var(--card2);border-radius:12px;padding:14px 16px;font-size:17px;font-weight:600;text-align:center}
 .pkfelt.vide .pkoval{height:190px;margin:14px 10px 22px}
+.majbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:999;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100vw - 24px);background:#f4efe1;color:#17261e;border-radius:14px;padding:12px 16px;font-weight:600;box-shadow:0 10px 30px #0008}.majbar .sm{background:#fff;color:#17261e;border-color:#17261e2e}
 /* coach */
 .pkco{color-scheme:light;background:#f4efe1;color:#17261e;border-radius:18px;padding:16px;position:sticky;top:118px;max-height:calc(100vh - 134px);overflow:auto;scrollbar-width:thin;--line:#17261e24;--mut:#56665c;--ok:#0f7a45;--bad:#b3261e;--ink:#17261e;--card2:#17261e0d;--gold:#8a6300}
 .pkco button{background:#fff;color:#17261e;border-color:#17261e2e}.pkco button:hover{background:#fffaf0}.pkco button.pri{background:#125a3d;color:#fff;border-color:#125a3d}.pkco button.pri:hover{background:#0e4a32}
@@ -1091,6 +1092,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px}
   <div class="row" style="flex-wrap:wrap;gap:8px"><button id="svGo">Restaurer</button><span id="svMsg" role="status"></span></div>
  </details>
  Jeu de simulation avec de l'argent virtuel, sans mise réelle. Les jeux d'argent comportent des risques : endettement, dépendance. Besoin d'aide en France : Joueurs Info Service, 09 74 75 13 13 (appel non surtaxé). Les avantages du blackjack sont des approximations publiées ; vérifiez-les par simulation dans le Labo.
+<p class="note" id="appVer">Version du __VERSION__</p>
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
