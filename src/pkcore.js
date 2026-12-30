@@ -28,10 +28,10 @@ function pkEval(cs,n){n=n||cs.length;PKCNT.fill(0);let s0=0,s1=0,s2=0,s3=0,all=0
 const PKE7=new Int32Array(7);
 function pkEval7(h,b){PKE7[0]=h[0];PKE7[1]=h[1];for(let i=0;i<b.length;i++)PKE7[2+i]=b[i];return pkEval(PKE7,2+b.length)}
 /* nom d'une main, ex. « Paire de rois », « Quinte au valet » */
-function pkName(v){const c=v>>20,a=(v>>16)&15,b=(v>>12)&15;
-  if(c===8)return a===12?'Quinte flush royale':`Quinte flush ${a===3?'au cinq':'au '+PKRW[a]}`;if(c===7)return`Carré de ${PKRWP[a]}`;if(c===6)return`Full aux ${PKRWP[a]} par les ${PKRWP[b]}`;
-  if(c===5)return`Couleur ${PKRW[a]==='as'?'à l’as':'au '+PKRW[a]}`;if(c===4)return`Quinte ${a===3?'au cinq':PKRW[a]==='as'?'à l’as':'au '+PKRW[a]}`;if(c===3)return`Brelan de ${PKRWP[a]}`;
-  if(c===2)return`Double paire ${PKRWP[a]} et ${PKRWP[b]}`;if(c===1)return`Paire de ${PKRWP[a]}`;return`Hauteur ${PKRW[a]==='as'?'as':PKRW[a]}`}
+function pkName(v){const c=v>>20,a=(v>>16)&15,b=(v>>12)&15,D=w=>(w==='as'?'d’':'de ')+w,A=w=>w==='as'?'à l’as':w==='dame'?'à la dame':'au '+w;
+  if(c===8)return a===12?'Quinte flush royale':`Quinte flush ${a===3?'au cinq':A(PKRW[a])}`;if(c===7)return`Carré ${D(PKRWP[a])}`;if(c===6)return`Full aux ${PKRWP[a]} par les ${PKRWP[b]}`;
+  if(c===5)return`Couleur ${A(PKRW[a])}`;if(c===4)return`Quinte ${a===3?'au cinq':A(PKRW[a])}`;if(c===3)return`Brelan ${D(PKRWP[a])}`;
+  if(c===2)return`Double paire ${PKRWP[a]} et ${PKRWP[b]}`;if(c===1)return`Paire ${D(PKRWP[a])}`;return`Hauteur ${PKRW[a]==='as'?'as':PKRW[a]}`}
 const pkCardTxt=c=>PKR[c>>2]+'shdc'[c&3];
 function pkParseCard(s){s=String(s).trim();if(!s)return-1;let r=s.slice(0,-1).toUpperCase(),u=s.slice(-1).toLowerCase();if(r==='10')r='T';if(r==='V')r='J';if(r==='D')r='Q';if(r==='R')r='K';
   const ri=PKR.indexOf(r),ui='shdc♠♥♦♣pckt'.indexOf(u);if(ri<0||ui<0)return-1;return ri*4+(ui%4)}
