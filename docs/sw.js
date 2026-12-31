@@ -1,5 +1,5 @@
-/* version 7f4742e06e : ouverture immédiate depuis le cache, la page se recharge ou propose la mise à jour */
-const C='casinolab-7f4742e06e',V='7f4742e06e',F=['manifest.webmanifest','icone-180.png','icone-192.png','icone-512.png'];
+/* version fd9427135b : ouverture immédiate depuis le cache, la page se recharge ou propose la mise à jour */
+const C='casinolab-fd9427135b',V='fd9427135b',F=['manifest.webmanifest','icone-180.png','icone-192.png','icone-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(async c=>{
  /* la page livrée doit être celle de cette version ; sinon l'installation échoue et sera retentée */
  let ok=false;for(const u of ['./?v='+V,'./']){const r=await fetch(u,{cache:'reload'});if(r.ok&&(await r.clone().text()).includes(V)){await c.put('./',new Response(await r.blob(),{headers:{'content-type':'text/html; charset=utf-8'}}));ok=true;break}}

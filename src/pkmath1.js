@@ -14,6 +14,8 @@ const kPot=l=>`<div class="kpot">${l.map(([a,b])=>`<span><small>${a}</small><b>$
 /* probabilités exactes d’outs */
 const kP1=(o,n=47)=>o/n;
 const kP2=o=>1-(47-o)*(46-o)/(47*46);
+/* « 17 coups avec une paire servie » : 2 brelans, 15 ratés */
+const k17=(a='brelans',b='ratés')=>`<div class="k17" role="img" aria-label="Sur 17 coups : 2 fois ${a}, 15 fois ${b}"><div>${[...Array(17)].map((_,i)=>`<i${i<2?' class="on"':''}></i>`).join('')}</div><p><span><i class="on"></i><b>2</b> ${a}</span><span><i></i><b>15</b> ${b}</span></p></div>`;
 const kPc=(x,d=1)=>fm(x*100,d)+' %';
 const kNeed=(P,B,C=B)=>C/(P+B+C);
 const kOutsTable=()=>pTab(['Outs','1 carte (flop → turn)','1 carte (turn → river)','2 cartes (flop → river)','Règle du 2 / du 4','Cote (turn → river)'],
@@ -123,7 +125,7 @@ ${kSit({t:'Le piège du double comptage',h:'Kh Qh',b:'Jh 9c 2h',q:'Combien d’o
  quiz:['kx_drawtype','kx_drawtype','kx_outsdeal','kx_dirty'],go:[['Outil : cotes et outs','pktool:odds'],['Entraînement : outs','drill:outs']]},
 
 {id:'k04',t:'Des outs à la probabilité : calcul exact et règle du 2 et du 4',min:15,body:()=>{kN=0;return`
-${pObj(['Transformer un nombre d’outs en probabilité exacte','Comprendre d’où vient la règle du 2 et du 4 et quand elle se trompe','Savoir quand compter une carte et quand en compter deux'])}
+${pObj(['Transformer un nombre d’outs en probabilité exacte','Comprendre d’où vient la règle du 2 et du 4 et quand elle se trompe','Savoir quand compter une carte et quand en compter deux','Connaître la chance de toucher un brelan avec une paire servie'])}
 <h3>1. Une seule carte à venir</h3>
 <p>Au turn, il reste 46 cartes inconnues et une seule va tomber. Avec <b>o</b> outs, la probabilité de toucher est simplement <b>o ÷ 46</b>. Au flop, pour le turn seulement : <b>o ÷ 47</b>.</p>
 ${pE('Tirage couleur au turn','9 outs ÷ 46 cartes = <b>19,6 %</b>, soit un peu moins d’une fois sur cinq.')}
@@ -137,7 +139,16 @@ ${pW({t:'pourquoi « × 2 » et « × 4 » marchent',idee:'Chaque out représent
 <h3>4. Une carte ou deux ? La question décisive</h3>
 ${pTab(['Situation au flop','Cartes « achetées »','Règle'],[['Vous êtes à tapis (ou l’adversaire l’est)','turn et river','× 4'],['L’adversaire mise, il lui reste des jetons','le turn seulement (il misera encore au turn)','× 2'],['Tout le monde checke au flop','le turn gratuit','—'],['Au turn, face à une mise','la river','× 2']])}
 ${pA('Le cas le plus fréquent d’erreur : au flop, payer une mise avec un tirage couleur en pensant « 35 % » alors qu’on n’a payé que pour le turn (19 %). Au turn, il faudra encore payer pour voir la river.')}
-<h3>5. La table complète</h3>
+<h3>5. Un nombre à connaître par cœur : le brelan avec une paire servie</h3>
+<p>Vous recevez une paire, par exemple ${kc('5s 5d')}. Avant même de voir le flop, quelle est la chance d’y trouver un <b>troisième cinq</b> ?</p>
+<p class="pf"><b>11,8 %</b>, soit environ 1 fois sur 8,5</p>
+<p>Pour le retrouver, on passe encore par le contraire : on calcule la chance de <b>tout rater</b>. Il reste 50 cartes inconnues : 2 cinq, et 48 cartes qui ne sont pas des cinq.</p>
+${kSt(['Première carte du flop : elle rate dans 48 cas sur 50, soit 0,960.','Deuxième carte : 47 sur 49, soit 0,959.','Troisième carte : 46 sur 48, soit 0,958.','Les trois ratent : 0,960 × 0,959 × 0,958 = <b>0,882</b>, donc 88,2 %.','Le contraire : 100 − 88,2 = <b>11,8 %</b>.'])}
+<p>L’image à garder : sur <b>17 coups</b>, vous touchez <b>2 fois</b> et vous ratez <b>15 fois</b>. 2 ÷ 17 = 11,8 %.</p>
+${k17()}
+${pA('Ne confondez pas avec les « 2 outs » du chapitre 3. Ici, trois cartes tombent d’un coup : 11,8 %. Une fois le flop raté, il ne reste qu’une carte à la fois : 2 outs, soit environ 4 % au turn.')}
+<p class="note">Ces 11,8 % comptent aussi les rares fois où vous touchez encore mieux qu’un brelan, un full ou un carré. Ce nombre servira au niveau 2, pour décider de payer avec une petite paire.</p>
+<h3>6. La table complète</h3>
 ${kOutsTable()}
 <h3>Calculateur</h3>
 <div class="panel kcalc"><label>Nombre d’outs : <b id="kOuV">9</b> <input id="kOuN" type="range" min="1" max="21" value="9" style="width:220px"></label><div id="kOuR"></div></div>
@@ -147,6 +158,6 @@ ${kSit({t:'Tapis au flop avec deux bouts',h:'9s 8d',b:'7c 6h 2s',ctx:'Vous êtes
 ${kSit({t:'Gros tirage à tapis',h:'Jh Th',b:'9h 8h 2c',ctx:'15 outs, vous êtes à tapis au flop.',q:'Probabilité de toucher quinte ou couleur d’ici la river ?',s:['Deux briques : 32/47 × 31/46 = 0,6809 × 0,6739 = 0,4588.','Toucher : <b>54,1 %</b>.','Règle du 4 brute : 60 % (trop). Corrigée : 60 − (15 − 8) = 53 %.'],c:'Vous touchez plus d’une fois sur deux.'})}
 ${kSit({t:'La ventrale au flop face à une mise',h:'9s 8d',b:'Jc 7h 2s',ctx:'L’adversaire mise au flop et il lui reste beaucoup de jetons.',q:'Quelle probabilité utiliser pour décider ?',s:['Vous n’achetez que le turn : il misera encore si vous ratez.','4 outs ÷ 47 = <b>8,5 %</b> (règle du 2 : 8 %).','Le 16,5 % « jusqu’à la river » ne s’applique pas : il supposerait que la river est gratuite.'],c:'8,5 % : il faudra une très bonne cote (environ 11 contre 1) pour payer.'})}
 ${kSit({t:'Deux paires possibles',h:'Ah Jc',v:'Ks Kd',b:'Jh 8c 3s 2d',q:'Au turn, combien de cartes vous font gagner, et avec quelle probabilité ?',s:['Les 2 valets restants (brelan) et les 3 as (double paire as-valets) : <b>5 outs</b> (vérifié par le calcul exact).','5 ÷ 44 cartes réellement inconnues ici (on connaît les cartes adverses) = 11,4 %.','En pratique, sans voir les cartes adverses, on divise par 46 : 5 ÷ 46 = <b>10,9 %</b>.'],c:'Environ 11 %, soit à peu près 8 contre 1.'})}
-`},after:()=>kCalcOuts(),keys:['Une carte : outs ÷ 47 (flop) ou ÷ 46 (turn).','Deux cartes : 1 − (47 − o)/47 × (46 − o)/46.','Règle : × 2 pour une carte, × 4 pour deux ; corriger de (o − 8) au-delà de 8 outs.','Face à une mise au flop, on n’achète souvent qu’une carte : × 2.'],
+`},after:()=>kCalcOuts(),keys:['Une carte : outs ÷ 47 (flop) ou ÷ 46 (turn).','Deux cartes : 1 − (47 − o)/47 × (46 − o)/46.','Règle : × 2 pour une carte, × 4 pour deux ; corriger de (o − 8) au-delà de 8 outs.','Paire servie : brelan au flop 11,8 % du temps, 2 fois sur 17.','Face à une mise au flop, on n’achète souvent qu’une carte : × 2.'],
  quiz:['kx_prob','kx_prob','kx_rule','kx_onetwo'],go:[['Outil : cotes et outs','pktool:odds'],['Entraînement : outs','drill:outs']]}
 ]}];
