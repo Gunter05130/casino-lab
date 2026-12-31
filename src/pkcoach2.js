@@ -17,7 +17,7 @@ const coTyp=X=>X.typ||(X.typ=(()=>{const m={};for(const x of X.R.L){const g=m[x.
 const coCombo=X=>X.cmb||(X.cmb=(()=>{const seen=[...X.hole,...X.b],rk=new Set(seen.map(c=>c>>2)),m={};for(const x of X.R.L)m[x.i]=(m[x.i]||0)+x.w;let best=null;for(const i in m){const k=PKCL[i],s=(rk.has(k.hi)?1:0)+(rk.has(k.lo)?1:0)+(k.t==='p'?1.4:k.t==='o'?.8:.2)+(k.hi>=9?.8:0)+(X.hole.some(c=>c>>2===k.hi||c>>2===k.lo)?.6:0);if(!best||s>best.s)best={s,k}}
   const k=best.k,n=r=>4-seen.filter(c=>c>>2===r).length,a=n(k.hi),b=n(k.lo),sv=k.t==='p'?0:[0,1,2,3].filter(s=>!seen.includes(k.hi*4+s)&&!seen.includes(k.lo*4+s)).length;
   return{k,a,b,sv,all:k.t==='p'?a*(a-1)/2:a*b,full:k.t==='p'?6:16,nm:k.t==='p'?k.lab:k.lab.slice(0,2)}})());
-const coPf=X=>{const H=X.H,pos=X.pos,c=X.cls;if(X.st)return null;if(H.nR===0&&H.limp===0&&pos!=='BB'){const w=pkChart(PK_RFI[pos]||PK_RFI.BTN);return{a:w[c]?'r':'f',w}}
+const coPf=X=>{const H=X.H,pos=X.pos,c=X.cls;if(X.st)return null;if(H.nR===0&&H.limp===0&&pos!=='BB'){const w=pkChart((PK.cfg&&PK.cfg.aid==='pklag'?PK_RFI_LAG:PK_RFI)[pos]||PK_RFI.BTN);return{a:w[c]?'r':'f',w}}
   if(H.nR===1&&H.agg>=0){const op=H.ps[H.agg],V=PK_VS[['UTG','HJ'].includes(op.pos)?'E':'L'][pos==='BB'?'BB':pos==='SB'?'SB':'IP'],z=k=>pkChart(V[k]||'')[c];return{a:z(0)||z(1)?'r':z(2)?'c':'f',bl:!z(0)&&z(1)}}
   if(H.nR===2){const z=k=>pkChart(PK_VS3[k])[c];return{a:z(0)||z(1)?'r':z(2)?'c':'f',bl:!z(0)&&z(1)}}return null};
 const COACT={f:'Se coucher',c:'Suivre',r:'Relancer'};

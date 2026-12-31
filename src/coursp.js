@@ -1,5 +1,5 @@
 /* ===================================================================
-   COURS DE POKER : 21 leçons
+   COURS DE POKER
    =================================================================== */
 const pV=(h,b,o={})=>`<div class="yrow ybj"><div><b>${o.v||'Vos cartes'}</b>${pkH(h)}</div>${b?`<div><b>${o.b||'Cartes communes'}</b>${pkH(b)}</div>`:''}</div>${o.t?`<p>${o.t}</p>`:''}`;
 const pDuel=(a,b,bd,ta,tb,c)=>`<div class="yrow ybj"><div><b>Vous</b>${pkH(a)}<p>${ta}</p></div><div><b>Adversaire</b>${pkH(b)}<p>${tb}</p></div><div><b>Cartes communes</b>${pkH(bd)}${c?`<p>${c}</p>`:''}</div></div>`;

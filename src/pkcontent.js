@@ -4,7 +4,7 @@
 const PKLV=['Débutant','Intermédiaire','Tournoi','Avancé'];
 const PKEV={win:['Gagnante à long terme contre des adversaires moyens','evb'],tool:['Outil de décision : améliore vos résultats','evb'],lose:['Perdante : l’erreur à reconnaître et à corriger','evw'],tour:['Spécifique aux tournois','evz'],adv:['Concept avancé : affine une stratégie déjà gagnante','evz']};
 /* backtest de référence : 20 000 mains par champ, moteur de l’application (BB/100 ; IC 95 % ≈ ±15 à ±35) */
-const PKBT={pkabc:[29.7,3.7,14.8],pktag:[25.7,5,26.7],pklag:[41.9,13.1,28.8],pkgto:[18.3,.5,12],pkexploit:[33.6,2.4,20.7],pksss:[16.6,-2.2,1.9],pkrock:[-3.2,-7.4,.9],pkfish:[-125,-141,-119],pklimp:[-.2,-12.4,7.4],pkmaniac:[12.8,14,-5],pkrandom:[-377,-393,-464]};
+const PKBT={pkabc:[40.8,20.4,29.3],pktag:[42.2,17.3,31.5],pklag:[37.6,18.7,31.4],pkgto:[29.1,13.6,12.8],pkexploit:[41.2,14.8,27.7],pksss:[17.2,1.2,5.9],pkrock:[3.6,-5.3,4.3],pkfish:[-100.6,-128.4,-107.9],pklimp:[8.6,-15.3,10.5],pkmaniac:[23.2,-1.1,-33.9],pkrandom:[-383.6,-356.1,-458.1]};
 const PKT=(id,lv,fam,risk,n,o)=>({id,g:'p',lv,fam:PKLV[lv]+' · '+fam,risk,n,ev:'tool',...o});
 const PKTUT=[
 /* ---------------- DÉBUTANT ---------------- */
@@ -31,7 +31,7 @@ PKT('pktag',0,'Styles gagnants',2,'TAG : serré-agressif',{sim:'pktag',ev:'win',
 PKT('pkabc',0,'Styles gagnants',1,'Poker « ABC » : solide, sans bluff',{sim:'pkabc',ev:'win',ex:['odds','winner'],
  sum:'Une version simplifiée du TAG : bonnes mains, mises de valeur, aucun bluff. On mise quand on est devant, on se couche quand on est derrière. Redoutable contre les joueurs récréatifs.',
  steps:['Ouvrez les mêmes mains que le TAG selon votre position.','Ne 3-bettez que pour la valeur (QQ+, AK).','Au flop : misez si vous avez touché (top paire ou mieux), checkez sinon. Continuation bet seulement sur les flops favorables.','Suivez un tirage seulement si la cote du pot le justifie.','Ne bluffez pas : les joueurs faibles suivent trop, le bluff y perd de l’argent.','Face à une grosse relance à la turn ou à la river d’un joueur passif, croyez-le et jetez les mains moyennes.'],
- math:'Contre des adversaires qui suivent trop, la valeur d’un bluff est négative et celle d’une mise de valeur maximale. L’ABC capte cette valeur. Son point faible : contre de bons joueurs, ses mises révèlent trop sa main. Backtest : excellent contre les tables mixtes, plus modeste contre les réguliers.',
+ math:'Contre des adversaires qui suivent trop, la valeur d’un bluff est négative et celle d’une mise de valeur maximale. L’ABC capte cette valeur. Son point faible : contre de bons joueurs, ses mises révèlent trop sa main. Backtest : au niveau du TAG contre les robots de l’application.',
  pro:['Facile à appliquer sans fatigue','Très efficace aux petites limites'],con:['Exploitable par des joueurs qui s’en rendent compte','Laisse de l’argent sur la table contre les joueurs serrés'],verdict:'Idéal aux petites tables récréatives. Ajoutez ensuite les bluffs du TAG.'}),
 PKT('pkodds',0,'Mathématiques',1,'Les cotes du pot',{extra:'oddsT',ex:['odds','ev'],tool:'odds',
  sum:'La règle qui décide si suivre est rentable : comparez ce que vous payez à ce que vous pouvez gagner. Si votre chance de gagner dépasse le prix, suivez.',
@@ -77,7 +77,7 @@ PKT('pktilt',0,'Discipline',1,'Tilt, mental et discipline',{ex:['equityq'],
 PKT('pkfish',0,'Erreurs classiques',4,'La calling station : suivre tout',{sim:'pkfish',ev:'lose',ex:['odds'],
  sum:'Le style le plus répandu chez les débutants : on joue beaucoup de mains et on suit « pour voir », sans jamais relancer. C’est aussi le plus perdant.',
  steps:['Reconnaître : VPIP élevé (plus de 40 %), peu de relances (PFR < 8 %), facteur d’agression bas, va souvent à l’abattage.','Pourquoi ça perd : en suivant, on ne gagne qu’en ayant la meilleure main ; on paie trop de mises sans la cote.','Corriger : jouez moins de mains, relancez plutôt que suivre, et calculez la cote du pot avant chaque suivi.','L’exploiter : misez pour la valeur, gros et souvent ; ne la bluffez jamais.','Dans le Labo, comparez ce style au TAG sur les mêmes cartes.'],
- math:'Backtest de l’application : environ −125 BB/100 en table mixte, contre +26 pour le TAG avec les mêmes cartes. Payer des mises sans la cote coûte, à chaque fois, la différence entre l’équité nécessaire et l’équité réelle multipliée par le pot.',
+ math:'Backtest de l’application : environ −100 BB/100 en table mixte, contre +42 pour le TAG avec les mêmes cartes. Payer des mises sans la cote coûte, à chaque fois, la différence entre l’équité nécessaire et l’équité réelle multipliée par le pot.',
  pro:['Aucun : sinon l’impression de « ne pas se faire bluffer »'],con:['Le style le plus perdant après le jeu au hasard'],verdict:'À fuir pour vous, à rechercher chez vos adversaires.'}),
 PKT('pklimp',0,'Erreurs classiques',3,'Le limpeur : entrer en suivant',{sim:'pklimp',ev:'lose',ex:['rfi'],
  sum:'« Limper », c’est entrer dans le coup en payant simplement la grosse blinde. Cela paraît prudent, mais vous renoncez à gagner le pot tout de suite et invitez tout le monde.',
@@ -92,7 +92,7 @@ PKT('pkslow',0,'Erreurs classiques',3,'Le slowplay excessif',{ex:['texture'],
 PKT('pkrock',0,'Erreurs classiques',2,'Le roc : trop serré, trop passif',{sim:'pkrock',ev:'lose',ex:['reads'],
  sum:'Le roc (ou « nit ») ne joue que les très grosses mains et les joue souvent passivement. Il perd peu par coup, mais paie les blindes sans compenser.',
  steps:['Reconnaître : VPIP sous 12-15 %, rarement à l’abattage, relance quasi uniquement avec AA-QQ, AK.','Pourquoi ça perd (ou gagne peu) : les blindes coûtent 1,5 BB par tour ; avec si peu de mains jouées et peu de valeur extraite, on ne les rentabilise pas.','Corriger : ouvrez plus large en position (CO, BTN), volez les blindes, misez vos mains moyennes pour la valeur.','L’exploiter : volez ses blindes sans cesse, et couchez-vous quand il relance ou mise gros.'],
- math:'Backtest : entre −7 et +1 BB/100 selon la table. Même ultra-serré, on paie 1,5 BB de blindes par tour de table, soit 25 BB toutes les 100 mains à 6 joueurs : il faut les regagner.',
+ math:'Backtest : entre −5 et +4 BB/100 selon la table. Même ultra-serré, on paie 1,5 BB de blindes par tour de table, soit 25 BB toutes les 100 mains à 6 joueurs : il faut les regagner.',
  pro:['Faible variance','Peu d’erreurs coûteuses'],con:['Gains très faibles ou négatifs','Totalement prévisible'],verdict:'Bonne base de discipline, à ouvrir en fin de parole pour devenir TAG.'}),
 PKT('pkmaniac',0,'Erreurs classiques',5,'Le maniaque : relancer tout',{sim:'pkmaniac',ev:'lose',ex:['reads','odds'],
  sum:'Le maniaque relance et bluffe sans cesse. Il gagne beaucoup de petits pots et met les joueurs prudents en difficulté, mais perd gros contre ceux qui savent l’attendre.',
@@ -102,7 +102,7 @@ PKT('pkmaniac',0,'Erreurs classiques',5,'Le maniaque : relancer tout',{sim:'pkma
 PKT('pkrandom',0,'Erreurs classiques',5,'Jouer au hasard (référence)',{sim:'pkrandom',ev:'lose',ex:['equityq'],
  sum:'Une stratégie de référence qui choisit ses actions au hasard. Elle mesure, par contraste, la valeur de chaque principe : sélection des mains, position, cotes du pot.',
  steps:['Ce n’est pas une stratégie à jouer : c’est le point zéro pour comparer.','Dans le Labo, lancez le TAG, la calling station et « au hasard » sur les mêmes cartes.','Observez : l’écart entre hasard et calling station mesure la valeur de ne pas jeter de l’argent ; l’écart entre calling station et TAG, la valeur de la sélection et de l’agressivité.'],
- math:'Backtest : environ −380 à −460 BB/100. Au poker, l’argent ne disparaît pas : ce que perd un joueur, les autres le gagnent (moins la commission du casino, le « rake », que cette simulation ne prélève pas).',
+ math:'Backtest : environ −360 à −460 BB/100. Au poker, l’argent ne disparaît pas : ce que perd un joueur, les autres le gagnent (moins la commission du casino, le « rake », que cette simulation ne prélève pas).',
  pro:['Mesure la valeur des décisions'],con:['Perd tout'],verdict:'Référence pédagogique uniquement.'}),
 /* ---------------- INTERMÉDIAIRE ---------------- */
 PKT('pkrfi',1,'Préflop',2,'Ranges d’ouverture par position (RFI)',{extra:'rfiAll',ex:['rfi'],tool:'charts',
@@ -178,8 +178,8 @@ PKT('pkspr',1,'Postflop',3,'SPR : le rapport tapis / pot',{extra:'spr',ex:['spr'
 PKT('pklag',1,'Styles gagnants',4,'LAG : large-agressif',{sim:'pklag',ev:'win',ex:['vsopen','bluffbe'],
  sum:'Jouer plus de mains que le TAG (≈ 28-32 %) avec beaucoup d’agressivité : 3-bets légers, c-bets fréquents, doubles barrels. Très rentable entre de bonnes mains, très coûteux sinon.',
  steps:['Ouvrez plus large en CO et BTN, 3-bettez plus souvent en position.','C-bettez la majorité des flops et doublez au turn avec équité (tirages, overcards).','Utilisez la position : flottez et volez les pots où personne ne montre d’intérêt.','Adaptez-vous : contre une calling station, revenez à un jeu de valeur.','Bankroll plus grosse que pour le TAG : la variance est plus élevée.'],
- math:'Backtest de l’application : le LAG est le style le plus rentable contre les tables mixtes et de réguliers (≈ +13 à +42 BB/100), mais avec un écart-type nettement plus élevé. La pression permanente fait coucher les mains moyennes.',
- pro:['Rentabilité maximale contre des adversaires prudents','Difficile à lire'],con:['Demande un excellent jeu postflop','Grosse variance'],verdict:'Évolution naturelle du TAG pour les joueurs expérimentés.'}),
+ math:'Backtest de l’application : le LAG gagne autant que le TAG (≈ +19 à +38 BB/100, la différence reste dans la marge d’erreur), avec un écart-type plus élevé. La pression permanente fait coucher les mains moyennes.',
+ pro:['Rentable contre des adversaires prudents','Difficile à lire'],con:['Demande un excellent jeu postflop','Grosse variance'],verdict:'Évolution naturelle du TAG pour les joueurs expérimentés.'}),
 PKT('pksmallball',1,'Styles gagnants',3,'Small ball',{ex:['mdf'],
  sum:'Popularisé par Daniel Negreanu : beaucoup de petites mises et de petits pots, en position, pour voir des flops et contrôler le risque. On gagne de nombreux petits pots et on évite les tapis sans monstre.',
  steps:['Ouvertures petites (2 à 2,2 BB), plus de mains jouées en position.','C-bets petits (⅓ du pot) et fréquents.','Lire les adversaires pour abandonner tôt quand on est battu.','Réservez les gros pots aux très grosses mains.','Très adapté aux tournois avec tapis profonds.'],
@@ -270,7 +270,7 @@ PKT('pkeqreal',3,'Théorie des jeux',3,'Équité réalisée',{ex:['equityq'],
 PKT('pkexploit',3,'Exploitation',3,'Le jeu exploitant',{sim:'pkexploit',ev:'win',ex:['reads'],
  sum:'Dévier de l’équilibre pour profiter des erreurs précises d’un adversaire : bluffer celui qui se couche trop, miser la valeur contre celui qui suit trop, piéger l’agressif.',
  steps:['Identifiez la fuite : suit trop ? Se couche trop ? Bluffe trop ?','Calling station : supprimez les bluffs, augmentez taille et fréquence des mises de valeur.','Joueur qui abandonne souvent aux c-bets : c-bettez 100 % et bluffez plus.','Agresseur : check-call plus souvent avec les mains fortes, laissez-le bluffer.','Roc : volez ses blindes, couchez-vous face à ses relances.','Revenez à une stratégie équilibrée quand vous ne savez pas.'],
- math:'Le profil « exploitant » de l’application lit les statistiques des bots (sans voir leurs cartes ni leur stratégie) et ajuste ses seuils. Backtest : meilleur que le TAG standard contre les tables mixtes, où les erreurs à exploiter sont nombreuses.',
+ math:'Le profil « exploitant » de l’application lit les statistiques des bots (sans voir leurs cartes ni leur stratégie) et ajuste ses seuils. Backtest : au niveau du TAG contre les robots de l’application, à la marge d’erreur près. L’écart se creuse surtout contre de vrais joueurs qui répètent la même erreur.',
  pro:['Gains maximaux contre les joueurs faibles'],con:['Exploitable en retour si l’adversaire s’adapte'],verdict:'La stratégie de gain réelle aux petites limites.'}),
 PKT('pkakq',3,'Théorie des jeux',3,'Le jeu AKQ (modèle jouet)',{ex:['bluffratio'],
  sum:'Un modèle simplifié pour comprendre le bluff optimal : trois cartes (A, K, Q), chacun en reçoit une, un seul tour de mise. On y retrouve exactement les fréquences théoriques.',
@@ -295,7 +295,7 @@ const PKHANDS=[['Quinte flush royale','As Ks Qs Js Ts','0,003 %'],['Quinte flush
 function pkExtra(t){const x=t.extra;if(!x)return'';
   if(x==='hands')return`<h3>Les 10 combinaisons</h3><div class="scroll"><table><thead><tr><th>Main</th><th>Exemple</th><th>Fréquence sur 7 cartes</th></tr></thead><tbody>${PKHANDS.map(([n,c,p])=>`<tr><td><b>${n}</b></td><td><div class="cards pkmini">${pkCardsH(pkParseCards(c))}</div></td><td>${p}</td></tr>`).join('')}</tbody></table></div>`;
   if(x==='skl')return`<h3>Les groupes de Sklansky</h3>${pkChartView('skl')}`;
-  if(x==='rfi')return`<h3>Exemple : range d’ouverture au cutoff</h3>${pkChartView('rfi:CO')}<p class="note">Toutes les positions sont dans l’onglet Poker → Outils → Tableaux préflop.</p>`;
+  if(x==='rfi')return`<h3>Exemple : range d’ouverture au cutoff</h3>${pkChartView('rfi:CO')}<p class="note">Toutes les places, les astuces pour retenir et les quiz sont dans Poker → Outils → Fiche des mains.</p>`;
   if(x==='rfiAll')return`<h3>Les ranges d’ouverture</h3><div class="grid2" style="gap:12px">${['UTG','HJ','CO','BTN'].map(p=>{const w=pkChart(PK_RFI[p]);return`<div><h4>${PKPOSN[p]} : ${pkPct(pkRangePct(w))}</h4>${pkGrid(pkWCol(w,'#2c9a50'),{small:true})}</div>`}).join('')}</div>`;
   if(x==='vs')return`<h3>Face à une ouverture CO/BTN, depuis la grosse blinde</h3>${pkChartView('vs:L:BB')}`;
   if(x==='vs3')return`<h3>Face à un 3-bet</h3>${pkChartView('vs3')}`;
@@ -319,8 +319,9 @@ function pkTutoHTML(t){const E=PKEV[t.ev]||PKEV.tool;
    <div class="grid2" style="gap:12px"><div><h3>Points forts</h3><ul>${t.pro.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>Limites et risques</h3><ul>${t.con.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
    <div class="verdict"><b>Verdict.</b> ${esc(t.verdict)}</div>
    <div class="panel ex" id="exBox"></div>
-   <div class="row">${t.sim?`<button class="pri" data-pkgo="labo:${t.sim}">Tester dans le Labo</button><button data-pkgo="table:${t.sim}">${PKAIDS.includes(t.sim)?'Jouer avec cette stratégie comme aide':'Affronter ce style à la table'}</button>`:''}${t.tool?`<button data-pkgo="tool:${t.tool}">Ouvrir l’outil</button>`:''}<button data-pkgo="table:">Jouer au poker</button></div>`}
+   <div class="row">${t.sim?`<button class="pri" data-pkgo="labo:${t.sim}">Tester dans le Labo</button><button data-pkgo="table:${t.sim}">${PKAIDS.includes(t.sim)?'Jouer avec cette stratégie comme aide':'Affronter ce style à la table'}</button>`:''}${FQM[t.id]?`<button data-pkgo="fiche:${t.id}">Ses mains, place par place</button>`:''}${t.tool?`<button data-pkgo="tool:${t.tool}">Ouvrir l’outil</button>`:''}<button data-pkgo="table:">Jouer au poker</button></div>`}
 function pkGo(b){const [k,v]=b.dataset.pkgo.split(':');
+  if(k==='fiche')return fqOpenAt(v);
   if(k==='labo'){L0.game='p';LP.sel=new Set(v==='pktag'?['pktag','pkabc','pklag','pkfish']:['pktag',v]);location.hash='#labo';labRenderList();return}
   if(!PK.cfg)pkCfgLoad();
   if(k==='table'){if(v&&PKAIDS.includes(v)){PK.cfg.aid=v;PK.cfg.coM='show';coCfg();if(!PK.cfg.co.includes('conseil'))PK.cfg.co.push('conseil')}else if(v&&!PK.T){PK.cfg.field='custom';PK.cfg.custom=[v,v,'pktag','pkrock','pklag'];PK.cfg.nb=Math.max(PK.cfg.nb,2)}pkSave();PK.view='table'}

@@ -138,10 +138,10 @@ function pkPre(H,i,S,o,rnd){const p=H.ps[i],cls=pkCls(p.hole[0],p.hole[1]),bb=H.
     if(top(S.three/3.5))return R(o.toCall/p.st>.35?o.maxTo:H.cur*2.3,'relance encore avec ses meilleures mains');if(top(S.call/2.2)||o.toCall<=bb)return C('suit la sur-relance');return F('se couche face à la sur-relance')}
   /* stratégies à tableaux */
   const widen=S.wide||0;
-  if(nR===0){if(H.limp===0){const key=widen?{UTG:'HJ',HJ:'CO',CO:'BTN',BTN:'BTN',SB:'BTN',BB:'BB'}[pos]:pos;
+  if(nR===0){if(H.limp===0){
       if(pos==='BB')return C('tout le monde a limpé ou s’est couché : check');
-      const ok=key==='BTN'&&widen?top(.58):inR(PK_RFI[key]||PK_RFI.BTN)||(H.n===2&&top(.8));
-      return ok?R(openTo,`main dans la range d’ouverture ${pos} (${fm(pkRangePct(pkChart(PK_RFI[key]||PK_RFI.BTN))*100,0)} % des mains)`):F(`hors de la range d’ouverture ${pos}`)}
+      const L=widen?PK_RFI_LAG:PK_RFI,rg=L[pos]||L.BTN,ok=inR(rg)||(H.n===2&&top(.8));
+      return ok?R(openTo,`main dans la range d’ouverture ${pos} (${fm(pkRangePct(pkChart(rg))*100,0)} % des mains)`):F(`hors de la range d’ouverture ${pos}`)}
     const iso=(widen?1.3:1)*pkRangePct(pkChart(PK_RFI[pos==='BB'?'CO':pos==='SB'?'CO':pos]||PK_RFI.CO))*.6;
     if(top(iso))return R((3+H.limp)*bb,`isole ${H.limp} limpeur${H.limp>1?'s':''} avec le top ${fm(iso*100,0)} %`);
     if(pos==='BB')return C('check derrière les limpeurs');
@@ -155,7 +155,7 @@ function pkPre(H,i,S,o,rnd){const p=H.ps[i],cls=pkCls(p.hole[0],p.hole[1]),bb=H.
     const size=(rel==='IP'?3:3.8)*H.cur+callers*H.cur;
     if(v3||b3||lag3)return R(size,v3?'3-bet pour la valeur':b3?`3-bet bluff (${opener.pos} ouvre, main avec bloqueur ou jouable)`:'3-bet large (style LAG)');
     if(V[2]&&inR(V[2])&&!(big&&PKCL[cls].t!=='p'&&!top(.08)))return C(callers?'suit en multijoueur (main qui joue bien)':'suit l’ouverture : main jouable');
-    if(pos==='BB'&&o.toCall<=bb*1.6&&top(.45))return C('défend la grosse blinde (très bonne cote)');
+    if(pos==='BB'&&o.toCall<=bb*1.05&&top(grp==='E'?.45:.7))return C('défend la grosse blinde contre une relance minimale (très bonne cote)');
     return F(`hors des ranges de défense contre ${opener.pos}`)}
   const iWas=H.agg!==i&&p.acts[0].some(a=>a==='r'||a==='b');
   if(nR===2){const ip=H.n===2?i===0:pkPosRel(H,i,H.agg);const v4=inR(PK_VS3[0]),b4=S.b3&&inR(PK_VS3[1])&&(S.gto?rnd()<.5:true);

@@ -85,6 +85,10 @@ const PK_RFI={UTG:'22+, A2s+, KTs+, QTs+, JTs, T9s, 98s, AJo+, KQo',HJ:'22+, A2s
   CO:'22+, A2s+, K6s+, Q8s+, J8s+, T8s+, 97s+, 86s+, 75s+, 65s, 54s, A8o+, KTo+, QTo+, JTo',
   BTN:'22+, A2s+, K2s+, Q4s+, J6s+, T6s+, 96s+, 85s+, 74s+, 64s+, 53s+, 43s, A2o+, K8o+, Q9o+, J9o+, T8o+, 98o, 87o',
   SB:'22+, A2s+, K2s+, Q5s+, J7s+, T7s+, 96s+, 85s+, 75s+, 64s+, 54s, A2o+, K9o+, Q9o+, J9o+, T9o'};
+/* style LAG : le tableau du TAG, une place plus loin ; au bouton, son propre tableau */
+const PK_RFI_LAG={UTG:PK_RFI.HJ,HJ:PK_RFI.CO,CO:PK_RFI.BTN,BTN:'22+, A2s+, K2s+, Q2s+, J4s+, T6s+, 95s+, 84s+, 74s+, 63s+, 53s+, 43s, A2o+, K5o+, Q8o+, J8o+, T8o+, 97o+, 87o, 76o',SB:PK_RFI.BTN};
+/* table de 9 joueurs : trois places de plus au début ; ensuite, les mêmes tableaux qu'à 6 */
+const PK_RFI9={UTG:'55+, A9s+, KTs+, QTs+, JTs, AQo+',UTG1:'44+, A8s+, KTs+, QTs+, JTs, AJo+',MP:'22+, A5s+, KTs+, QTs+, JTs, T9s, AJo+'};
 /* face à une ouverture : [3-bet valeur, 3-bet bluff, suivre] selon la position de l'ouvreur (E = UTG/HJ, L = CO/BTN/SB) et la nôtre (IP, SB, BB) */
 const PK_VS={E:{IP:['QQ+, AKs, AKo','A5s-A4s','22-JJ, AQs-ATs, KQs-KJs, QJs, JTs, T9s, 98s, AQo'],SB:['QQ+, AKs, AKo','A5s','JJ-99, AQs, AJs, KQs'],BB:['QQ+, AKs, AKo','A5s-A3s','22-JJ, A2s-AQs, K9s+, Q9s+, J9s+, T8s+, 97s+, 87s, 76s, 65s, 54s, AJo-AQo, KJo+, QJo']},
   L:{IP:['TT+, AQs+, AKo, AQo','A5s-A2s, K9s, 76s, 65s','22-99, AJs-A6s, KTs+, QTs+, J9s+, T9s, 98s, 87s, AJo, KQo'],SB:['99+, ATs+, KQs, AJo+, KQo','A5s-A2s, K9s-KTs, QTs, JTs, 76s, 65s',''],
