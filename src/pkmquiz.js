@@ -220,6 +220,8 @@ function kCalcEV(){kBind(['kEvP','kEvB','kEvE'],()=>{const P=kNum('kEvP'),B=kNum
 
 /* ---------- navigation : ouvrir un chapitre ou un outil ---------- */
 function kNav(h){
+ if(h.startsWith('lecon:')){const id=h.slice(6);for(const g in LEARN)LEARN[g].forEach((l,i)=>{if(l.L.some(x=>x.id===id)){LN.g=g;LN.lv=i;LN.cur=id}});if(location.hash==='#apprendre')lnRender();else location.hash='#apprendre';scrollTo(0,0);return true}
+ if(h.startsWith('mcours:')){const id=h.slice(7);for(const[t,C]of[['cours',MCOURS],['proba',PCOURS],['poker',KCOURS]]){const lv=C.findIndex(l=>l.L.some(x=>x.id===id));if(lv>=0){mSwitch(t);MM.lv=lv;MM.cur=id}}if(location.hash==='#maths')mShow();else location.hash='#maths';scrollTo(0,0);return true}
  if(h.startsWith('kmath:')){const id=h.slice(6);mSwitch('poker');const lv=KCOURS.findIndex(l=>l.L.some(x=>x.id===id));if(lv>=0){MM.lv=lv;MM.cur=id}if(location.hash==='#maths')mShow();else location.hash='#maths';scrollTo(0,0);return true}
  if(h.startsWith('pkcoach:')){const [,k,m]=h.split(':'),P=COPRE.find(p=>p[0]===k);if(!PK.cfg)pkCfgLoad();coCfg();if(P)PK.cfg.co=[...P[3]];PK.cfg.coM=m||'quiz';coCfg();pkSave();PK.view='table';if(PK.T&&PK.H&&!PK.H.done)coRefresh();if(location.hash==='#poker')pkShow();else location.hash='#poker';scrollTo(0,0);return true}
  if(h.startsWith('pktool:')){if(!PK.cfg)pkCfgLoad();PK.view='tools';PK.tool=h.slice(7);if(location.hash==='#poker')pkShow();else location.hash='#poker';scrollTo(0,0);return true}

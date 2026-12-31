@@ -282,7 +282,8 @@ const GLOSS={r:[['Cylindre','la roue où tourne la bille'],['Tapis','la grille o
 /* état et rendu */
 const LN={g:'r',lv:0,cur:null,done:{},Q:null};
 const lvOf=(g,lv)=>LEARN[g][lv];
-function lessonsOf(g,lv){const L=lvOf(g,lv).L;return[...L,{id:g+(lv+1)+'z',t:'Bilan du niveau',min:5,bilan:true,body:()=>`<p>Huit questions tirées au hasard dans les leçons du niveau ${lvOf(g,lv).n.toLowerCase()}. Réussissez-en au moins 6 pour valider le niveau.</p>`,keys:null,quiz:null}]}
+/* chaque niveau se termine par un bilan : toutes les cartes du niveau, puis douze questions graduées */
+function lessonsOf(g,lv){const l=lvOf(g,lv);return[...l.L,{id:g+(lv+1)+'z',t:'Bilan du niveau',min:8,bilan:true,lead:`Tout ce que vous devez savoir par cœur au niveau ${l.n.toLowerCase()}, puis douze questions de difficulté croissante. Neuf bonnes réponses valident le niveau.`,s:()=>[],coeur:l.L.flatMap(x=>x.coeur||[]),quiz:null}]}
 const isDone=id=>(LN.done[id]||0)>=(id.endsWith('z')?.75:.66);
 function lnLevels(){$('#lnLv').innerHTML=LEARN[LN.g].map((l,i)=>{const ls=lessonsOf(LN.g,i),d=ls.filter(x=>isDone(x.id)).length;return`<button data-lv="${i}" class="${i===LN.lv?'on':''}">${l.n} <small>${d}/${ls.length}</small></button>`}).join('');
   $$('#lnGame button').forEach(b=>b.classList.toggle('on',b.dataset.g===LN.g))}
@@ -291,31 +292,11 @@ function lnList(){const ls=lessonsOf(LN.g,LN.lv);if(!ls.find(x=>x.id===LN.cur))L
   $('#lnProg').innerHTML=`<div class="row between"><span class="note">Progression ${{r:'roulette',b:'blackjack',p:'poker'}[LN.g]}</span><b>${dn} / ${tot}</b></div><div class="tr"><div class="fl" style="width:${dn/tot*100}%"></div></div>`;
   $('#lnList').innerHTML=ls.map((x,i)=>`<button class="sitem${x.id===LN.cur?' on':''}" data-id="${x.id}">${x.bilan?'★':i+1}. ${esc(x.t)}<small>${x.min} min${isDone(x.id)?' · ✓ validée':LN.done[x.id]!=null?' · à revoir':''}</small><span class="lnck">${isDone(x.id)?'✓':''}</span></button>`).join('');
   $('#lnGloss').innerHTML=`<summary>Lexique ${{r:'de la roulette',b:'du blackjack',p:'du poker'}[LN.g]}</summary><dl>${GLOSS[LN.g].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`}
-function lnRender(){lnLevels();lnList();const ls=lessonsOf(LN.g,LN.lv),i=ls.findIndex(x=>x.id===LN.cur),x=ls[i],lv=lvOf(LN.g,LN.lv);let body;
-  try{body=x.body()}catch(e){body=`<p class="neg">Erreur d’affichage : ${esc(e.message)}</p>`}
-  const go=(x.go||[]).map(([l,h])=>`<button class="sm" data-go="${h}">${l}</button>`).join('');
-  $('#lnBody').innerHTML=`<div class="row between"><span class="tag">${{r:'Roulette',b:'Blackjack',p:'Poker'}[LN.g]} · ${lv.n}</span><span class="note">Leçon ${i+1} sur ${ls.length} · ${x.min} min</span></div>
-   <h2 style="margin-top:8px">${esc(x.t)}</h2><div class="lsn">${body}</div>${x.keys?keyBox(x.keys):''}<div class="panel ex lsn" id="lnQuiz"></div>
-   ${go?`<div class="row">${go}</div>`:''}<div class="row between" style="margin-top:14px"><button data-nav="-1"${i===0&&LN.lv===0?' disabled':''}>← Précédente</button><button class="pri" data-nav="1"${i===ls.length-1&&LN.lv===2?' disabled':''}>Suivante →</button></div>`;
-  lnQuizNew(x)}
-function lnQuizNew(x){const ls=lessonsOf(LN.g,LN.lv);let qs=x.bilan?mix(ls.filter(y=>!y.bilan).flatMap(y=>y.quiz)).slice(0,8):x.quiz;
-  const norm=q=>{try{q=typeof q==='function'?q():q;return q.kind?q:{q:q.q,kind:'choice',choices:q.c.map((l,i)=>({v:String(i),l})),ans:String(q.c.indexOf(q.a)),exp:q.e}}catch(e){return null}};
-  LN.Q={x,list:qs.map(norm).filter(Boolean),i:0,ok:0,done:false};lnQuiz()}
-function lnQuiz(){const Q=LN.Q,b=$('#lnQuiz');if(!Q||!b)return;const n=Q.list.length;
-  if(Q.i>=n){const r=Q.ok/n,id=Q.x.id,prev=LN.done[id];LN.done[id]=Math.max(prev||0,r);store.set('learn',LN.done);const ok=isDone(id);
-    b.innerHTML=`<h3 style="margin:0 0 6px">Résultat : ${Q.ok} / ${n}</h3><p>${ok?`<span class="pos"><b>${Q.x.bilan?'Niveau validé.':'Leçon validée.'}</b></span> ${Q.x.bilan?'Vous pouvez passer au niveau suivant.':'Passez à la leçon suivante.'}`:`<span class="neg"><b>Pas encore.</b></span> Relisez la leçon et réessayez : les questions changent à chaque fois.`}</p><button id="lnRe" class="sm">Refaire le quiz</button>`;
-    $('#lnRe').onclick=()=>lnQuizNew(Q.x);lnLevels();lnList();return}
-  const x=Q.list[Q.i];
-  b.innerHTML=`<div class="row between"><h3 style="margin:0">${Q.x.bilan?'Bilan':'Quiz'} · question ${Q.i+1} sur ${n}</h3><span class="note">${Q.ok} bonne${Q.ok>1?'s':''} réponse${Q.ok>1?'s':''}</span></div>${x.q.startsWith('<')?x.q:`<p>${x.q}</p>`}
-   ${x.kind==='num'?`<div class="row"><input id="lnIn" inputmode="decimal" style="max-width:180px" placeholder="Votre réponse" aria-label="Votre réponse"><button id="lnChk" class="pri">Vérifier</button></div>`:`<div class="row">${x.choices.map(c=>`<button class="lnC" data-v="${esc(c.v)}">${esc(c.l)}</button>`).join('')}</div>`}
-   <div class="fb" id="lnFb" aria-live="polite"></div><button id="lnNext" class="sm" hidden>${Q.i<n-1?'Question suivante':'Voir le résultat'}</button>`;
-  const check=v=>{if(Q.done)return;const ok=x.kind==='num'?Math.abs(v-x.ans)<=(x.tol||0)+1e-9:v===x.ans;Q.done=true;if(ok)Q.ok++;
-    if(x.kind!=='num')b.querySelectorAll('.lnC').forEach(c=>{c.disabled=true;if(c.dataset.v===x.ans)c.classList.add('pri')});
-    $('#lnFb').innerHTML=`<span class="${ok?'pos':'neg'}"><b>${ok?'Exact.':'Pas tout à fait.'}</b></span> ${x.exp}`;$('#lnNext').hidden=false;$('#lnNext').focus()};
-  if(x.kind==='num'){const go=()=>{const v=parseFloat(String($('#lnIn').value).replace(/\s/g,'').replace(',','.').replace('−','-'));if(Number.isFinite(v))check(v);else $('#lnFb').textContent='Entrez un nombre.'};
-    $('#lnChk').onclick=go;$('#lnIn').onkeydown=e=>{if(e.key==='Enter')go()}}
-  else b.querySelectorAll('.lnC').forEach(c=>c.onclick=()=>check(c.dataset.v));
-  $('#lnNext').onclick=()=>{Q.i++;Q.done=false;lnQuiz()}}
+function lnRender(){lnLevels();lnList();const ls=lessonsOf(LN.g,LN.lv),i=ls.findIndex(x=>x.id===LN.cur),x=ls[i],lv=lvOf(LN.g,LN.lv),b=$('#lnBody');
+  b.classList.add('cl');b.innerHTML=clHTML(x,{g:{r:'Roulette',b:'Blackjack',p:'Poker'}[LN.g],n:lv.n,w:'Leçon',i:i+1,N:ls.length,pre:'lnS',quiz:'lnQuiz',first:i===0&&LN.lv===0,last:i===ls.length-1&&LN.lv===LEARN[LN.g].length-1});ceNb(b);lnQuizNew(x)}
+function lnQuizNew(x){const ls=lessonsOf(LN.g,LN.lv),T=[...$('#lnBody').querySelectorAll('.ys>h3')].map(h=>h.lastChild.textContent),seuil=x.bilan?.75:.66;
+  clQuiz({box:$('#lnQuiz'),pre:'lnS',bilan:x.bilan,seuil,sec:p=>T[p-1]||'',list:qBuild(x.bilan?qAll(ls):x.quiz,x.bilan?{1:3,2:6,3:3}:QN),redo:()=>lnQuizNew(x),
+   done:r=>{LN.done[x.id]=Math.max(LN.done[x.id]||0,r);store.set('learn',LN.done);lnLevels();lnList();return r>=seuil}})}
 function initLearn(){LN.done=store.get('learn',{});
   $('#lnGame').onclick=e=>{const b=e.target.closest('button');if(!b)return;LN.g=b.dataset.g;LN.lv=0;LN.cur=null;lnRender()};
   $('#lnLv').onclick=e=>{const b=e.target.closest('button');if(!b)return;LN.lv=+b.dataset.lv;LN.cur=null;lnRender()};
