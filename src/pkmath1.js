@@ -7,7 +7,7 @@ const kc=s=>String(s).split(/\s+/).filter(Boolean).map(x=>{const r=x.slice(0,-1)
 /* bloc « mise en situation » : cartes, contexte, question, solution pas à pas */
 const kSit=o=>{kN++;const cards=[o.h?`<div><div class="note">${o.hl||'Vous'}</div>${pkH(o.h)}</div>`:'',o.v?`<div><div class="note">${o.vl||'Adversaire'}</div>${pkH(o.v)}</div>`:'',o.b?`<div><div class="note">${o.bl||'Board'}</div>${pkH(o.b)}</div>`:''].join('');
  return`<div class="ksit"><div class="ksh"><span class="ksn">Mise en situation ${kN}</span>${o.t?`<span class="kst">${o.t}</span>`:''}</div>
- ${cards?`<div class="row kscards">${cards}</div>`:''}${o.ctx?`<div class="ksctx">${o.ctx}</div>`:''}<p class="ksq">❓ ${o.q}</p>
+ ${cards?`<div class="row kscards">${cards}</div>`:''}${o.ctx?`<div class="ksctx">${o.ctx}</div>`:''}<p class="ksq">${o.q}</p>
  <details><summary>Réfléchissez d’abord, puis voyez la solution pas à pas</summary><div>${kSt(o.s)}${o.c?`<p class="kscl"><b>Conclusion.</b> ${o.c}</p>`:''}</div></details></div>`};
 /* tableau « situation de jeu » : pot, mise, à payer */
 const kPot=l=>`<div class="kpot">${l.map(([a,b])=>`<span><small>${a}</small><b>${b}</b></span>`).join('')}</div>`;

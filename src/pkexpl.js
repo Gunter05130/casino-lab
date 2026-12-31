@@ -213,6 +213,10 @@ conseil:X=>{const d=PK.lastAdv,S=PSTRAT[PK.cfg.aid],P=S.P,rd=S.pre==='rand',pc0=
 };
 
 /* ---------- la page ---------- */
+/* la version de tête, avant le flop, sur la main en cours */
+const ceTete=X=>{const T=coTete(X),d=Math.abs(T.est-X.eqU*100),g=T.est>X.need*100,ok=g===(X.eqU>X.need);return`<p>Sans calculatrice, quatre petites étapes au plus :</p><div class="ceex">${T.l.map(([a,b,v])=>`<div><span><b>${a}</b><small>${b}</small></span><b>${v}</b></div>`).join('')}<div class="tot"><span>Vos chances, de tête</span><b>≈ ${fm(T.est,0)} %</b></div></div><p>Le calcul complet donne ${cp(X.eqU,1)} : ${d<1?'c’est presque pareil':`${fm(d,0)} point${d>=1.5?'s':''} d’écart`}. Le prix est de ${cp(X.need)}. ${ok?(g?'Dans les deux cas, payer est rentable.':'Dans les deux cas, c’est trop cher.'):'Ici, les deux ne concluent pas pareil : c’est serré, suivez le tableau de votre position.'}</p>`};
+/* pas de « ? » ni de « : » seul en début de ligne */
+function ceNb(d){const w=document.createTreeWalker(d,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode,t=n.data.replace(/ (?=[:;?!»%])/g,'\u00a0').replace(/« /g,'«\u00a0');if(t!==n.data)n.data=t}}
 function ceOpen(id){const K=PK.K;if(!K)return;let d=$('#coEx');if(!d){d=document.createElement('dialog');d.id='coEx';d.className='cex';d.setAttribute('aria-labelledby','ceT');document.body.append(d);
    d.addEventListener('click',e=>{if(e.target===d)return ceClose();const b=e.target.closest('button');if(!b)return;if(b.dataset.x!=null)ceClose();else if(b.dataset.ex)ceOpen(b.dataset.ex);else if(b.dataset.go){ceClose();if(!kNav(b.dataset.go))location.hash=b.dataset.go}});
    d.addEventListener('close',()=>{document.documentElement.classList.remove('cexo');const c=PK.kex&&$(`#pkCo [data-ex="${PK.kex}"]`);c&&c.focus({preventScroll:true})})}
@@ -220,9 +224,9 @@ function ceOpen(id){const K=PK.K;if(!K)return;let d=$('#coEx');if(!d){d=document
   d.innerHTML=`<div class="cexs"><div class="cexb"><span>${PKSTREET[X.st]}${X.C?`, ${cn(X.C)} à payer`:', rien à payer'}</span><button class="cexx" data-x aria-label="Fermer l’explication"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div><header class="cexh">
    <div class="cexc"><div class="cards pkmini">${pkCardsH(X.hole)}</div>${X.b.length?`<u></u><div class="cards pkmini">${pkCardsH(X.b)}</div>`:''}</div>
    <h3 id="ceT" tabindex="-1">${a.n}</h3><div class="cexv">${r.v}</div><p>${E.a}</p></header>
-   <div class="cexm">${E.b}<section class="ces cet"><h4>À la table, en quelques secondes</h4><p>${E.t||r.t}</p></section>
+   <div class="cexm">${E.b}<section class="ces cet"><h4>À la table, en quelques secondes</h4>${coEffN(X)&&(id==='comp'||id==='ev')?ceTete(X):`<p>${E.t||r.t}</p>`}</section>
    <section class="ces"><h4>Les mots à connaître</h4><dl>${E.w.map(([t,x])=>`<div><dt>${t}</dt><dd>${x}</dd></div>`).join('')}</dl></section></div>
-   <footer class="cexf">${pv?`<button data-ex="${pv.id}"><small>Précédent</small>${pv.n}</button>`:''}${nx?`<button data-ex="${nx.id}"><small>Suivant</small>${nx.n}</button>`:''}<button data-go="kmath:${a.c}"><small>Pour aller plus loin</small>Ouvrir le cours</button></footer></div>`;
-  {const w=document.createTreeWalker(d,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode,t=n.data.replace(/ (?=[:;?!»%])/g,'\u00a0').replace(/« /g,'«\u00a0');if(t!==n.data)n.data=t}}
+   <footer class="cexf">${pv?`<button data-ex="${pv.id}"><small>Précédent</small>${pv.n}</button>`:''}${nx?`<button data-ex="${nx.id}"><small>Suivant</small>${nx.n}</button>`:''}<button data-go="kmath:${coEffN(X)&&['comp','ev','eqr'].includes(id)?'k22':a.c}"><small>Pour aller plus loin</small>Ouvrir le cours</button></footer></div>`;
+  ceNb(d);
   if(!d.open){document.documentElement.classList.add('cexo');d.showModal()}d.firstElementChild.scrollTop=0;$('#ceT').focus({preventScroll:true})}
 function ceClose(){const d=$('#coEx');if(d&&d.open)d.close()}

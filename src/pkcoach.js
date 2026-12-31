@@ -37,6 +37,16 @@ function coRealL(H,i,agg){const k=PKCL[pkCls(...H.ps[i].hole)],ip=agg>=0&&pkPosR
   if(k.hi===12&&k.lo>=9)l.push(['As avec une grosse carte',.1,'Quand l’as ou l’autre carte tombe, vous avez souvent la meilleure paire.']);
   l.push(ip?['Vous parlez après le relanceur',.08,'Vous voyez ce qu’il fait avant de décider. Vous abandonnez moins à tort.']:['Vous ne parlez pas en dernier',-.06,'Vous décidez sans savoir ce qui va suivre. Il pourra vous faire abandonner une main gagnante.']);return l}
 const coReal=(H,i,agg)=>Math.min(1.05,coRealL(H,i,agg).reduce((s,x)=>s+x[1],0));
+/* la même estimation, de tête : échelle de mains, ajustement, adversaires, part encaissée */
+const COLAD=[[70,'Paire de dix ou mieux'],[60,'As-roi, as-dame'],[50,'Paire de six à neuf, as-valet, as-dix'],[40,'Petite paire, as faible, deux cartes de dix à roi'],[35,'Autres mains assorties'],[30,'Tout le reste']];
+const coLad=k=>k.t==='p'?(k.hi>=8?0:k.hi>=4?2:3):k.hi===12?(k.lo>=10?1:k.lo>=8?2:3):k.lo>=8?3:k.t==='s'?4:5;
+function coTeteC(k,pct,n,ip){const g=coLad(k),b=COLAD[g][0],adj=pct<.1?(b>=50?-10:-5):pct>.3?5:0,m=n<2?1:n===2?2/3:.5,soft=k.t!=='o'||(k.hi===12&&k.lo>=9),r=soft?(ip?1:.9):(ip?.9:.75);return{g,b,adj,n,m,r,soft,ip,raw:(b+adj)*m,est:(b+adj)*m*r}}
+/* application à la main en cours : lignes [intitulé, raison, résultat après cette étape] */
+function coTete(X){const T=coTeteC(PKCL[X.cls],X.R.pct,X.n,X.H.agg>=0&&pkPosRel(X.H,X.i,X.H.agg)),n0=x=>fm(x,0),l=[[ceLab(PKCL[X.cls]),`Marche « ${COLAD[T.g][1].toLowerCase()} »`,n0(T.b)]];let v=T.b;
+  if(T.adj){v+=T.adj;l.push([T.adj<0?'Relanceur très serré':'Relanceur très large',`${sg(T.adj,0)} points`,n0(v)])}
+  if(T.n>1){v*=T.m;l.push([`${T.n} adversaires`,T.n===2?'On garde les deux tiers':'On garde la moitié',n0(v)])}
+  if(!X.allin){v*=T.r;l.push([`${T.soft?'Main facile à jouer':'Cartes dépareillées'}, ${T.ip?'vous parlez après lui':'vous ne parlez pas en dernier'}`,T.r===1?'On garde tout':T.r===.9?'On enlève un dixième':'On enlève un quart',n0(v)])}
+  return{l,est:v}}
 function coCtx(H,oppSel){const i=H.heroI,p=H.ps[i],o=pkOpts(H,i),b=H.board,dead=new Set(p.hole),st=H.street;
   const X={H,i,p,o,b,st,bb:H.bb,hole:p.hole,cls:pkCls(...p.hole),pos:p.pos,P:o.pot,C:o.toCall,F:o.pot+o.toCall,need:o.toCall?o.toCall/(o.pot+o.toCall):0};
   X.opps=H.ps.map((q,j)=>j).filter(j=>j!==i&&!H.ps[j].fold).map(j=>coRange(H,j,dead));X.n=X.opps.length;

@@ -313,13 +313,13 @@ function mLesson(){mLevels();mList();const C=MCS(),L=C[MM.lv].L,i=L.findIndex(x=
   const go=(x.go||[]).map(([l,h])=>`<button class="sm" data-go="${h}">${l}</button>`).join('');const last=MM.lv===C.length-1&&i===L.length-1;
   $('#mBody').innerHTML=`<div class="row between"><span class="tag">${MM.tab==='proba'?'Probabilités':MM.tab==='poker'?'Maths du poker':'Maths du joueur'} · ${C[MM.lv].n}</span><span class="note">Cours ${i+1} sur ${L.length} · ${x.min+(MM.tab==='proba'?2*pWcount(x.id):0)} min</span></div><h2 style="margin-top:8px">${esc(x.t)}</h2><div class="lsn">${body}</div>${x.keys?keyBox(x.keys):''}
    <div class="panel ex lsn" id="mQuiz"></div>${go?`<div class="row">${go}</div>`:''}<div class="row between" style="margin-top:14px"><button data-nav="-1"${i===0&&MM.lv===0?' disabled':''}>← Précédent</button><button class="pri" data-nav="1"${last?' disabled':''}>Suivant →</button></div>`;
-  try{x.after&&x.after()}catch(e){}mQuizNew(x)}
+  try{x.after&&x.after()}catch(e){}mQuizNew(x);if(MM.tab==='poker')ceNb($('#mBody'))}
 function mQuizNew(x){MM.Q={x,list:MM.tab==='proba'?pQuizBuild(x):MM.tab==='poker'?kQuizBuild(x):x.quiz.map(k=>typeof k==='string'?mGen(k):typeof k==='function'?k():k),i:0,ok:0,done:false};mQuiz()}
 function mQuiz(){const Q=MM.Q,b=$('#mQuiz');if(!Q||!b)return;const n=Q.list.length;
   if(Q.i>=n){const r=Q.ok/n,id=Q.x.id;MM.done[id]=Math.max(MM.done[id]||0,r);store.set('mcours',MM.done);
     b.innerHTML=`<h3 style="margin:0 0 6px">Résultat : ${Q.ok} / ${n}</h3><p>${mDone(id)?'<span class="pos"><b>Cours validé.</b></span> Passez au suivant, ou entraînez-vous dans l’onglet Entraînement.':'<span class="neg"><b>Pas encore.</b></span> Relisez le cours et réessayez : les questions changent à chaque fois (70 % pour valider).'}</p><button id="mRe" class="sm">Refaire le quiz</button>`;$('#mRe').onclick=()=>mQuizNew(Q.x);mLevels();mList();return}
   const x=Q.list[Q.i];b.innerHTML=`<div class="row between"><h3 style="margin:0">Quiz · question ${Q.i+1} sur ${n}${x.lvl?` <span class="tag qlv${x.lvl==='Défi'?' qdef':''}">${x.lvl}</span>`:''}</h3><span class="note">${Q.ok} bonne${Q.ok>1?'s':''} réponse${Q.ok>1?'s':''}</span></div>${mQHTML(x,'mq')}<div class="fb" id="mqFb" aria-live="polite"></div><button id="mqNext" class="sm" hidden>${Q.i<n-1?'Question suivante':'Voir le résultat'}</button>`;
-  mBind(b,x,'mq',v=>{if(Q.done)return;Q.done=true;const ok=mOk(x,v);if(ok)Q.ok++;$('#mqFb').innerHTML=`<span class="${ok?'pos':'neg'}"><b>${ok?'Exact.':'Pas tout à fait.'}</b></span> ${x.exp}`;$('#mqNext').hidden=false;$('#mqNext').focus()});
+  if(MM.tab==='poker')ceNb(b);mBind(b,x,'mq',v=>{if(Q.done)return;Q.done=true;const ok=mOk(x,v);if(ok)Q.ok++;$('#mqFb').innerHTML=`<span class="${ok?'pos':'neg'}"><b>${ok?'Exact.':'Pas tout à fait.'}</b></span> ${x.exp}`;if(MM.tab==='poker')ceNb($('#mqFb'));$('#mqNext').hidden=false;$('#mqNext').focus()});
   $('#mqNext').onclick=()=>{Q.i++;Q.done=false;mQuiz()}}
 
 /* ---------- rendu : entraînement ---------- */

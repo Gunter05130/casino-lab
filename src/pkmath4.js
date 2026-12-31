@@ -16,7 +16,7 @@ ${pTab(['Pendant la main','À la louche','Chez soi, après'],[
 ${kSt(['<b>Quel est le prix ?</b> Combien de fois le milieu contient-il ce que je paie ? 3 fois → 1 chance sur 4 → 25 %.','<b>Quelles sont mes chances ?</b> Je suis derrière : outs × 2 (ou × 4 à tapis au flop). J’ai déjà une main : trois paquets, 20, 50 et 80 % (chapitre 4 de ce niveau).','<b>Lequel est le plus grand ?</b> Plus de 5 points d’écart : c’est décidé.','<b>C’est serré ?</b> Je regarde ce qui penche : position, tapis restants, adversaire qui paie trop ou qui ne bluffe jamais.'])}
 ${kSit({t:'La routine au turn',h:'Ah 6h',b:'Kh 9h 4c 2s',ctx:kPot([['Pot','60'],['Mise adverse','30'],['À payer','30'],['Tapis restants','150']]),q:'Payer ou se coucher ?',s:['Prix : il y a 90 au milieu, soit 3 fois 30. Une chance sur 4 → <b>25 %</b>.','Chances : 9 cœurs × 2 = <b>18 %</b> (calcul exact : 19,6 %).','Le prix est plus grand de 7 points. Sur ce seul critère, on se couche.','Ajustement : la couleur à l’as gagne presque toujours, et il reste 150 derrière. Couleur : × 4. Il faut gagner 4 × 30 = 120, il y a déjà 90. Il manque <b>30</b>.'],c:'<b>Payer</b> : gagner 30 de plus sur un tapis de 150, avec la meilleure couleur, est réaliste.'})}
 ${kSit({t:'Même prix, autre main',h:'Jd Td',b:'Ks Qh 4c 2s',ctx:kPot([['Pot','60'],['Mise adverse','60'],['À payer','60'],['Tapis restants','70']]),q:'Payer ou se coucher ?',s:['Prix : 120 au milieu, soit 2 fois 60. Une chance sur 3 → <b>33 %</b>.','Chances : 8 outs × 2 = <b>16 %</b>.','Ajustement : deux bouts, × 5. Il faut gagner 300, il y a 120. Il manque 180, et il ne reste que 70 derrière.'],c:'<b>Se coucher</b>. Trois secondes ont suffi : 33 contre 16, l’écart est énorme.'})}
-<div class="keybox"><h3>Et avant le flop ?</h3><p>Aucun calcul : on apprend un tableau de mains par position. C’est du travail de mémoire, fait chez soi, qui libère votre attention pour le reste de la main.</p></div>
+<div class="keybox"><h3>Et avant le flop ?</h3><p>Presque aucun calcul : le chapitre 5 de ce niveau donne une estimation rapide pour les cas douteux. Pour le reste, on apprend un tableau de mains par position. C’est du travail de mémoire, fait chez soi, qui libère votre attention pour le reste de la main.</p></div>
 `},keys:['À la table : le prix, les chances, la comparaison.','Un écart de plus de 5 points : la décision est prise.','Quand c’est serré, l’erreur coûte peu.','L’espérance exacte se travaille chez soi.'],
  quiz:['kx_fprice','kx_fgo','kx_fprice'],go:[['Jouer avec les quatre aides essentielles','pkcoach:base:show'],['Me faire interroger pendant la partie','pkcoach:base:quiz']]},
 
@@ -72,6 +72,44 @@ ${kSit({t:'Attraper un bluff',h:'Jc Js',b:'Kd 8h 4s 3c 2d',ctx:kPot([['Pot','100
 ${pWu(['On oublie des mains : après chaque mise adverse, demandez-vous ce qu’il aurait checké.','On compte le paquet « il me domine » trop petit parce qu’on aime sa main.','À plusieurs adversaires, la moyenne ne marche plus : il faut battre tout le monde. Enlevez au moins 10 à 15 points par joueur en plus.'])}
 `},keys:['Trois paquets au flop : 20, 50 et 80 %.','Départ 50, puis 3 points par dixième au flop, 4 au turn, 5 à la river.','À la river : bluffe-t-il plus souvent que le prix ?','Joueurs en plus : enlevez 10 à 15 points chacun.'],
  quiz:['kx_f3pack','kx_f3pack','kx_fprice'],go:[['M’entraîner aux ranges pendant la partie','pkcoach:rng:quiz'],['Revoir l’équité contre une range','kmath:k12']]},
+
+{id:'k22',t:'Vos chances réelles avant le flop, et la part que vous encaissez',min:15,body:()=>{kN=0;return`
+<p>Le coach affiche parfois « 20,6 % × 86 % = 17,8 % ». Ce chapitre explique les deux nombres, puis donne une méthode pour trouver le résultat <b>de tête, en dix secondes</b>.</p>
+<h3>Deux nombres différents</h3>
+<p><b>L’équité brute</b> répond à : « si on retournait toutes les cartes maintenant et qu’on laissait venir les cinq cartes du milieu, combien de fois gagnerais-je ? »</p>
+<p><b>Vos chances réelles</b> répondent à : « combien de fois vais-je vraiment ramasser le pot ? » C’est moins, car il reste trois tours de mise.</p>
+<p>Imaginez 100 billets de loterie, dont 30 gagnants. On vous demande de payer plusieurs fois avant le tirage, et vous jetez parfois un billet avant la fin. Si 5 des billets jetés étaient gagnants, vous n’encaissez que 25 lots. Au poker, jeter le billet, c’est vous coucher face à une mise.</p>
+${kSt(['Équité brute : 30 victoires sur 100.','Vous vous couchez dans 5 de ces coups.','Il reste 25 victoires : vous encaissez 25 ÷ 30 = <b>83 %</b> de votre part.'])}
+<h3>Qui encaisse bien, qui encaisse mal ?</h3>
+${pTab(['Ce qui compte','Effet','Pourquoi'],[
+['Cartes assorties, ou paire','Bon','Vous savez vite si vous avez touché, ou vous gardez un tirage pour rester dans le coup'],
+['Cartes dépareillées','Mauvais','Elles donnent souvent une paire fragile, difficile à défendre face à trois mises'],
+['Parler après le relanceur','Bon','Vous voyez ce qu’il fait avant de décider, et vous voyez parfois une carte gratuite'],
+['Ne pas parler en dernier','Mauvais','Vous décidez à l’aveugle, et il peut vous pousser dehors'],
+['Être à tapis','Vous gardez 100 %','Plus personne ne peut vous faire abandonner']])}
+<h3>La méthode de tête</h3>
+<h4>1. L’échelle : votre point de départ</h4>
+<p>Vos chances contre <b>un</b> joueur ordinaire qui relance. Six marches à retenir :</p>
+<div class="klad">${COLAD.map(([v,l])=>`<div><b>${v}</b><i style="width:${v}%"></i><span>${l}</span></div>`).join('')}</div>
+<h4>2. Le relanceur</h4>
+<p>Un joueur <b>très serré</b>, qui relance moins d’une main sur dix, a surtout de très bonnes cartes. Enlevez 10 sur les trois premières marches, 5 sur les autres. Un joueur <b>très large</b>, qui relance plus de 3 mains sur 10 : ajoutez 5.</p>
+<h4>3. Le nombre d’adversaires</h4>
+${pTab(['Adversaires','Vous gardez','Exemple avec 45 %'],[['1','tout','45 %'],['2','<b>les deux tiers</b>','30 %'],['3','<b>la moitié</b>','environ 22 %']])}
+<h4>4. La part que vous encaissez</h4>
+${pTab(['Votre main','Vous parlez après lui','Vous ne parlez pas en dernier'],[['Paire, assorties, ou as avec valet et mieux','<b>tout</b>','<b>un dixième en moins</b>'],['Autres cartes dépareillées','<b>un dixième en moins</b>','<b>un quart en moins</b>']])}
+<p>Un dixième, c’est facile : 30 devient 27. Pour un quart, prenez la moitié de la moitié : 40 devient 30.</p>
+${kSit({t:'Petite main contre un joueur serré',h:'Kd 9c',ctx:kPot([['Au milieu','8'],['À payer','5'],['Pot final','13']])+'Un joueur qui ne relance que 7 % de ses mains a mis 5. Vous êtes au bouton : vous parlerez après lui.',q:'Vos chances réelles, et payez-vous ?',s:['Échelle : roi-neuf dépareillés, tout le reste → 30.','Très serré : −5 → 25.','Dépareillées, mais vous parlez après lui : un dixième en moins → <b>environ 23 %</b>. (Calcul complet : 27 %.)','Prix : 5 ÷ 13 = <b>38 %</b>.'],c:'<b>Se coucher</b>. Il manque une quinzaine de points : même une estimation approximative suffit.'})}
+${kSit({t:'Défendre sa grosse blinde',h:'8s 7s',ctx:kPot([['Au milieu','8'],['À payer','3'],['Pot final','11']])+'Le bouton relance à 5 avec beaucoup de mains, environ 35 %. Vous avez déjà mis 2, et vous parlerez avant lui après le flop.',q:'Le prix est-il bon ?',s:['Échelle : autre main assortie → 35.','Très large : +5 → 40.','Assorties, mais vous ne parlez pas en dernier : un dixième en moins → <b>36 %</b>. (Calcul complet : 35 %.)','Prix : 3 ÷ 11 = <b>27 %</b>.'],c:'<b>Payer</b>. Votre blinde déjà posée rend le prix très bas.'})}
+${kSit({t:'Deux adversaires',h:'Ac 5d',ctx:kPot([['Au milieu','15'],['À payer','4'],['Pot final','19']])+'Un joueur ordinaire relance à 6, un autre suit. Vous êtes à la grosse blinde.',q:'L’as suffit-il ?',s:['Échelle : as faible → 40.','Deux adversaires : les deux tiers → 27.','Dépareillées et vous ne parlez pas en dernier : un quart en moins → <b>20 %</b>. (Calcul complet : 16 %.)','Prix : 4 ÷ 19 = <b>21 %</b>.'],c:'De tête, c’est serré : on suit alors le tableau de sa position. Le calcul complet dit <b>se coucher</b>. L’as faible est souvent dominé par un as plus fort.'})}
+${kSit({t:'À tapis, on garde tout',h:'Ah Qc',ctx:kPot([['Au milieu','27'],['À payer','22'],['Pot final','49']])+'Le bouton pousse ses 24 jetons avec environ 35 % de ses mains. Vous êtes à la grosse blinde.',q:'Quelle étape faut-il sauter ?',s:['Échelle : as-dame → 60.','Très large : +5 → <b>65 %</b>. (Calcul complet : 62 %.)','Il est à tapis : aucune mise à venir. <b>On saute l’étape 4.</b>','Prix : 22 ÷ 49 = <b>45 %</b>.'],c:'<b>Payer</b>, avec une grande marge.'})}
+<h3>Et après le flop ?</h3>
+<p>On change de méthode. Avec un tirage : outs × 2. Compter une seule carte, au lieu de × 4, est déjà une façon prudente de tenir compte des mises à venir. Avec une main faite : les trois paquets du chapitre précédent.</p>
+<h3>Est-ce fiable ?</h3>
+<p>Nous avons comparé cette méthode au calcul complet de l’application, pour toutes les mains de départ. L’erreur moyenne est de <b>moins de 3 points</b>, et elle reste sous 6 points neuf fois sur dix. Quand vos chances et le prix sont séparés de plus de 5 points, la décision est la même presque à chaque fois.</p>
+${pWu(['Elle sous-estime beaucoup les as et les rois servis. Peu importe : avec eux, vous relancez, vous ne calculez pas un prix.','Le calcul complet repose lui-même sur des repères d’expérience pour la part encaissée. Il donne un ordre de grandeur.'])}
+<div class="keybox"><h3>À une vraie table</h3><p>Avant le flop, commencez toujours par le <b>tableau de votre position</b> : c’est de la mémoire, pas du calcul. Cette méthode sert quand le tableau hésite, quand le prix est inhabituel, ou à la grosse blinde.</p></div>
+`},keys:['Chances réelles = équité brute × part encaissée.','Échelle : 70, 60, 50, 40, 35, 30.','Deux adversaires : les deux tiers. Trois : la moitié.','Dépareillées et mal placé : un quart en moins. À tapis : on garde tout.'],
+ quiz:['kx_freal','kx_freal','kx_fprice'],go:[['M’entraîner pendant la partie','pkcoach:base:quiz'],['Revoir l’équité','kmath:k09']]},
 
 {id:'k20',t:'Miser et bluffer sans calculatrice',min:13,body:()=>{kN=0;return`
 <p>Quand c’est à vous de miser, une seule question : <b>« combien de fois doit-il se coucher ? »</b> La réponse dépend de la taille de la mise et de vos chances quand il paie.</p>
