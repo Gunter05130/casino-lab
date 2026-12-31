@@ -31,7 +31,12 @@ function coOuts(hole,b,R){const used=new Set([...hole,...b]),bad=R.L.filter(x=>x
     const a=n?s/n:0;if(a>=.8)o.clean.push(c);else if(a>=.45)o.dirty.push(c);else if((v>>20)>cat&&(v>>20)>(B.length===5?pkEval(B,5)>>20:0)&&!pkBoardPairUp(b,c))o.fake.push(c);if(a>=.45){rs+=1-a;rn++}}
   o.adj=o.clean.length+o.dirty.length/2;o.risk=rn?rs/rn:0;return o}
 /* part de l'équité réellement encaissée quand il reste des mises à jouer (repères usuels, préflop) */
-function coReal(H,i,agg){const k=PKCL[pkCls(...H.ps[i].hole)],ip=agg>=0&&pkPosRel(H,i,agg),conn=k.hi-k.lo<=2&&k.lo>=3;let r=k.t==='p'?(k.hi>=8?1:.88):k.t==='s'?.92:.78;if(conn)r+=.04;if(k.hi===12&&k.lo>=9)r+=.1;return Math.min(1.05,r+(ip?.08:-.06))}
+/* détail : [ce qui compte, points, pourquoi] ; la somme donne la part encaissée, plafonnée à 105 % */
+function coRealL(H,i,agg){const k=PKCL[pkCls(...H.ps[i].hole)],ip=agg>=0&&pkPosRel(H,i,agg),l=[k.t==='p'?(k.hi>=8?['Grosse paire',1,'Déjà forte sans aucune aide : vous l’abandonnez rarement.']:['Petite ou moyenne paire',.88,'Souvent dépassée par une carte plus haute au flop : vous l’abandonnez parfois alors qu’elle était encore devant.']):k.t==='s'?['Deux cartes assorties',.92,'La possibilité d’une couleur vous permet de rester plus souvent dans le coup.']:['Deux cartes dépareillées',.78,'Elles touchent rarement une main solide. Vous abandonnez souvent, y compris des coups que vous auriez gagnés.']];
+  if(k.hi-k.lo<=2&&k.lo>=3)l.push(['Cartes proches l’une de l’autre',.04,'Elles forment plus facilement une quinte.']);
+  if(k.hi===12&&k.lo>=9)l.push(['As avec une grosse carte',.1,'Quand l’as ou l’autre carte tombe, vous avez souvent la meilleure paire.']);
+  l.push(ip?['Vous parlez après le relanceur',.08,'Vous voyez ce qu’il fait avant de décider. Vous abandonnez moins à tort.']:['Vous ne parlez pas en dernier',-.06,'Vous décidez sans savoir ce qui va suivre. Il pourra vous faire abandonner une main gagnante.']);return l}
+const coReal=(H,i,agg)=>Math.min(1.05,coRealL(H,i,agg).reduce((s,x)=>s+x[1],0));
 function coCtx(H,oppSel){const i=H.heroI,p=H.ps[i],o=pkOpts(H,i),b=H.board,dead=new Set(p.hole),st=H.street;
   const X={H,i,p,o,b,st,bb:H.bb,hole:p.hole,cls:pkCls(...p.hole),pos:p.pos,P:o.pot,C:o.toCall,F:o.pot+o.toCall,need:o.toCall?o.toCall/(o.pot+o.toCall):0};
   X.opps=H.ps.map((q,j)=>j).filter(j=>j!==i&&!H.ps[j].fold).map(j=>coRange(H,j,dead));X.n=X.opps.length;
