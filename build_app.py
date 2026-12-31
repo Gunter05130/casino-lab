@@ -26,7 +26,10 @@ if('serviceWorker'in navigator)navigator.serviceWorker.addEventListener('message
 if('serviceWorker'in navigator)addEventListener('load',()=>{const S=navigator.serviceWorker,old=!!S.controller,t0=Date.now();let reg,used=false,last=0,seen=false;
 for(const e of ['pointerdown','keydown'])addEventListener(e,()=>{used=true},{once:true,capture:true});
 /* nouvelle version prête : rechargée d'elle-même au démarrage, proposée par un bandeau si l'on joue déjà */
-S.addEventListener('controllerchange',()=>{if(!old||seen)return;seen=true;if(!used&&Date.now()-t0<15000)return location.reload();
+const jeu=()=>/^#(roulette|blackjack|poker)/.test(location.hash),nv=()=>new Promise(k=>{const m=new MessageChannel();m.port1.onmessage=e=>k(e.data);setTimeout(k,1500);S.controller?S.controller.postMessage('v',[m.port2]):k()});
+S.addEventListener('controllerchange',async()=>{if(!old||seen||await nv()==='__BUILD__'||seen)return;seen=true;if(!used&&Date.now()-t0<60000)return location.reload();
+/* hors d'une table de jeu, elle se recharge dès que la fenêtre est quittée puis reprise */
+const auto=()=>{if(!jeu())location.reload()};addEventListener('focus',auto);document.addEventListener('visibilitychange',auto);
 const d=document.createElement('div');d.className='majbar';d.setAttribute('role','status');d.innerHTML='<span>Une nouvelle version est prête.</span><button class="pri">Mettre à jour</button><button class="sm">Plus tard</button>';
 const [a,b]=d.querySelectorAll('button');a.onclick=()=>location.reload();b.onclick=()=>d.remove();document.body.append(d)});
 const look=f=>{if(!reg||!f&&Date.now()-last<60000)return Promise.resolve();last=Date.now();return reg.update()};
@@ -42,7 +45,7 @@ J='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/'
 for u,f in ((J+'katex.min.js','katex.min.js'),(J+'contrib/auto-render.min.js','contrib/auto-render.min.js')):
     js=rd(K+f);assert '</script' not in js;sub(f'<script src="{u}"></script>','<script>'+js+'</script>')
 v=hashlib.sha256(p.encode()).hexdigest()[:10];p=p.replace('__BUILD__',v);assert v in p
-open(O+'index.html','w',encoding='utf-8').write(p)
+open(O+'index.html','w',encoding='utf-8').write(p);open(O+'version.txt','w').write(v+'\n')
 json.dump({'name':'Casino Lab','short_name':'Casino Lab','description':'Entraînement roulette, blackjack et poker avec des jetons virtuels','lang':'fr','start_url':'./','scope':'./','id':'./','display':'standalone','background_color':'#0b231b','theme_color':'#0b231b',
  'icons':[{'src':f'icone-{s}.png','sizes':f'{s}x{s}','type':'image/png','purpose':u} for s in (192,512) for u in ('any','maskable')]},open(O+'manifest.webmanifest','w'),ensure_ascii=False,indent=1)
 open(O+'sw.js','w').write('''/* version '''+v+''' : ouverture immédiate depuis le cache, la page se recharge ou propose la mise à jour */
@@ -55,7 +58,12 @@ self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(async c=>{
 /* une fenêtre restée sur une ancienne copie, qui ne répond pas, est rechargée */
 const vieux=async()=>{for(const w of await self.clients.matchAll({type:'window'})){const m=new MessageChannel();const t=setTimeout(()=>w.navigate(w.url).catch(()=>{}),2500);m.port1.onmessage=()=>clearTimeout(t);w.postMessage('version',[m.port2])}};
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('casinolab-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()).then(()=>{vieux()})));
-self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
+self.addEventListener('message',e=>{if(e.data==='v'&&e.ports[0])e.ports[0].postMessage(V)});
+/* à l'ouverture : une version plus récente est-elle en ligne ? si oui on la sert tout de suite ; hors ligne ou trop lent, on sert la copie gardée */
+const neuf=async()=>{try{const s=t=>({cache:'no-store',signal:AbortSignal.timeout(t)}),v=(await(await fetch('version.txt?'+Date.now(),s(1500))).text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v===V)return;
+ const r=await fetch('./?v='+v,s(6000)),b=await r.text();if(r.ok&&b.includes(v))return new Response(b,{headers:{'content-type':'text/html; charset=utf-8'}})}catch(e){}};
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.endsWith('/version.txt'))return;
+ if(e.request.mode==='navigate')return e.respondWith(neuf().then(n=>n||caches.open(C).then(c=>c.match('./'))).then(r=>r||fetch(e.request)));
  e.respondWith(caches.open(C).then(c=>c.match(e.request.mode==='navigate'?'./':e.request,{ignoreSearch:true})).then(r=>r||fetch(e.request)))});
 ''')
 open(O+'.nojekyll','w').close()
