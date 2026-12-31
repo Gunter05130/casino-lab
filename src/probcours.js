@@ -25,7 +25,7 @@ const PCOURS=[
   ${pF(`P(A) = ${fr('nombre d’issues favorables','nombre total d’issues')} = ${fr('Card(A)','Card(Ω)')}`)}
   ${pE('Roulette',`P(rouge) = ${fr(18,37)} ≈ 48,6 % ; P(1re douzaine) = ${fr(12,37)} ≈ 32,4 % ; P(17) = ${fr(1,37)} ≈ 2,7 %.`)}
   ${pA('L’équiprobabilité se <b>justifie</b>, elle ne se décrète pas. Avec deux dés, les 11 sommes possibles (2 à 12) <b>ne sont pas</b> équiprobables : il faut raisonner sur les 36 couples (dé 1, dé 2), qui eux le sont.')}
-  ${pTab(['Somme','2','3','4','5','6','7','8','9','10','11','12'],[['Couples','1','2','3','4','5','6','5','4','3','2','1'],['Probabilité','1/36','2/36','3/36','4/36','5/36','6/36','5/36','4/36','3/36','2/36','1/36']])}
+  ${pTab(['Somme','Couples (dé 1, dé 2)','Probabilité'],[[2,'1-1','1/36'],[3,'1-2, 2-1','2/36'],[4,'1-3, 2-2, 3-1','3/36'],[5,'1-4, 2-3, 3-2, 4-1','4/36'],[6,'1-5, 2-4, 3-3, 4-2, 5-1','5/36'],[7,'1-6, 2-5, 3-4, 4-3, 5-2, 6-1','<b>6/36</b>'],[8,'2-6, 3-5, 4-4, 5-3, 6-2','5/36'],[9,'3-6, 4-5, 5-4, 6-3','4/36'],[10,'4-6, 5-5, 6-4','3/36'],[11,'5-6, 6-5','2/36'],[12,'6-6','1/36']])}
   ${pE('L’erreur de d’Alembert','En 1754, le mathématicien d’Alembert affirmait qu’en lançant deux fois une pièce, il y a trois cas (« 0, 1 ou 2 piles ») donc 1/3 chacun. Faux : il y a 4 issues équiprobables PP, PF, FP, FF, donc P(exactement un pile) = 2/4 = 1/2.')}
   ${pM('Modéliser','Rendre les objets <b>discernables</b> (dé rouge et dé bleu, carte 1 et carte 2), lister les issues équiprobables, puis compter. Si un dessin ou un tableau est possible, faites-le.')}
   ${pX([[1,'Une urne contient 3 jetons rouges, 5 noirs et 2 verts. On tire un jeton. Probabilité qu’il soit noir ? qu’il ne soit pas vert ?',`10 jetons équiprobables. P(noir) = 5/10 = 0,5. P(non vert) = 8/10 = 0,8.`],

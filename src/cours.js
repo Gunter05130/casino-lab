@@ -101,12 +101,13 @@ function clQuiz(o){const S={i:0,ok:0,res:[],lock:false},b=o.box,n=o.list.length;
 
 /* ---------- page de cours ---------- */
 /* retrouve n’importe quel cours par son identifiant : [onglet, titre, lien] */
-function clFind(id){for(const g in LEARN)for(const l of LEARN[g])for(const x of l.L)if(x.id===id)return{t:x.t,h:'lecon:'+id,w:{r:'Roulette',b:'Blackjack',p:'Poker'}[g]};
+function clFind(id){if(id.startsWith('P:')){id=id.slice(2);for(const l of PCOURS)for(const x of l.L)if(x.id===id)return{t:x.t,h:'mcours:'+id,w:'Probabilités'};return null}
+  for(const g in LEARN)for(const l of LEARN[g])for(const x of l.L)if(x.id===id)return{t:x.t,h:'lecon:'+id,w:{r:'Roulette',b:'Blackjack',p:'Poker'}[g]};
   for(const[C,w]of[[MCOURS,'Maths du joueur'],[PCOURS,'Probabilités'],[KCOURS,'Maths du poker']])for(const l of C)for(const x of l.L)if(x.id===id)return{t:x.t,h:'mcours:'+id,w};return null}
 function clHTML(x,m){let S;try{S=x.s?x.s():[['Le cours',x.body()]]}catch(e){S=[['Erreur',`<p class="neg">Erreur d’affichage : ${esc(e.message)}</p>`]]}
   const need=(x.need||[]).map(([id,t])=>{const f=clFind(id);return f?`<button data-go="${f.h}"><b>${t}</b><small>${f.w} : ${esc(f.t)}</small></button>`:''}).join('');
   const go=(x.go||[]).map(([l,h])=>`<button class="sm" data-go="${h}">${l}</button>`).join(''),c=x.coeur||[];
-  return`<header class="yh"><div class="yhk"><span>${m.g} · ${m.n}</span><span>${m.w} ${m.i} sur ${m.N} · ${x.min} min</span></div><h2>${esc(x.t)}</h2>${x.lead?`<p>${x.lead}</p>`:''}</header>
+  return`<header class="yh"><div class="yhk"><span>${m.g} · ${m.n}</span><span>${m.w} ${m.i} sur ${m.N} · ${x.min} min</span></div><h2>${esc(x.t)}</h2>${x.lead?`<p>${x.lead}</p>`:''}${x.theo?'<small class="yth">Niveau prépa : facultatif si seul le jeu vous intéresse.</small>':''}</header>
   <div class="yb lsn">${need?`<div class="yneed"><h3>À connaître avant de commencer</h3><div>${need}</div></div>`:''}
   ${x.obj?`<div class="yobj"><h3>À la fin, vous saurez</h3><ul class="ceno">${x.obj.map(o=>`<li>${o}</li>`).join('')}</ul></div>`:''}
   ${S.map(([t,h],i)=>`<section class="ys" id="${m.pre}${i+1}"><h3><i>${i+1}</i>${t}</h3>${h}</section>`).join('')}
@@ -116,6 +117,10 @@ function clHTML(x,m){let S;try{S=x.s?x.s():[['Le cours',x.body()]]}catch(e){S=[[
    ${x.comp?`<div class="ymb"><b>À comprendre, sans réciter</b>${yUl(x.comp)}</div>`:''}${x.sans?`<div class="ymb"><b>Inutile à retenir</b>${yUl(x.sans)}</div>`:''}</section>`:''}
   <div class="yq" id="${m.quiz}"></div>${x.nx?`<p class="ynx"><b>La suite.</b> ${x.nx}</p>`:''}${go?`<div class="row ygo">${go}</div>`:''}
   <div class="row between ynav"><button data-nav="-1"${m.first?' disabled':''}>← ${m.prev||'Précédente'}</button><button class="pri" data-nav="1"${m.last?' disabled':''}>${m.next||'Suivante'} →</button></div></div>`}
+/* sur téléphone, un tableau trop large devient une liste de fiches, une par ligne */
+function clFit(b){if(innerWidth>600)return;b.querySelectorAll('.tblw,.scroll').forEach(w=>{const t=w.querySelector('table');if(!t||t.closest('.pkgrid')||t.matches('.stack,.clst')||w.scrollWidth<=w.clientWidth+2||t.rows.length<2)return;
+  const H=[...t.rows[0].cells].map(c=>c.textContent);t.classList.add('clst');[...t.rows].slice(1).forEach(r=>[...r.cells].forEach((c,i)=>{c.dataset.l=H[i]||'';if(i)c.innerHTML='<span>'+c.innerHTML+'</span>'}))})}
+document.addEventListener('toggle',e=>{const c=e.target.closest&&e.target.closest('.cl');if(c)clFit(c)},true);
 /* cartes mémoire : cacher les réponses, puis toucher pour vérifier */
 document.addEventListener('click',e=>{const h=e.target.closest('[data-hide]'),f=e.target.closest('[data-fc]');
   if(h){const w=h.closest('.ymc'),on=!w.classList.contains('hid');w.classList.toggle('hid',on);h.setAttribute('aria-pressed',on);h.textContent=on?'Tout montrer':'Cacher pour me tester';w.querySelectorAll('.yfc').forEach(c=>c.classList.remove('vu'))}

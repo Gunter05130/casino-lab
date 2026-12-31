@@ -148,7 +148,7 @@ const MDRILLS=[
  {id:'hand',n:'Quelle main gagne ?',d:'Lire le board et désigner le vainqueur.',g:['pk_winner']},
  {id:'joueur',n:'Le joueur averti',d:'Biais cognitifs, choix des tables, gestion de séance.',g:['bias','gamechoice','session']},
  {id:'mix',n:'Marathon',d:'Tout le programme mélangé : le test ultime.',g:null}];
-const MM={tab:'proba',pos:{},lv:0,cur:null,done:{},best:{},D:null,Q:null,ft:null};
+const MM={tab:'cours',pos:{},lv:0,cur:null,done:{},best:{},D:null,Q:null,ft:null};
 const MCS=()=>MM.tab==='proba'?PCOURS:MM.tab==='poker'?KCOURS:MCOURS;
 function mSwitch(t){if(MM.tab===t)return;MM.pos[MM.tab]={lv:MM.lv,cur:MM.cur};MM.tab=t;const q=MM.pos[t]||{lv:0,cur:null};MM.lv=q.lv;MM.cur=q.cur}
 const mDone=id=>(MM.done[id]||0)>=.7;
@@ -166,14 +166,14 @@ function mList(){const C=MCS(),L=C[MM.lv].L;if(!L.find(x=>x.id===MM.cur))MM.cur=
   $('#mProg').innerHTML=`<div class="row between"><span class="note">Progression des cours</span><b>${dn} / ${all.length}</b></div><div class="tr"><div class="fl" style="width:${dn/all.length*100}%"></div></div><p class="note" style="margin:6px 0 0">${esc(C[MM.lv].d)}</p>`;
   $('#mList').innerHTML=L.map((x,i)=>`<button class="sitem${x.id===MM.cur?' on':''}" data-id="${x.id}">${i+1}. ${esc(x.t)}<small>${x.min} min${mDone(x.id)?' · ✓ validé':MM.done[x.id]!=null?' · à revoir':''}</small><span class="lnck">${mDone(x.id)?'✓':''}</span></button>`).join('')}
 function mLesson(){mLevels();mList();const C=MCS(),L=C[MM.lv].L,i=L.findIndex(x=>x.id===MM.cur),x=L[i];$('#mBody').classList.toggle('cl',!!x.s);
-  if(x.s){const b=$('#mBody');b.innerHTML=clHTML(x,{g:'Maths du joueur',n:C[MM.lv].n,w:'Cours',i:i+1,N:L.length,pre:'mS',quiz:'mQuiz',prev:'Précédent',next:'Suivant',first:i===0&&MM.lv===0,last:MM.lv===C.length-1&&i===L.length-1});try{x.after&&x.after()}catch(e){}ceNb(b);mQuizNew(x);return}
+  if(x.s){const b=$('#mBody');b.innerHTML=clHTML(x,{g:MM.tab==='proba'?'Probabilités':MM.tab==='poker'?'Maths du poker':'Maths du joueur',n:C[MM.lv].n,w:'Cours',i:i+1,N:L.length,pre:'mS',quiz:'mQuiz',prev:'Précédent',next:'Suivant',first:i===0&&MM.lv===0,last:MM.lv===C.length-1&&i===L.length-1});try{x.after&&x.after()}catch(e){}ceNb(b);clFit(b);mQuizNew(x);return}
   let body;try{body=x.body();if(MM.tab==='proba')body=pEnrich(x.id,body)}catch(e){body=`<p class="neg">Erreur d’affichage : ${esc(e.message)}</p>`}
   const go=(x.go||[]).map(([l,h])=>`<button class="sm" data-go="${h}">${l}</button>`).join('');const last=MM.lv===C.length-1&&i===L.length-1;
   $('#mBody').innerHTML=`<div class="row between"><span class="tag">${MM.tab==='proba'?'Probabilités':MM.tab==='poker'?'Maths du poker':'Maths du joueur'} · ${C[MM.lv].n}</span><span class="note">Cours ${i+1} sur ${L.length} · ${x.min+(MM.tab==='proba'?2*pWcount(x.id):0)} min</span></div><h2 style="margin-top:8px">${esc(x.t)}</h2><div class="lsn">${body}</div>${x.keys?keyBox(x.keys):''}
    <div class="panel ex lsn" id="mQuiz"></div>${go?`<div class="row">${go}</div>`:''}<div class="row between" style="margin-top:14px"><button data-nav="-1"${i===0&&MM.lv===0?' disabled':''}>← Précédent</button><button class="pri" data-nav="1"${last?' disabled':''}>Suivant →</button></div>`;
   try{x.after&&x.after()}catch(e){}mQuizNew(x);if(MM.tab==='poker')ceNb($('#mBody'))}
 function mQuizNew(x){if(x.s){const T=[...$('#mBody').querySelectorAll('.ys>h3')].map(h=>h.lastChild.textContent);
-   clQuiz({box:$('#mQuiz'),pre:'mS',seuil:.7,sec:p=>T[p-1]||'',list:qBuild(x.quiz),redo:()=>mQuizNew(x),done:r=>{MM.done[x.id]=Math.max(MM.done[x.id]||0,r);store.set('mcours',MM.done);mLevels();mList();return r>=.7}});return}
+   clQuiz({box:$('#mQuiz'),pre:'mS',seuil:.7,sec:p=>T[p-1]||'',list:MM.tab==='proba'||MM.tab==='poker'?(MM.tab==='proba'?pQuizBuild:kQuizBuild)(x).map(q=>Object.assign(q.kind?q:qNorm(q),{lv:q.lvl==='Échauffement'?1:q.lvl==='Défi'?3:2})):qBuild(x.quiz),redo:()=>mQuizNew(x),done:r=>{MM.done[x.id]=Math.max(MM.done[x.id]||0,r);store.set('mcours',MM.done);mLevels();mList();return r>=.7}});return}
   MM.Q={x,list:MM.tab==='proba'?pQuizBuild(x):MM.tab==='poker'?kQuizBuild(x):x.quiz.map(k=>typeof k==='string'?mGen(k):typeof k==='function'?k():k),i:0,ok:0,done:false};mQuiz()}
 function mQuiz(){const Q=MM.Q,b=$('#mQuiz');if(!Q||!b)return;const n=Q.list.length;
   if(Q.i>=n){const r=Q.ok/n,id=Q.x.id;MM.done[id]=Math.max(MM.done[id]||0,r);store.set('mcours',MM.done);

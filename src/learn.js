@@ -106,7 +106,7 @@ function lnList(){const ls=lessonsOf(LN.g,LN.lv);if(!ls.find(x=>x.id===LN.cur))L
   $('#lnList').innerHTML=ls.map((x,i)=>`<button class="sitem${x.id===LN.cur?' on':''}" data-id="${x.id}">${x.bilan?'★':i+1}. ${esc(x.t)}<small>${x.min} min${isDone(x.id)?' · ✓ validée':LN.done[x.id]!=null?' · à revoir':''}</small><span class="lnck">${isDone(x.id)?'✓':''}</span></button>`).join('');
   $('#lnGloss').innerHTML=`<summary>Lexique ${{r:'de la roulette',b:'du blackjack',p:'du poker'}[LN.g]}</summary><dl>${GLOSS[LN.g].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`}
 function lnRender(){lnLevels();lnList();const ls=lessonsOf(LN.g,LN.lv),i=ls.findIndex(x=>x.id===LN.cur),x=ls[i],lv=lvOf(LN.g,LN.lv),b=$('#lnBody');
-  b.classList.add('cl');b.innerHTML=clHTML(x,{g:{r:'Roulette',b:'Blackjack',p:'Poker'}[LN.g],n:lv.n,w:'Leçon',i:i+1,N:ls.length-(x.bilan?0:ls.some(y=>y.bilan)),pre:'lnS',quiz:'lnQuiz',first:i===0&&LN.lv===0,last:i===ls.length-1&&LN.lv===LEARN[LN.g].length-1});ceNb(b);lnQuizNew(x)}
+  b.classList.add('cl');b.innerHTML=clHTML(x,{g:{r:'Roulette',b:'Blackjack',p:'Poker'}[LN.g],n:lv.n,w:'Leçon',i:i+1,N:ls.length-(x.bilan?0:ls.some(y=>y.bilan)),pre:'lnS',quiz:'lnQuiz',first:i===0&&LN.lv===0,last:i===ls.length-1&&LN.lv===LEARN[LN.g].length-1});ceNb(b);clFit(b);lnQuizNew(x)}
 function lnQuizNew(x){const ls=lessonsOf(LN.g,LN.lv),T=[...$('#lnBody').querySelectorAll('.ys>h3')].map(h=>h.lastChild.textContent),seuil=x.bilan?.75:.66;
   clQuiz({box:$('#lnQuiz'),pre:'lnS',bilan:x.bilan,seuil,sec:p=>T[p-1]||'',list:qBuild(x.bilan?qAll(ls):x.quiz,x.bilan?{1:3,2:6,3:3}:QN),redo:()=>lnQuizNew(x),
    done:r=>{LN.done[x.id]=Math.max(LN.done[x.id]||0,r);store.set('learn',LN.done);lnLevels();lnList();return r>=seuil}})}

@@ -39,7 +39,7 @@ MCOURS.push(
  ['De la fraction au pourcentage',yP('« Pour cent » veut dire « sur cent parties ». 18/37, c’est : sur 100 tours, combien ? On divise, puis on multiplie par 100.')+yOp('18 ÷ 37 × 100 = 48,6 %')
   +yMen('sans machine',yP('Cherchez une fraction voisine que vous connaissez. 9/46 est proche de 9/45, donc 1/5, donc 20 %. Réponse exacte : 19,6 %.'))],
  ['La cote : perdu contre gagné',yP('« 3 contre 1 » signifie : <b>trois échecs pour une réussite</b>. Sur quatre essais, un seul est bon.')
-  +yFig(yDo([[.25,'g1','1 sur 4 réussit : 3 contre 1']]),'')
+  +yFig(yDo([[.25,'g0','réussites'],[.75,'g4','échecs']]),'3 contre 1 : trois fois plus d’échecs que de réussites.')
   +yOp('de la cote au pourcentage : 1 ÷ (cote + 1)','3 contre 1 : 1 ÷ 4 = 25 %')
   +yWhy('Pourquoi + 1 ?',yP('Parce que la cote ne compte que les échecs. Pour avoir le total des essais, il faut ajouter la réussite. L’oublier est l’erreur classique : 3 contre 1 n’est pas 33 %.'))],
  ['Le tableau à connaître',yTb(['Une fois sur…','Pourcentage','Cote'],[['2','50 %','1 contre 1'],['3','33 %','2 contre 1'],['4','25 %','3 contre 1'],['5','20 %','4 contre 1'],['6','17 %','5 contre 1'],['8','12,5 %','7 contre 1'],['10','10 %','9 contre 1'],['20','5 %','19 contre 1']])
